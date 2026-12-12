@@ -3092,12 +3092,14 @@ body.us-open .dev-report-launch-copy{color:#60798c}
 .v65-tracking .tracking-score-value{font-size:19px}
 .v65-tracking .tracking-server{min-height:20px;padding:2px 6px}
 .v65-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 1px 5px;scrollbar-width:thin}
-.v65-main h2{margin:8px 0;font-size:19px}
+.v65-main h2{margin:6px 0 8px;font-size:21px;font-weight:900;line-height:1.15;color:#183d2b}
+body.dark .v65-main h2{color:#f2fff5}
 .v65-main .v65-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:5px}
 .v65-tracking .v65-main button{min-height:43px;padding:6px 5px;font-size:12px;line-height:1.13;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
-.v65-block{margin:0 0 7px}
-.v65-block h3{margin:3px 0 4px;font-size:12px;font-weight:850;line-height:1.2}
-.v65-context{font-weight:850;font-size:14px;padding:6px 8px;border-radius:8px;margin:2px 0 6px;background:#eef4f0;border:1px solid #d8e3dc;color:#234635}
+.v65-block{margin:0 0 9px}
+.v65-block h3{margin:3px 0 5px;padding:4px 7px;border-left:3px solid #347a54;border-radius:3px;background:#e6eee8;color:#183d2b;font-size:15px;font-weight:900;line-height:1.2;letter-spacing:.015em}
+body.dark .v65-block h3{background:#263b31;color:#f0fff4;border-left-color:#a6cf76}
+.v65-context{font-weight:850;font-size:16px;padding:6px 8px;border-radius:8px;margin:2px 0 6px;background:#eef4f0;border:1px solid #d8e3dc;color:#234635}
 .v65-tracking .v65-won{background:#e5f3e7;color:#235d32;border:1px solid #83b58c}
 .v65-tracking .v65-lost{background:#f9e9e7;color:#923b34;border:1px solid #d8a19a}
 .v65-tracking .v65-decision .v65-grid button{min-height:74px;font-size:15px;font-weight:850}
@@ -3114,9 +3116,17 @@ body.us-open .dev-report-launch-copy{color:#60798c}
 .v65-tracking .v65-unknown{display:block;width:100%;min-height:38px}
 .v65-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:2px 0 max(2px,env(safe-area-inset-bottom))}
 .v65-tracking .v65-footer .v65-mode{min-height:40px;padding:5px 8px;font-size:11px;width:auto;white-space:nowrap}
-.v65-footer .tracking-subactions{margin:0;gap:8px;grid-template-columns:repeat(3,42px)}
+.v65-footer .tracking-subactions{margin:0 0 0 auto;gap:8px;grid-template-columns:repeat(3,42px)}
 .v65-footer .tracking-icon-btn{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important}
 body.dark .v65-context{background:#29372f;border-color:#415047;color:#d9e8dd}
+.v65-serve-context{padding:9px 10px;border-left:4px solid #347a54;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v65-serve-context strong{font-size:21px;line-height:1.1;font-weight:950;letter-spacing:.02em}
+.v65-serve-context span{font-size:12px;text-align:right;font-weight:750}
+body.dark .v65-serve-context{background:#30483a;color:#f0fff4;border-left-color:#a6cf76}
+.v65-block.v65-serve-in h3{border-left-color:#388a4c;background:#e4f1e7;color:#235d32}
+.v65-block.v65-serve-fault h3{border-left-color:#bd5850;background:#f9e9e7;color:#923b34}
+body.dark .v65-block.v65-serve-in h3{border-left-color:#8ad69c;background:#254331;color:#c9f6d2}
+body.dark .v65-block.v65-serve-fault h3{border-left-color:#eb978e;background:#472e2c;color:#ffd2cb}
 body.dark .v65-tracking .v65-won{background:#213d2a;color:#a8e0b0;border-color:#517e58}
 body.dark .v65-tracking .v65-lost{background:#442b29;color:#f6c1ba;border-color:#87564e}
 .v65-tracking .v65-main button.selected{border-color:#2e7950;box-shadow:inset 0 0 0 2px #2e7950}
@@ -3124,7 +3134,7 @@ body.dark .v65-tracking .v65-main button.selected{border-color:#a6cf76;box-shado
 @media (max-width:360px){.v65-tracking .v65-main button{font-size:11px}.v65-tracking .v65-decision .v65-grid button{font-size:13px}.v65-footer .tracking-subactions{gap:4px}}
 
 
-.v65-matrix-head{text-align:center;font-size:12px;font-weight:850;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:32px;padding:3px 1px;border-radius:6px;background:#e6ede8;color:#253f31}
+.v65-matrix-head{text-align:center;font-size:14px;font-weight:850;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:32px;padding:3px 1px;border-radius:6px;background:#e6ede8;color:#253f31}
 .v65-matrix .v65-col-active{border:1px solid #649473;background:#e9f3ea;color:#245334}
 body.dark .v65-matrix-head{background:#29372f;color:#d9e8dd}
 body.dark .v65-matrix .v65-col-active{background:#30483a;color:#c2e9c7;border-color:#587a64}
@@ -3134,7 +3144,7 @@ body.dark .v65-matrix .v65-col-active{background:#30483a;color:#c2e9c7;border-co
 
 </style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V65.0';
+const APP_VERSION='Beta 1.0 · V65.1';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -4897,6 +4907,7 @@ function updateModHint(){
     el.className='module-hint warn';
     el.innerHTML=`<b>${n} Module aktiv:</b> Die Felder werden gemeinsam angezeigt. Mehr Module bedeuten weiterhin mehr Beobachtungsdetails.`;
   }
+  if(mods.errorPro)el.innerHTML+=' <b>Fehler Pro:</b> Forced/Unforced bei beiden Seiten; Hauptgrund bei eigenen Unforced Errors (Quick optional, Full erforderlich).';
 }
 function mod(k){
   mods[k]=!mods[k];
@@ -5393,8 +5404,8 @@ function errorProPressureMask(){
       <div class="tracking-context"><span class="tracking-context-chip">${esc(m.player)}</span><span class="tracking-context-chip">${esc(p.shot||'Fehler')}</span><span class="tracking-context-chip">Fehler Pro</span></div>
       <div class="tracking-question">Hat der Gegnerdruck den Fehler maßgeblich verursacht?</div>
       <div class="tracking-choice-grid">
-        <button class="${p.errorPressure==='forced'?'selected':''}" onclick="trackingErrorPressurePick('forced',this)">ERZWUNGEN</button>
-        <button class="${p.errorPressure==='unforced'?'selected':''}" onclick="trackingErrorPressurePick('unforced',this)">NICHT ERZWUNGEN</button>
+        <button class="${p.errorPressure==='forced'?'selected':''}" onclick="trackingErrorPressurePick('forced',this)">FORCED</button>
+        <button class="${p.errorPressure==='unforced'?'selected':''}" onclick="trackingErrorPressurePick('unforced',this)">UNFORCED</button>
       </div>
       <button class="${p.errorPressure==='ns'?'selected':''}" style="width:100%;margin-top:10px" onclick="trackingErrorPressurePick('ns',this)">NICHT SICHER</button>
       <p class="muted"><b>Erzwungen:</b> Tempo, Winkel, Tiefe oder Reichweite des gegnerischen Balls lassen kaum Kontrolle. <b>Nicht erzwungen:</b> Der Ball war unter normalen Bedingungen kontrollierbar.</p>
@@ -5414,7 +5425,7 @@ function errorProReasonMask(){
   const m=match(),p=m?.pending;if(!m||!p)return;
   trackingShell(trackingMatchTitle(m),trackingScore(m)+`
     <div class="tracking-stage">
-      <div class="tracking-context"><span class="tracking-context-chip">${esc(m.player)}</span><span class="tracking-context-chip">Nicht erzwungen</span></div>
+      <div class="tracking-context"><span class="tracking-context-chip">${esc(m.player)}</span><span class="tracking-context-chip">Unforced</span></div>
       <div class="tracking-question">Was war der Hauptgrund?</div>
       <div class="tracking-choice-grid">
         ${Object.entries(ERROR_PRO_REASON_LABELS).map(([key,label])=>`<button class="${p.unforcedReason===key?'selected':''}" onclick="trackingErrorReasonPick('${key}',this)">${label}</button>`).join('')}
@@ -7670,18 +7681,18 @@ function errorProPanel(matches){
     <div class="dev581-kicker">Fehleranalyse Pro</div>
     <h3 style="margin:4px 0 8px">${esc(errorProInsight(matches))}</h3>
     <div class="error-pro-summary">
-      <div><span>Erzwungen</span><b>${s.forced}${s.classified?` · ${pct(s.forced,s.classified)}%`:''}</b></div>
-      <div><span>Nicht erzwungen</span><b>${s.unforced}${s.classified?` · ${pct(s.unforced,s.classified)}%`:''}</b></div>
+      <div><span>Forced</span><b>${s.forced}${s.classified?` · ${pct(s.forced,s.classified)}%`:''}</b></div>
+      <div><span>Unforced</span><b>${s.unforced}${s.classified?` · ${pct(s.unforced,s.classified)}%`:''}</b></div>
       <div><span>Klassifiziert</span><b>${s.classified}/${s.eligible} · ${s.coverage}%</b></div>
     </div>
-    ${s.unforced?`<div class="section" style="margin-top:12px">Nicht erzwungen · Hauptgrund</div><div class="error-pro-reasons">${reasonRows}</div>`:''}
+    ${s.unforced?`<div class="section" style="margin-top:12px">Unforced · Hauptgrund</div><div class="error-pro-reasons">${reasonRows}</div>`:''}
     <div class="muted" style="margin-top:10px">Forced/Unforced beschreibt den situativen Druck, nicht die technische Qualität des Schlags. Bei nicht erzwungenen Fehlern wird nur der wahrgenommene Hauptgrund gespeichert.</div>
   </div>`;
 }
 function reportErrorProTable(stats){
   if(!stats.classified)return '';
   const rows=Object.entries(ERROR_PRO_REASON_LABELS).map(([k,label])=>`<tr><td>${esc(label)}</td><td class="num">${stats.reasons[k]}</td><td class="num">${stats.reasonKnown?pct(stats.reasons[k],stats.reasonKnown)+'%':'—'}</td></tr>`).join('');
-  return `<div class="report-two"><div class="report-mini-card"><div class="report-mini-title">Forced / Unforced</div><table class="report-table"><tbody><tr><td>Erzwungen</td><td class="num"><b>${stats.forced}</b></td><td class="num">${pct(stats.forced,stats.classified)}%</td></tr><tr><td>Nicht erzwungen</td><td class="num"><b>${stats.unforced}</b></td><td class="num">${pct(stats.unforced,stats.classified)}%</td></tr><tr><td>Klassifiziert</td><td class="num"><b>${stats.classified}/${stats.eligible}</b></td><td class="num">${stats.coverage}%</td></tr></tbody></table></div><div class="report-mini-card"><div class="report-mini-title">Nicht erzwungen · Ursache</div><table class="report-table"><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="report-two"><div class="report-mini-card"><div class="report-mini-title">Forced / Unforced</div><table class="report-table"><tbody><tr><td>Forced</td><td class="num"><b>${stats.forced}</b></td><td class="num">${pct(stats.forced,stats.classified)}%</td></tr><tr><td>Unforced</td><td class="num"><b>${stats.unforced}</b></td><td class="num">${pct(stats.unforced,stats.classified)}%</td></tr><tr><td>Klassifiziert</td><td class="num"><b>${stats.classified}/${stats.eligible}</b></td><td class="num">${stats.coverage}%</td></tr></tbody></table></div><div class="report-mini-card"><div class="report-mini-title">Nicht erzwungen · Ursache</div><table class="report-table"><tbody>${rows}</tbody></table></div></div>`;
 }
 
 function dev60OverallErrorInsight(matches){
@@ -8743,7 +8754,7 @@ function analysis(){
     <div class="v51-analysis-group premium">
       <div class="v51-group-head"><div class="v51-group-title">Premium</div><div class="v51-group-note">vertiefende Auswertung</div></div>
       <div class="v51-analysis-grid">
-        ${v51AnalysisTile('FEHLER','Fehleranalyse','Fehlerbild nach VH, RH und Return; Forced/Unforced bei der Erfassung, mit Fehler Pro zusätzlich Ursachen.',`openProductFeature('errors','${selected.id}')`,{premium:true,available:c.errors})}
+        ${v51AnalysisTile('FEHLER','Fehleranalyse','Fehlerbild nach VH, RH und Return; mit Fehler Pro zusätzlich Forced/Unforced und Ursachen.',`openProductFeature('errors','${selected.id}')`,{premium:true,available:c.errors})}
         ${v51AnalysisTile('PRESSURE','Drucksituationen','Spiel-, Break-, Satz- und Matchbälle für und gegen.',`openProductFeature('pressure','${selected.id}')`,{premium:true,available:c.match})}
         ${v51AnalysisTile('GEGNER','Gegneranalyse','Gegnerprofile, allgemeines Scouting und dauerhafte taktische Merkmale.',`openProductFeature('opponent','${selected.id}')`,{premium:true,available:true})}
       </div>
@@ -11651,11 +11662,11 @@ function oppCapture(){let s=1,a=null,b=null;function draw(){if(s===1)shell('Gegn
 function v65Mode(m){return m.captureMode==='full'?'full':'quick'}
 function v65ToggleMode(){const m=match();if(!m||trackingTransitionLocked)return;m.captureMode=v65Mode(m)==='full'?'quick':'full';save();point()}
 function v65Button(label,action,selected=false,extra=''){return `<button type="button" class="${selected?'selected ':''}${extra}" ${selected?'aria-pressed="true"':''} onclick="${action}">${esc(label)}</button>`}
-function v65Grid(title,html,cols=3){return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid" style="--cols:${cols}">${html}</div></section>`}
+function v65Grid(title,html,cols=3,extra=''){return `<section class="v65-block ${extra}"><h3>${esc(title)}</h3><div class="v65-grid" style="--cols:${cols}">${html}</div></section>`}
 function v65Field(title,key,values,current,cols=3){return v65Grid(title,values.map(([value,label])=>v65Button(label,`v65Pick('${key}','${value}',this)`,current===value)).join(''),cols)}
 function v65Shell(m,body,back){
   const previous=document.querySelector('.v65-main'),previousContext=previous?.querySelector('.v65-context')?.textContent,scrollTop=previous?.scrollTop||0;
-  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln">${v65Mode(m)==='full'?'FULL':'QUICK'} ⇄</button>${trackingFooter(back)}</div>`,'matches');
+  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}</div><div class="v65-footer">${m.mods.errorPro?`<button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln">${v65Mode(m)==='full'?'FULL':'QUICK'} ⇄</button>`:''}${trackingFooter(back)}</div>`,'matches');
   document.querySelector('.app')?.classList.add('tracking-mode','v65-tracking');
   const current=document.querySelector('.v65-main');
   if(previousContext&&current?.querySelector('.v65-context')?.textContent===previousContext)current.scrollTop=scrollTop;
@@ -11678,7 +11689,7 @@ function v65Decision(){
   v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2><div class="v65-side-labels"><span>${esc(pn)}</span><span>${esc(op)}</span></div><div class="v65-grid" style="--cols:2">${buttons}</div>${direct}<p class="muted">Grün = Punkt gewonnen · Rot = Punkt verloren</p></div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
 }
 function v65DecisionPick(w,k,el){v65Action(el,()=>{const m=match();m.pending=v65Fresh(w,k);m.court=null;m.rally=null;save();v65Details(false)})}
-function v65DoubleFault(el){v65Action(el,()=>{const m=match(),w=serverForCurrentState(m)==='player'?'opponent':'player';m.pending={...v65Fresh(w,'error'),shot:'Doppelfehler',serve:'second',errorPressure:'unforced'};m.court=null;m.rally=null;save();v65Details(false)})}
+function v65DoubleFault(el){v65Action(el,()=>{const m=match(),w=serverForCurrentState(m)==='player'?'opponent':'player';m.pending={...v65Fresh(w,'error'),shot:'Doppelfehler',serve:'second',errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();v65Details(false)})}
 function v65BackDecision(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;save();v65Decision()}
 function v65BackToServe(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;const d=m.serveDraft;if(d){d.complete=false;d.stage=d.second?.in===true?'secondEffect':'firstEffect'}save();v65Serve()}
 function v65ShotOptions(m,p){
@@ -11690,8 +11701,8 @@ function v65ShotOptions(m,p){
   return [...(p.winner===server?((own&&cont)?[]:['Aufschlag']):['Return']),...base];
 }
 function v65ErrorShotMatrix(m,p){
-  const shots=v65ShotOptions(m,p),pressures=[['forced','Erzwungen'],['unforced','Nicht erzwungen'],['ns','Nicht sicher']];
-  const title=p.winner==='player'?'Fehler unter Druck? · Eigener Schlag davor':'Fehler unter Druck? · Eigene Schlagart';
+  const shots=v65ShotOptions(m,p),pressures=[['forced','Forced'],['unforced','Unforced'],['ns','Nicht sicher']];
+  const title=p.winner==='player'?'Fehlerklassifizierung · Eigener Schlag davor':'Fehlerklassifizierung · Eigene Schlagart';
   const cells=shots.filter(x=>x!=='Doppelfehler').flatMap(shot=>pressures.map(([pressure,label])=>`<button type="button" class="${p.errorPressure===pressure?'v65-col-active':''}" aria-label="${esc(shot+' · '+label)}" onclick="v65ErrorShot('${pressure}','${shot}',this)">${esc(shot)}</button>`)).join('');
   const df=shots.includes('Doppelfehler')?`<div class="v65-shortcut">${v65Button('Doppelfehler',"v65ErrorShot('unforced','Doppelfehler',this)")}</div>`:'';
   return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid v65-matrix" style="--cols:3">${pressures.map(([key,label])=>`<div class="v65-matrix-head ${p.errorPressure===key?'v65-col-active':''}">${esc(label)}</div>`).join('')}${cells}</div>${df}<p class="muted">Ein Klick erfasst Fehlerdruck und Schlagart.</p></section>`;
@@ -11700,7 +11711,7 @@ function v65SetShot(m,p,value){
   p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;delete p.v65ReasonOpen;m.court=null;m.rally=null;
 }
 function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
-  const m=match(),p=m.pending;if(p?.kind!=='error'||!['forced','unforced','ns'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
+  const m=match(),p=m.pending;if(!v65PressureNeeded(m,p||{})||!['forced','unforced','ns'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
   v65SetShot(m,p,shot);p.errorPressure=pressure;save();v65Details(true);
 })}
 function v65RallyOptions(m,p){
@@ -11716,10 +11727,11 @@ function v65CourtHtml(m,p){
   const zones=servePlacement?`<div class="v8-serve-target ${side}">${serveZoneLabels(side).map((l,i)=>`<button class="v8-cell ${m.court==='S'+side+i?'selected-cell':''}" aria-label="${l}" onclick="v65Pick('court','S${side}${i}',this)">${l}</button>`).join('')}</div>`:`<div class="v8-court-grid">${Array.from({length:9},(_,i)=>`<button class="v8-cell ${m.court===i?'selected-cell':''}" aria-label="Feld ${i+1}" onclick="v65Pick('court',${i},this)"></button>`).join('')}</div>`;
   return `<section class="v65-block v65-court"><h3>${label} · Feldhälfte ${esc(owner)}</h3><div class="v8-court-wrap"><div class="v8-court-half"><div class="v8-net">NETZ</div><div class="v8-court-lines"><div class="v8-service-line"></div><div class="v8-center-line"></div></div>${zones}<div class="court-player-anchor" aria-hidden="true">${courtPlayerFigure(hand||'')}</div></div></div>${v65Button('Nicht gesehen',"v65Pick('court','ns',this)",m.court==='ns','v65-unknown')}</section>`;
 }
+function v65PressureNeeded(m,p){return !!(m.mods.errorPro&&p.kind==='error'&&p.shot!=='Doppelfehler')}
 function v65ErrorReasonNeeded(m,p){return !!(m.mods.errorPro&&p.kind==='error'&&p.winner==='opponent'&&p.shot!=='Doppelfehler'&&p.errorPressure==='unforced')}
 function v65Ready(m,p){
   if(!p?.winner||!p.kind||!p.shot)return false;
-  if(p.kind==='error'&&!p.errorPressure)return false;
+  if(v65PressureNeeded(m,p)&&!p.errorPressure)return false;
   if(p.shot==='Doppelfehler'&&p.winner==='player')return !!p.opponentServeDetail?.complete;
   if(p.kind==='error'&&!p.errorType)return false;
   if((isOwnReturnError(m,p)||isOwnReturnWinner(m,p))&&!p.returnSide)return false;
@@ -11732,7 +11744,7 @@ function v65Commit(m){if(!m||m.paused||m.finished||trackingTransitionLocked||!v6
 function v65Details(auto=false){
   const m=match(),p=m.pending;if(!p?.kind)return v65Decision();
   if(p.shot==='Doppelfehler'){
-    p.errorPressure='unforced';p.serve='second';m.court=null;m.rally=null;
+    p.errorPressure=m.mods.errorPro?'unforced':(v65Editing(m)?p.errorPressure:null);p.serve='second';m.court=null;m.rally=null;
     if(p.winner==='player'){
       const d=opponentDoubleFaultDetail(m);d.complete=!!(d.first?.errorType&&d.second?.errorType);p.errorType=d.second?.errorType||null;
       if(d.complete&&auto&&!v65Editing(m)){save();v65Commit(m);return}
@@ -11745,11 +11757,11 @@ function v65Details(auto=false){
   if(!v65CourtNeeded(m,p))m.court=null;
   if(auto&&v65Ready(m,p)&&!v65Editing(m)){save();v65Commit(m);return}
   const actor=p.kind==='error'?(p.winner==='player'?m.opponent:m.player):(p.winner==='player'?m.player:m.opponent);
-  const pressureLabels=[['forced','Erzwungen'],['unforced','Nicht erzwungen'],['ns','Nicht sicher']];
+  const pressureLabels=[['forced','Forced'],['unforced','Unforced'],['ns','Nicht sicher']];
   let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?'Fehler':'Winner'}</div>`;
-  if(p.kind==='error'&&!p.shot)body+=v65ErrorShotMatrix(m,p);
+  if(v65PressureNeeded(m,p)&&!p.shot)body+=v65ErrorShotMatrix(m,p);
   else {
-    if(p.kind==='error'&&p.shot!=='Doppelfehler')body+=v65Field('Fehler unter Druck?', 'errorPressure',pressureLabels,p.errorPressure,3);
+    if(v65PressureNeeded(m,p))body+=v65Field('Fehlerklassifizierung', 'errorPressure',pressureLabels,p.errorPressure,3);
     const shots=v65ShotOptions(m,p);
     const title=p.kind==='error'&&p.winner==='player'?'Eigener Schlag vor Gegnerfehler':'Schlagart';
     body+=p.shot?`<div class="v65-chosen"><span>${esc(title)}: <b>${esc(p.shot)}</b></span>${v65Button('Ändern',"v65ChangeShot()")}</div>`:v65Field(title,'shot',shots.map(x=>[x,x]),p.shot,3);
@@ -11774,8 +11786,8 @@ function v65Pick(key,value,el){v65Action(el,()=>{
   if(key==='court'||key==='rally')m[key]=value;
   else if(key==='shot'){
     if(!v65ShotOptions(m,p).includes(value))return;
-    v65SetShot(m,p,value);
-  }else if(key==='errorPressure'){p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen}}
+    v65SetShot(m,p,value);if(!m.mods.errorPro)p.errorPressure=null;
+  }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen}}
   else if(key==='oppFirst'||key==='oppSecond'){const d=opponentDoubleFaultDetail(m);d[key==='oppFirst'?'first':'second']={in:false,errorType:value}}
   else p[key]=value;
   save();v65Details(true);
@@ -11783,17 +11795,17 @@ function v65Pick(key,value,el){v65Action(el,()=>{
 // Own serve: choose valid placement OR fault type in one tap, then effect OR direct type.
 function v65Serve(){
   const m=match(),d=serveDraft(m),stage=d.stage||'firstOutcome',key=stage.startsWith('second')?'second':'first',no=key==='first'?1:2,side=serveSide(m),s=d[key]||{};
-  let body=`<div class="v65-context">${esc(m.player)} · ${no}. Aufschlag · ${side==='right'?'rechts':'links'}</div>`;
+  let body=`<div class="v65-context v65-serve-context"><strong>${no}. Aufschlag</strong><span>${esc(m.player)} · ${side==='right'?'rechts':'links'}</span></div>`;
   const errors=['Netz','Lang','Seitlich innen','Seitlich außen'];
   const effectStage=stage.endsWith('Effect')||stage.endsWith('Direct');
   if(!effectStage){
-    body+=v65Grid('Drin · Platzierung',serveZoneLabels(side).map(x=>v65Button(x,`v65ServePick('${key}','placement','${x}',this)`,s.in===true&&s.placement===x)).join(''),3);
-    body+=v65Grid('Fehler · Ort',errors.map(x=>v65Button(x,`v65ServePick('${key}','fault','${x}',this)`,s.in===false&&s.errorType===x)).join(''),2);
+    body+=v65Grid('Aufschlag drin · Platzierung',serveZoneLabels(side).map(x=>v65Button(x,`v65ServePick('${key}','placement','${x}',this)`,s.in===true&&s.placement===x)).join(''),3,'v65-serve-in');
+    body+=v65Grid('Aufschlagfehler · Ort',errors.map(x=>v65Button(x,`v65ServePick('${key}','fault','${x}',this)`,s.in===false&&s.errorType===x)).join(''),2,'v65-serve-fault');
     body+='<p class="muted">Seitlich innen = zur Mittellinie · außen = zur Seitenlinie.</p>';
   }else{
     body+=`<div class="v65-chosen"><span>Platzierung: <b>${esc(s.placement||'–')}</b></span>${v65Button('Ändern',"v65ServeBack()")}</div>`;
     body+=v65Grid('Return kam zurück',[['weak','Schwacher Return'],['neutral','Normaler Ballwechsel'],['strong','Starker Return']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','effect','${x}',this)`,s.effect===x)).join(''),3);
-    body+=v65Grid('Direkter Punkt',[['ace','Ass'],['forcedReturnError','Erzwungener Returnfehler'],['neutralReturnError','Neutraler Returnfehler'],['attackReturnError','Angriffsreturn verfehlt']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x)).join(''),2);
+    body+=v65Grid('Direkter Punkt',[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Neutraler Returnfehler'],['attackReturnError','Angriffsreturn verfehlt']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x)).join(''),2);
   }
   v65Shell(m,body,'v65ServeBack()');
 }
@@ -11809,13 +11821,13 @@ function v65ServePick(key,kind,value,el){v65Action(el,()=>{
     d[key]={in:true,placement:value,side:serveSide(m)};if(key==='first')d.second={};d.stage=key+'Effect';
   }else if(kind==='fault'){
     d[key]={in:false,errorType:value};if(key==='first'){d.second={};d.stage='secondOutcome'}else{
-      d.stage='secondError';d.complete=true;m.pending={...v65Fresh('opponent','error'),shot:'Doppelfehler',serve:'second',errorType:value,errorPressure:'unforced'};m.court=null;m.rally=null;save();finishPoint();return;
+      d.stage='secondError';d.complete=true;m.pending={...v65Fresh('opponent','error'),shot:'Doppelfehler',serve:'second',errorType:value,errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();finishPoint();return;
     }
   }else if(kind==='effect'){
     d[key].effect=value;delete d[key].directType;d.stage=key+'Effect';d.complete=true;m.pending=null;m.court=null;m.rally=null;save();v65Decision();return;
   }else if(kind==='direct'){
     d[key].effect='direct';d[key].directType=value;d.stage=key+'Direct';d.complete=true;const ace=value==='ace';
-    m.pending={...v65Fresh('player',ace?'winner':'error'),shot:ace?'Aufschlag':'Return',serve:key,errorPressure:ace?null:value==='forcedReturnError'?'forced':value==='neutralReturnError'?'unforced':'ns'};m.court=null;m.rally=m.mods.rally?'1':null;save();finishPoint();return;
+    m.pending={...v65Fresh('player',ace?'winner':'error'),shot:ace?'Aufschlag':'Return',serve:key,errorPressure:ace||!m.mods.errorPro?null:value==='forcedReturnError'?'forced':value==='neutralReturnError'?'unforced':'ns'};m.court=null;m.rally=m.mods.rally?'1':null;save();finishPoint();return;
   }
   save();v65Serve();
 })}
