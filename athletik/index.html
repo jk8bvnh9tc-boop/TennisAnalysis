@@ -70,8 +70,15 @@ const tests = {
   triple: {name:"Dreisprung", unit:"m", goal:"jump"},
   five: {name:"Fünfsprung", unit:"m", goal:"jump"},
   slalom: {name:"Ballprellen mit Slalomlauf", unit:"s", goal:"coord", lower:true},
-  split: {name:"Split-Step & Rückkehr", unit:"/ 10", goal:"feet", max:10},
-  recovery: {name:"Split-Step & Recovery im Ballwechsel", unit:"/ 10", goal:"transfer", max:10}
+  split: {name:"Split-Step & Rückkehr", unit:"/ 10", goal:"feet", max:10, retired:true},
+  recovery: {name:"Split-Step & Recovery im Ballwechsel", unit:"/ 10", goal:"transfer", max:10, retired:true},
+  rope30: {name:"Seilspringen · 30 s", unit:"Wdh.", goal:"coord", count:true},
+  rope60: {name:"Seilspringen · 60 s", unit:"Wdh.", goal:"coord", count:true},
+  rope: {name:"Seilspringen · Max. Wdh.", unit:"Wdh.", goal:"coord", count:true},
+  racketTap30: {name:"Ball auf dem Schläger tippen · 30 s", unit:"Wdh.", goal:"coord", count:true},
+  racketAlternate30: {name:"Ball auf dem Schläger tippen · Seitenwechsel · 30 s", unit:"Wdh.", goal:"coord", count:true},
+  racketTap: {name:"Ball auf dem Schläger tippen · ohne Zeit (bisher)", unit:"Wdh.", goal:"coord", count:true, retired:true},
+  racketAlternate: {name:"Ball auf dem Schläger tippen · Seitenwechsel · ohne Zeit (bisher)", unit:"Wdh.", goal:"coord", count:true, retired:true}
 };
 const templates = [
   {id:"a", title:"Absprung & Wurf", goal:"jump", minutes:10, focus:"Beidbeiniger Absprung mit Armschwung, stabile Landung und sauberer Wurfrhythmus.", exercises:[
@@ -89,18 +96,25 @@ const tnbLink = "https://chatgpt.com/library?file_id=libfile_8a0b7baa3fe08191a7f
 const nrwLink = "https://www.norbert-gymnasium.de/wp-content/uploads/downloads/sportschule/Motorischer-Test-fuer-NRW-Testanleitung.pdf";
 const sources = {};
 tests.medSide = {name:"Medizinball · seitlicher Wurf",unit:"m",goal:"throw"};
-tests.hop = {name:"Doppel-Hop",unit:"m",goal:"jump"};
+tests.hop = {name:"Doppel-Hop",unit:"m",goal:"jump",retired:true};
 Object.assign(sources,{
   long:{page:9,official:"Schluss-Sprung im Team. Beide Füße an der Linie, ein Sprung ohne Anlauf. Die hinterste Landestelle wird zum Start des nächsten Kindes. Gewertet wird die Teamweite nach vier Sprüngen.",practice:"Drei gültige Einzelversuche unter gleichen Bedingungen. Von der Linie bis zur hintersten Landespur messen. Das Ziel von 1,90 m ist Bellas persönlicher Trainingswert."},
   double:{page:7,official:"Doppel-Schluss-Sprung im Team. Aus paralleler Fußstellung zwei Schlusssprünge ohne Anlauf. Die hinterste Landestelle markiert den Start des nächsten Kindes.",practice:"Einzelweite von der Startlinie bis zur hintersten Landespur. Sprungfolge und Untergrund gleich halten."},
   triple:{page:8,official:"Drei Sprünge aus Schrittstellung ohne Anlauf, ein Fuß steht an der Linie. Das nächste Kind startet an der hintersten Landestelle des vorherigen Kindes.",practice:"Für Einzelmessungen die verwendete Fußfolge und den Startfuß in der Messreihe festhalten."},
-  five:{practice:"Fünf aufeinanderfolgende Sprünge aus dem Stand. Fußfolge und Schlusslandung vorab festlegen und dokumentieren. Der dokumentierte TNB-Doppel-Hop wird separat erfasst."},
-  hop:{page:10,official:"Aus Schrittstellung ohne Anlauf. Fußfolge links–links–rechts–rechts mit beidbeiniger Schlusslandung. Im Team wird von der hintersten Landestelle weitergesprungen.",practice:"Einzelweite in einer eigenen Messreihe protokollieren."},
+  five:{page:10,official:"Beim TNB als Doppel-Hop geführt. Ohne Anlauf aus der Schrittstellung, Fußfolge links–links–rechts–rechts mit beidbeiniger Schlusslandung.",practice:"Von der Startlinie bis zur hintersten Spur der Schlusslandung messen. Bei abweichender Fußfolge eine eigene Messreihe verwenden."},
+  hop:{page:10,official:"Aus Schrittstellung ohne Anlauf. Fußfolge links–links–rechts–rechts mit beidbeiniger Schlusslandung. Im Team wird von der hintersten Landestelle weitergesprungen.",practice:"Die Gesamtweite von der Startlinie bis zur hintersten Spur der beidbeinigen Schlusslandung messen. In einer eigenen Messreihe in Metern erfassen."},
   medFront:{page:12,official:"Beidarmiges Stoßen mit 1 kg. Aus parallelem Stand ohne Anlauf aus Brusthöhe nach vorn, ohne seitliche Rumpfdrehung. Das nächste Kind stößt vom ersten Aufprallpunkt weiter.",practice:"Weite bis zum ersten Bodenkontakt in Metern. Ballgewicht und Wurfform in der Messreihe festhalten."},
   medOver:{page:11,official:"Beidarmiger Überkopfwurf nach vorn mit 1 kg aus parallelem Stand ohne Anlauf. Das nächste Kind wirft vom Aufprallpunkt weiter.",practice:"Wurfweite bis zum ersten Aufprall. Ballgewicht und Untergrund festhalten."},
   medBack:{page:14,official:"Beidarmiger Schockwurf rückwärts über Kopf mit 1 kg, hüftbreiter Stand mit dem Rücken zur Wurfrichtung. Im Team geht es am Aufprallpunkt weiter.",practice:"Wurfweite bis zum ersten Aufprall. Ballgewicht und Untergrund festhalten."},
   medSide:{page:13,official:"Beidarmiger Seitschockwurf auf Hüfthöhe mit 1 kg, rechte oder linke Seite. Das nächste Kind wirft vom Aufprallpunkt weiter.",practice:"Rechts und links in getrennten Messreihen führen."},
   slalom:{page:17,official:"Koordinationsslalom als Teamstaffel. Stangen im Abstand von 2 m entlang der Doppelauslinie. Tennisball mit dem Schläger im Langgriff auf den Boden prellen, durch den Slalom hin und zurück. Bei Ballverlust ab der Verluststelle fortsetzen.",practice:"Einzelzeit in Sekunden. Aufbau, Strecke, Ball, Schläger oder Hand und Fehlerregel dokumentieren. Handprellen als eigene Messreihe führen."},
+  rope30:{practice:"Zähle alle sauberen Sprünge in 30 Sekunden. Nach einem Fehler weiterspringen, die Zeit läuft weiter. Seil und Sprungart gleich halten."},
+  rope60:{practice:"Zähle alle sauberen Sprünge in 60 Sekunden. Nach einem Fehler weiterspringen, die Zeit läuft weiter. Seil und Sprungart gleich halten."},
+  racketTap30:{practice:"Tippe den Ball mit derselben Schlagfläche nach oben. Zähle alle gültigen Kontakte in 30 Sekunden. Fällt der Ball herunter, starte bei laufender Zeit neu und zähle weiter."},
+  racketAlternate30:{practice:"Tippe den Ball abwechselnd mit der Vorhand- und Rückhandseite nach oben. Zähle gültige Kontakte in 30 Sekunden. Nach Bodenkontakt oder falscher Schlagfläche neu ansetzen. Zeit und gültige Zählung laufen weiter."},
+  rope:{practice:"Zähle ohne Zeitlimit die aufeinanderfolgenden sauberen Sprünge bis zum ersten Fehler. Seil und Sprungart gleich halten."},
+  racketTap:{practice:"Tippe den Ball mit derselben Schlagfläche nach oben. Zähle die aufeinanderfolgenden Schlägerkontakte bis zum ersten Bodenkontakt."},
+  racketAlternate:{practice:"Tippe den Ball abwechselnd mit der Vorhand- und Rückhandseite nach oben. Jeder korrekte Kontakt zählt. Die Serie endet bei Bodenkontakt oder falscher Schlagfläche."},
   split:{practice:"Zehn Startsignale. Eine Wiederholung zählt bei zeitgerechtem Split-Step, aktivem ersten Schritt und Rückkehr zur Markierung."},
   recovery:{practice:"Zehn Feeds oder Ballwechselstarts mit gleichem Aufbau. Eine Wiederholung zählt bei Rückkehr in die spielbereite Position und Split-Step beim nächsten Ballkontakt."}
 });
@@ -156,7 +170,11 @@ try {
 function validate(data) {
   const string = value => typeof value === "string";
   const validDate = value => string(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(+fromISO(value)) && iso(fromISO(value)) === value;
-  const valueOK = (id, value) => Number.isFinite(value) && value >= (tests[id].max ? 0 : .01) && (!tests[id].max || (Number.isInteger(value) && value <= tests[id].max));
+  const valueOK = (id, value) => {
+    const test = tests[id];
+    if (test.count || test.max) return Number.isSafeInteger(value) && value >= 0 && value <= (test.max ?? Number.MAX_SAFE_INTEGER);
+    return Number.isFinite(value) && value >= .01;
+  };
   const unique = entries => new Set(entries.map(entry => entry.id)).size === entries.length;
   const profile = data?.profile;
   if (data?.version !== 1 || !profile || !string(profile.name) || (profile.birthday !== "" && !validDate(profile.birthday)) || !string(profile.goals)) throw Error("Das Spielerprofil oder die Dateiversion ist ungültig.");
@@ -212,12 +230,27 @@ const area = (label,name,value = "", attrs = "") => `<label class="field full">$
 const options = (entries, current) => entries.map(([key,label]) => `<option value="${esc(key)}" ${key === current ? "selected" : ""}>${esc(label)}</option>`).join("");
 const goalOptions = Object.entries(goals).map(([key,g]) => [key,g.name]);
 const testOptions = Object.entries(tests).map(([key,t]) => [key,t.name]);
+const testGroups = [
+  ["Würfe", ["medOver","medSide","medBack","medFront"]],
+  ["Sprünge", ["long","double","triple","five"]],
+  ["Koordination", testOptions
+    .filter(([key]) => tests[key].goal === "coord" && !tests[key].retired)
+    .sort(([,a],[,b]) => a.localeCompare(b,"de"))
+    .map(([key]) => key)]
+];
+const groupedTestOptions = selected => {
+  const historical = tests[selected]?.retired ? options([[selected,tests[selected].name]], selected) : "";
+  return historical + testGroups.map(([label,keys]) =>
+    `<optgroup label="${esc(label)}">${options(keys.map(key => [key,tests[key].name]),selected)}</optgroup>`
+  ).join("");
+};
+const visibleTest = key => !tests[key].retired || Object.hasOwn(state.targets,key) || state.results.some(r => r.test === key);
 const goalName = key => goals[key].name;
 const metric = (label,value,detail) => `<div class="metric"><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(detail)}</small></div>`;
 const pageHead = (title,subtitle,action = "") => `<div class="heading"><div><h1>${esc(title)}</h1><p class="sub">${esc(subtitle)}</p></div><div class="actions">${action}</div></div>`;
 const fmt = (value,test) => {
   const unit = tests[test].unit;
-  const formatted = unit === "/ 10" ? num(value) : new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+  const formatted = tests[test].count || tests[test].max ? num(value,0) : new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
   return formatted + " " + unit;
 };
 const bestAttempt = row => {
@@ -234,7 +267,7 @@ const age = () => {
   return y - by - Number(m < bm || (m === bm && d < bd));
 };
 function filterBar({test = true, dates = true, series = false} = {}) {
-  const list = testOptions.filter(([key]) => goalMatches(tests[key].goal));
+  const list = testOptions.filter(([key]) => visibleTest(key) && goalMatches(tests[key].goal));
   const seriesList = [...new Set(rows().map(r => r.setup))].sort();
   return `<div class="filters">
     ${test ? `<label>Test<select data-filter="test">${options([["","Alle Tests"],...list],filters.test)}</select></label>` : ""}
@@ -320,7 +353,7 @@ function trainingView() {
   <section class="card"><div class="section-head"><h2>Trainingsvorlagen</h2><span class="small">Je 10 Minuten nach dem Aufwärmen</span></div><p class="sub">Diese Zusatzblöcke lassen sich neben dem TNB-Training einplanen. Dauer, Übungen und Kriterien sind bearbeitbar.</p>${templates.map(t => `<div class="item-row"><div><strong>${t.title}</strong><p class="small">${t.focus}</p></div>${btn("Übernehmen","template","small-btn",t.id)}</div>`).join("")}</section></div>`;
 }
 function compareView() {
-  const testsToCompare = Object.entries(tests).filter(([key,t]) => (!filters.test || filters.test === key) && goalMatches(t.goal));
+  const testsToCompare = Object.entries(tests).filter(([key,t]) => visibleTest(key) && (!filters.test || filters.test === key) && goalMatches(t.goal));
   const currentRows = rows();
   let weekFrom = filters.from || (filters.to ? monday(filters.to) : monday(today()));
   let weekTo = filters.to || shift(weekFrom,6);
@@ -343,7 +376,7 @@ function compareView() {
   }).join("")}</section></div>`;
 }
 function refsView() {
-  const cards = Object.entries(tests).filter(([key,t]) => (!filters.test || filters.test === key) && goalMatches(t.goal));
+  const cards = Object.entries(tests).filter(([key,t]) => visibleTest(key) && (!filters.test || filters.test === key) && goalMatches(t.goal));
   return `${pageHead("Teststandards","Offizielle Turnierregeln, allgemeine Referenzen und eigene Trainingsmessungen.")}
   <div class="stack sources"><section class="card">${filterBar({dates:false})}<p class="note">Die TNB-Beschreibung dokumentiert Teamwettbewerbe des Mehrkampfs 2025. Welches Format für einen Jahrgang am nächsten Testtermin gilt, bleibt offen. Individuelle TNB-Grenzwerte sind nicht belegt.</p></section>
   <section class="card"><h2>Allgemeine Vergleichswerte</h2><p>Motorischer Test NRW · Standweitsprung · Mädchen · höchste Leistungsklasse (Prozentrang 81–100)</p><div class="table-wrap sub"><table><thead><tr><th>Alter</th><th>Untergrenze laut NRW-Tabelle</th></tr></thead><tbody><tr><td>8 Jahre</td><td>über 137 cm</td></tr><tr><td>9 Jahre</td><td>über 146 cm</td></tr><tr><td>10 Jahre</td><td>über 154 cm</td></tr></tbody></table></div><p>Für einen Vergleich gelten das NRW-Protokoll und das Alter am Testtag. Die Tabelle gibt die Untergrenze der höchsten Leistungsklasse an. Die Top-2-%-Schwelle und der individuelle Rang im TNB bleiben offen. Vergleichswerte für die übrigen Tests bleiben offen.</p><p><a href="${nrwLink}" target="_blank" rel="noopener">Testanleitung NRW, Tabellen 9–11 ↗</a></p></section>
@@ -401,13 +434,18 @@ function openForm(title,body,save,remove) {
 function updateEntry(list,entry) {
   return list.some(row => row.id === entry.id) ? list.map(row => row.id === entry.id ? entry : row) : [...list,entry];
 }
-function testInputAttrs(test) {
-  return tests[test].max ? 'min="0" max="10" step="1"' : 'min="0.01" step="0.01"';
+function testInputRange(key) {
+  const {count,max} = tests[key];
+  return {min:count || max ? 0 : .01,step:count || max ? 1 : .01,max};
+}
+function testInputAttrs(key) {
+  const {min,step,max} = testInputRange(key);
+  return `min="${min}" step="${step}"${max ? ` max="${max}"` : ""}`;
 }
 function resultEditor(testId, existing) {
   const r = existing || {id:id(),test:testId || "long",date:today(),setup:"Training",conditions:"",notes:"",attempts:[undefined,undefined,undefined]};
   const form = openForm(existing ? "Testergebnis bearbeiten" : "Testergebnis erfassen",`<div class="form-grid">
-    <label class="field full test-choice">Übung auswählen<select name="test">${options(testOptions,r.test)}</select></label>
+    <label class="field full test-choice">Übung auswählen<select name="test">${groupedTestOptions(r.test)}</select></label>
     ${field("Datum","date",r.date,{type:"date",attrs:"required"})}
     ${field("Messreihe","setup",r.setup,{full:true,attrs:'required maxlength="90" list="setup-list"'})}<datalist id="setup-list"></datalist>
     ${area("Bedingungen","conditions",r.conditions,'maxlength="500" placeholder="Untergrund, Aufwärmen, Ballgewicht oder Slalomaufbau"')}
@@ -449,13 +487,14 @@ function resultEditor(testId, existing) {
   }
   function setupInfo() {
     const t = tests[select.value];
+    const {min,step,max} = testInputRange(select.value);
     $("#attempt-unit").textContent = "(" + t.unit + ")";
     $("#protocol").textContent = sources[select.value]?.practice || "Halte das Messprotokoll in den Bedingungen fest.";
     $("#setup-list").innerHTML = options([...new Set(state.results.filter(row => row.test === select.value).map(row => row.setup))].map(s => [s,s]));
     [...holder.querySelectorAll('input[type="number"]')].forEach(input => {
-      input.min = t.max ? 0 : .01;
-      input.step = t.max ? 1 : .01;
-      if (t.max) input.max = t.max;
+      input.min = min;
+      input.step = step;
+      if (max) input.max = max;
       else input.removeAttribute("max");
     });
     live();
