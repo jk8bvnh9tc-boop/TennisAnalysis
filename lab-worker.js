@@ -1,6 +1,6 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}65.1`;
+const cacheName = `${cachePrefix}66.0.1`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'matchdna.html', 'reactiondna.html',
   'athletik/', 'athletik/index.html',
