@@ -1,14 +1,14 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}64.1`;
+const cacheName = `${cachePrefix}64.2`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'matchdna.html', 'reactiondna.html',
-  'athletik/', 'athletik/index.html', 'athletik/app.js', 'athletik/data.js', 'athletik/style.css',
+  'athletik/', 'athletik/index.html', 'athletik/app.js?v=642', 'athletik/data.js', 'athletik/style.css?v=642',
   'manifest.webmanifest?v=64', 'apple-touch-icon.png?v=631',
   'favicon-32x32.png?v=631', 'favicon.svg?v=631', 'icon-192.png?v=631',
   'icon-512.png?v=631', 'icon-512-maskable.png?v=631'
 ];
-const freshPages = new Set(['./', 'index.html', 'matchdna.html'].map(path => new URL(path, base).href));
+const freshPages = new Set(['./', 'index.html', 'matchdna.html', 'reactiondna.html', 'athletik/', 'athletik/index.html'].map(path => new URL(path, base).href));
 const urls = new Set(paths.map(path => new URL(path, base).href));
 
 self.addEventListener('install', event => {
