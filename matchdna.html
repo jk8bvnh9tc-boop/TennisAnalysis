@@ -3087,7 +3087,7 @@ body.us-open .dev-report-launch-copy{color:#60798c}
 @media print{.lab-home{display:none}}
 </style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V64.0';
+const APP_VERSION='Beta 1.0 · V64.1';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -3834,6 +3834,90 @@ async function exportMatchDataJson(){
   }
 }
 
+const matchBackupCollections = ['players','matches','matchArchive','opponents','opponentMatches'];
+
+function readMatchBackup(input){
+  const formal = input?.exportFormat === 'MatchDNA Tennis raw match data';
+  const raw = !input?.exportFormat && input?.settings && Array.isArray(input.players);
+  if (!(formal && [1,2,3].includes(input.schemaVersion)) && !raw) {
+    throw Error('Wähle einen MatchDNA-Export oder eine MatchDNA-Lokalsicherung.');
+  }
+  if (!Array.isArray(input.players) || !Array.isArray(input.matches)) {
+    throw Error('Die Datei enthält keine gültigen Spielerprofile oder Matches.');
+  }
+  const next = Object.fromEntries(matchBackupCollections.map(key => {
+    const rows = input[key] ?? [];
+    if (!Array.isArray(rows) || rows.some(row => typeof row?.id !== 'string' || !row.id) ||
+        new Set(rows.map(row => row.id)).size !== rows.length) {
+      throw Error('Die Datei enthält unvollständige oder doppelte Einträge.');
+    }
+    return [key, rows];
+  }));
+  if (!matchBackupCollections.some(key => next[key].length) ||
+      next.players.some(p => typeof p.name !== 'string' || !p.name.trim()) ||
+      [...next.matches, ...next.matchArchive].some(m => !Array.isArray(m.points))) {
+    throw Error('Die Datei enthält keine wiederherstellbaren oder beschädigte Matchdaten.');
+  }
+  const active = next.players.some(p => p.id === input.activePlayerId)
+    ? input.activePlayerId : next.players[0]?.id ?? null;
+  const development = normalizeDevelopmentFocusState({...input,activePlayerId:active});
+  const settings = input.matchSettings ?? input.settings ?? {};
+  return {
+    ...next,
+    activePlayerId:active,
+    currentMatchId:next.matches.some(m => m.id === input.currentMatchId && !m.finished) ? input.currentMatchId : null,
+    developmentSelections:input.developmentSelections ?? {},
+    developmentFocusByPlayer:development.byPlayer,
+    developmentFocusHistoryByPlayer:development.history,
+    settings:Object.fromEntries(['startScore','ad','thirdSet','appearance'].filter(key => Object.hasOwn(settings,key)).map(key => [key,settings[key]]))
+  };
+}
+
+function openMatchBackupImport(){
+  const fileInput = document.getElementById('match-backup-file');
+  fileInput.value = '';
+  fileInput.click();
+}
+
+async function previewMatchBackup(fileInput){
+  const file = fileInput.files[0];
+  const preview = document.getElementById('match-backup-preview');
+  const confirmButton = document.getElementById('match-backup-confirm');
+  confirmButton.hidden = true;
+  confirmButton.onclick = null;
+  if (!file) return;
+  preview.textContent = 'Sicherung wird gelesen …';
+  try {
+    if (file.size > 20 * 1024 * 1024) throw Error('Die Sicherung ist größer als 20 MB.');
+    const next = readMatchBackup(JSON.parse(await file.text()));
+    const storageBefore = localStorage.getItem(KEY);
+    const current = storageBefore === null ? {} : JSON.parse(storageBefore);
+    if (matchBackupCollections.some(key => current?.[key]?.length || state[key]?.length)) {
+      throw Error('In diesem Browser liegen bereits MatchDNA-Daten. Der Import ist nur in einen leeren Datenstand möglich.');
+    }
+    const names = next.players.map(p => p.name).join(', ');
+    preview.textContent = next.players.length + ' Profile' + (names ? ' (' + names + ')' : '') + ' · ' +
+      (next.matches.length + next.matchArchive.length) + ' Matches. Bestätige, um die Daten auf diesem Gerät zu speichern.';
+    confirmButton.hidden = false;
+    confirmButton.onclick = () => {
+      try {
+        if (localStorage.getItem(KEY) !== storageBefore) throw Error('Der lokale Stand hat sich geändert. Wähle die Datei erneut.');
+        const imported = {...state,...next,settings:{...state.settings,...next.settings}};
+        localStorage.setItem(KEY,JSON.stringify(imported));
+        state = load();
+        applyAppearance();
+        diagnosticsPage();
+        toast('MatchDNA-Daten wiederhergestellt.');
+      } catch (error) {
+        preview.textContent = error.name === 'QuotaExceededError' ? 'Der lokale Speicher ist voll.' : error.message;
+        confirmButton.hidden = true;
+      }
+    };
+  } catch (error) {
+    preview.textContent = error instanceof SyntaxError ? 'Die Datei oder der lokale Datenstand enthält ungültiges JSON.' : error.message;
+  }
+}
+
 function diagnosticsPage(){
   shell('Beta & Diagnose',`<button class="analysis-back" onclick="settings()">↩ ZURÜCK ZU EINSTELLUNGEN</button>
     <div class="card"><div class="section">Beta & Diagnose</div><h2>Technische Informationen</h2><p class="muted">Dieser Bereich enthält nur technische Metadaten und Zählwerte – keine Spieler-, Gegner- oder Matchinhalte.</p>
@@ -3863,6 +3947,14 @@ function diagnosticsPage(){
       </div>
       <button class="primary" style="width:100%;margin-top:14px" onclick="exportMatchDataJson()">MATCHDATEN EXPORTIEREN · JSON</button>
       <div class="v61-access-note" style="margin-top:10px">Auf iPhone/iPad öffnet sich – sofern unterstützt – das Teilen-Menü. Dort kann die JSON-Datei z. B. in „Dateien“ gesichert und anschließend hier hochgeladen werden.</div>
+    </div>
+    <div class="card">
+      <h2>Matchdaten wiederherstellen</h2>
+      <p class="muted">Wähle eine MatchDNA-JSON-Sicherung aus der Dateien-App. Die Datei bleibt auf deinem Gerät.</p>
+      <input id="match-backup-file" type="file" accept=".json,application/json" onchange="previewMatchBackup(this)" hidden>
+      <button class="secondary" style="width:100%" onclick="openMatchBackupImport()">JSON-SICHERUNG AUSWÄHLEN</button>
+      <p id="match-backup-preview" class="muted" role="status"></p>
+      <button id="match-backup-confirm" class="primary" type="button" hidden>WIEDERHERSTELLEN</button>
     </div>`,'');
 }
 

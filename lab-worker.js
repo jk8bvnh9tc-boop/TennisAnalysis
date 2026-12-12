@@ -1,6 +1,6 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}64.0-recovery`;
+const cacheName = `${cachePrefix}64.1`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'matchdna.html', 'reactiondna.html',
   'athletik/', 'athletik/index.html', 'athletik/app.js', 'athletik/data.js', 'athletik/style.css',
@@ -8,7 +8,7 @@ const paths = [
   'favicon-32x32.png?v=631', 'favicon.svg?v=631', 'icon-192.png?v=631',
   'icon-512.png?v=631', 'icon-512-maskable.png?v=631'
 ];
-const hubUrls = new Set(['./', 'index.html'].map(path => new URL(path, base).href));
+const freshPages = new Set(['./', 'index.html', 'matchdna.html'].map(path => new URL(path, base).href));
 const urls = new Set(paths.map(path => new URL(path, base).href));
 
 self.addEventListener('install', event => {
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.mode === 'navigate') url.search = '';
   if (!urls.has(url.href)) return;
-  if (request.mode === 'navigate' && hubUrls.has(url.href)) {
+  if (request.mode === 'navigate' && freshPages.has(url.href)) {
     event.respondWith((async () => {
       try {
         const response = await fetch(request, {cache: 'no-cache'});
