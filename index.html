@@ -39,64 +39,6 @@
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </nav>
-    <details style="margin-top:24px">
-      <summary>Vorhandene MatchDNA-Daten prüfen</summary>
-      <p id="recovery-status" role="status">Die Prüfung liest den Speicher direkt auf dieser Startseite.</p>
-      <button id="recovery-check" type="button">Speicher prüfen</button>
-      <button id="recovery-export" type="button" hidden>Lokalen Stand sichern</button>
-    </details>
   </main>
-<script>
-(() => {
-  const status = document.getElementById('recovery-status');
-  const save = document.getElementById('recovery-export');
-  let snapshot = null;
-
-  document.getElementById('recovery-check').addEventListener('click', () => {
-    snapshot = null;
-    save.hidden = true;
-    try {
-      const raw = localStorage.getItem('tennis-analysis-v6');
-      if (raw === null) {
-        status.textContent = 'Auf dieser Startseite ist kein MatchDNA-Speichereintrag vorhanden.';
-        return;
-      }
-      const bytes = new Blob([raw]).size;
-      snapshot = raw;
-      save.hidden = false;
-      const state = JSON.parse(raw);
-      const count = key => Array.isArray(state?.[key]) ? state[key].length : 0;
-      const matches = count('matches') + count('matchArchive');
-      status.textContent = `${count('players')} Profile · ${matches} Matches · ${bytes} B lokaler Speicher`;
-    } catch {
-      status.textContent = snapshot === null
-        ? 'Der lokale Speicher ist hier nicht zugänglich.'
-        : 'Ein Speichereintrag ist vorhanden. Er lässt sich als Rohdatei sichern.';
-    }
-  });
-
-  save.addEventListener('click', async () => {
-    if (snapshot === null) return;
-    const filename = 'MatchDNA-Lokalsicherung-' + new Date().toISOString().slice(0, 10) + '.json';
-    const file = new File([snapshot], filename, {type: 'application/json'});
-    if (navigator.share && navigator.canShare?.({files: [file]})) {
-      try {
-        await navigator.share({files: [file]});
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
-    const url = URL.createObjectURL(file);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-})();
-</script>
 </body>
 </html>
