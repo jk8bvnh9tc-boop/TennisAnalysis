@@ -3157,9 +3157,11 @@ body.us-open :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-
 
 /* V66.2 Improve */
 .v662-improve h2{color:var(--v66-text);font-size:22px;line-height:1.2;margin:5px 0 8px}.v662-training{border-top:1px solid var(--v66-line);margin-top:15px;padding-top:14px}.v662-training-priority{font-size:12px;letter-spacing:.07em;color:var(--v66-accent);font-weight:850;margin-bottom:5px}.v662-training h3{font-size:20px;line-height:1.25;color:var(--v66-text);margin:0 0 12px}.v662-training-label{color:var(--v66-accent);font-size:12px;font-weight:850;margin:10px 0 4px}.v662-training p{color:var(--v66-text);font-size:14px;line-height:1.48;margin:0 0 9px}.v662-training-metric{background:var(--v66-soft);border:1px solid var(--v66-line);border-radius:10px;padding:12px;margin:12px 0 5px}.v662-training-metric .v662-training-label{margin-top:0}.v662-training-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.v662-training-pair>div{border:1px solid var(--v66-line);border-radius:8px;background:var(--v66-bg);padding:8px;display:grid;gap:4px;min-width:0}.v662-training-pair small{color:var(--v66-muted);font-size:11px}.v662-training-pair strong{font-size:14px;color:var(--v66-text);overflow-wrap:anywhere;line-height:1.35}.v662-training-metric p{color:var(--v66-muted);font-size:12px;margin-bottom:0}.v662-training .v66-note{display:block}
+/* V66.3.0 Entwicklung */
+.v663-context,.v663-summary,.v663-focus,.v663-answer{padding:15px;margin-bottom:12px}.v663-context h2,.v663-summary h2,.v663-focus h2{font-size:21px;line-height:1.28;margin:5px 0 9px}.v663-context p,.v663-summary p,.v663-focus p{font-size:14px;line-height:1.48;margin:6px 0}.v663-focus h3{font-size:17px;line-height:1.35;margin:5px 0 7px}.v663-context .v66-note,.v663-summary .v66-note,.v663-answer .v66-note{display:block;font-size:12px;line-height:1.45;margin-top:12px}.v663-finding>div:last-child{min-width:0;flex:1}.v663-finding p{overflow-wrap:anywhere}.v663-up{color:#17643d}.v663-down{color:#a03932}body.dark .v663-up{color:#a7e0ba}body.dark .v663-down{color:#f0b4ab}@media(prefers-color-scheme:dark){body[data-appearance="system"] .v663-up{color:#a7e0ba}body[data-appearance="system"] .v663-down{color:#f0b4ab}}
 </style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V66.2';
+const APP_VERSION='Beta 1.0 · V66.3.0';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -10623,7 +10625,8 @@ function openDevelopmentReport(){
   `,'development');
 }
 
-function development(){
+function developmentExpert(){
+  if(!hasProductAccess('development'))return openProductFeature('development');
   const matches=devRecentMatches();
   if(!matches.length){
     shell('Entwicklung',`<div class="card"><h2>Entwicklung</h2><p class="muted">Aktuell ist kein Match für die Entwicklungsansicht auswählbar.</p><button class="primary" style="width:100%" onclick="showDevelopmentMatches()">MATCHES AUSWÄHLEN</button></div>`,'development');return
@@ -10664,7 +10667,7 @@ function development(){
       </div>`;
 
   shell('Entwicklung',`
-    ${devDetailHeader('Entwicklung','Die wichtigsten Entwicklungsfelder auf einen Blick. Tippe auf einen Bereich für die Detailanalyse.')}<div style="margin:-5px 0 8px"><span class="v61-premium-inline">Premium</span></div>
+    <button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button>${devDetailHeader('Expertenansicht','Alle bisherigen Entwicklungsstatistiken und Detailanalysen.')}<div style="margin:-5px 0 8px"><span class="v61-premium-inline">Premium</span></div>
     <div class="dev-report-launch">
       <div><div style="display:flex;align-items:center;gap:7px"><div class="dev-report-launch-title">Entwicklungsbericht</div><span class="v61-tier-pill">PREMIUM</span></div><div class="dev-report-launch-copy">Deckblatt mit Stichtag und Matchliste plus drei kompakte Auswertungsseiten.</div></div>
       <button class="primary" onclick="openDevelopmentReport()">PDF ERSTELLEN</button>
@@ -10698,6 +10701,146 @@ function development(){
   `,'development')
 }
 
+
+// V66.3.0 — Entwicklung: Fragen statt Statistik. Alte Expertenansicht bleibt erhalten.
+const V663_QUESTIONS=[
+ {id:'training',title:'Wirkt mein Training?',sub:'Deinen gewählten Trainingsschwerpunkt überprüfen.'},
+ {id:'better',title:'Was ist besser geworden?',sub:'Fortschritte in deinen letzten Matches erkennen.'},
+ {id:'stuck',title:'Wo komme ich noch nicht weiter?',sub:'Rückschritte und wiederkehrende Schwierigkeiten erkennen.'},
+ {id:'next',title:'Woran sollte ich jetzt arbeiten?',sub:'Den nächsten Trainingsschwerpunkt finden.'}
+];
+const v663Own=p=>p.winner==='opponent'&&p.kind==='error';
+const v663Won=p=>p.winner==='player';
+const v663Winner=p=>v663Won(p)&&p.kind==='winner';
+const v663Num=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(n);
+function v663ValidMatch(m){return !!m&&(m.finished||m.status==='beendet')&&!m.retirement&&m.status!=='Aufgabe'&&!(m.captureGaps||[]).length&&!(m.pauseSnapshots||[]).length&&matchTimestamp(m)>0&&v66Counts(m).n>=5;}
+function v663Format(m){const r=m.rules||{};return JSON.stringify([r.startScore||m.startGames?.join(':')||'',typeof r.ad==='boolean'?r.ad:'',r.thirdSet||'',m.ballStage||m.ballColor||m.ballType||'']);}
+function v663Context(matches){const valid=matches.filter(v663ValidMatch);const last=valid[valid.length-1];const comparable=last?valid.filter(m=>v663Format(m)===v663Format(last)):[];return {selected:matches,valid,comparable,excluded:matches.length-comparable.length};}
+function v663Rate(rows,predicate){return rows.length>=5?{n:rows.length,pos:rows.filter(predicate).length,value:rows.filter(predicate).length/rows.length*100}:null;}
+function v663Classified(p){return p.length>=5&&p.filter(x=>['winner','error'].includes(x.kind)).length===p.length;}
+function v663ShotKnown(p){const e=p.filter(v663Own);return v663Classified(p)&&e.every(x=>typeof x.shot==='string'&&x.shot&&x.shot!=='ns'&&x.shot!=='Sonstiges');}
+function v663Metric(key,m){const p=v66Counts(m).rows,allowed=hasProductAccess;
+ if(key==='points')return v663Rate(p,v663Won);
+ if(key==='ownErrors')return v663Classified(p)?v663Rate(p,v663Own):null;
+ if(key==='winners')return v663Classified(p)?v663Rate(p,v663Winner):null;
+ if(['fhErrors','rhErrors'].includes(key)){
+  const shot=key==='fhErrors'?'Vorhand':'Rückhand';
+  if(!allowed('strokes')||!v663ShotKnown(p)||strokeStats(m,shot).n<5)return null;
+  return v663Rate(p,x=>v663Own(x)&&x.shot===shot);
+ }
+ if(key==='returnErrors'){
+  if(!allowed('strokes')||!v663ShotKnown(p)||!['player','opponent'].includes(m.firstServer))return null;
+  const r=dev59ReturnRows(m).map(x=>x.p).filter(x=>p.includes(x));return v663Rate(r,x=>v663Own(x)&&x.shot==='Return');
+ }
+ if(['firstIn','secondFaults'].includes(key)){
+  if(!allowed('serve'))return null;
+  const s=serveRows(m).filter(x=>p.includes(x)&&typeof x.serveDetail.first?.in==='boolean');
+  if(key==='firstIn')return v663Rate(s,x=>x.serveDetail.first.in===true);
+  return v663Rate(s.filter(x=>x.serveDetail.first.in===false&&typeof x.serveDetail.second?.in==='boolean'),x=>x.serveDetail.second.in===false);
+ }
+ if(['short','mid','long'].includes(key)){
+  if(!allowed('rally'))return null;
+  const keys=key==='short'?['1','2–3']:key==='mid'?['4–6']:['7+'];return v663Rate(p.filter(x=>keys.includes(x.rally)),v663Won);
+ }
+ if(key==='unforced'){
+  if(!allowed('errors')||!v663Classified(p))return null;
+  const e=p.filter(v663Own),known=e.filter(x=>['forced','unforced'].includes(x.errorPressure));
+  if(known.length!==e.length)return null;
+  return v663Rate(known,x=>x.errorPressure==='unforced');
+ }
+ return null;
+}
+const V663_METRICS=[
+ {key:'ownErrors',domain:'errors',dir:-1,min:5,label:'Eigene Fehler',up:'Du machst weniger eigene Fehler.',down:'Du machst häufiger eigene Fehler.',unit:'eigene Fehler pro 100 Punkte'},
+ {key:'fhErrors',domain:'errors',dir:-1,min:5,label:'Vorhandfehler',up:'Deine Vorhand endet seltener mit einem eigenen Fehler.',down:'Deine Vorhand endet häufiger mit einem eigenen Fehler.',unit:'Vorhandfehler pro 100 Punkte'},
+ {key:'rhErrors',domain:'errors',dir:-1,min:5,label:'Rückhandfehler',up:'Deine Rückhand endet seltener mit einem eigenen Fehler.',down:'Deine Rückhand endet häufiger mit einem eigenen Fehler.',unit:'Rückhandfehler pro 100 Punkte'},
+ {key:'winners',domain:'offense',dir:1,min:5,label:'Direkte Winner',up:'Du erzielst häufiger direkte Winner.',down:'Du erzielst weniger direkte Winner.',unit:'direkte Winner pro 100 Punkte'},
+ {key:'returnErrors',domain:'return',dir:-1,min:8,label:'Returnfehler',up:'Bei gegnerischem Aufschlag machst du seltener direkte Returnfehler.',down:'Bei gegnerischem Aufschlag häufen sich deine direkten Returnfehler.',unit:'Returnfehler pro 100 Punkte bei gegnerischem Aufschlag'},
+ {key:'firstIn',domain:'serve',dir:1,min:8,label:'Erster Aufschlag',up:'Dein erster Aufschlag ist häufiger im Feld.',down:'Dein erster Aufschlag verfehlt häufiger das Feld.',unit:'erste Aufschläge im Feld (%)'},
+ {key:'secondFaults',domain:'serve',dir:-1,min:8,label:'Zweiter Aufschlag',up:'Dein zweiter Aufschlag ist verlässlicher.',down:'Beim zweiten Aufschlag treten häufiger Doppelfehler auf.',unit:'Doppelfehler pro 100 zweite Aufschläge'},
+ {key:'short',domain:'rally',dir:1,min:8,label:'Kurze Ballwechsel',up:'Du gewinnst häufiger kurze Ballwechsel.',down:'Du verlierst häufiger kurze Ballwechsel.',unit:'Punktgewinnquote bei 1–3 eigenen Schlägen (%)'},
+ {key:'mid',domain:'rally',dir:1,min:8,label:'Mittlere Ballwechsel',up:'Du gewinnst häufiger mittellange Ballwechsel.',down:'Du verlierst häufiger mittellange Ballwechsel.',unit:'Punktgewinnquote bei 4–6 eigenen Schlägen (%)'},
+ {key:'long',domain:'rally',dir:1,min:8,label:'Lange Ballwechsel',up:'Du gewinnst häufiger lange Ballwechsel.',down:'Du verlierst häufiger lange Ballwechsel.',unit:'Punktgewinnquote bei 7+ eigenen Schlägen (%)'},
+ {key:'points',domain:'result',dir:1,min:8,label:'Punktgewinn',up:'Du gewinnst einen größeren Anteil der Punkte.',down:'Du gewinnst einen kleineren Anteil der Punkte.',unit:'Punktgewinnquote (%)'}
+];
+function v663Pool(a){const n=a.reduce((s,x)=>s+x.n,0),pos=a.reduce((s,x)=>s+x.pos,0);return {n,pos,value:n?pos/n*100:null,matches:a.length};}
+function v663Compare(matches,metric,calc=v663Metric){
+ if(matches.length<4)return null;
+ const mid=Math.floor(matches.length/2),a=matches.slice(0,mid).map(m=>calc(metric.key,m)).filter(x=>x&&x.n>=5),b=matches.slice(mid).map(m=>calc(metric.key,m)).filter(x=>x&&x.n>=5);
+ if(a.length<2||b.length<2)return null;
+ const early=v663Pool(a),late=v663Pool(b),delta=(late.value-early.value)*metric.dir;
+ const confirm=b.filter(x=>(x.value-early.value)*metric.dir*Math.sign(delta)>=metric.min/2).length;
+ const trend=Math.abs(delta)>=metric.min&&confirm>=Math.max(2,Math.ceil(b.length*2/3))?(delta>0?'up':'down'):'unclear';
+ return {...metric,early,late,delta,trend,confirm,score:Math.abs(delta)*Math.min(1,Math.sqrt(Math.min(early.n,late.n)/40))*(metric.key==='points'?.65:1)};
+}
+function v663TrendShort(t){return `${v663Num(t.early.value)} → ${v663Num(t.late.value)} · ${t.unit}.`;}
+function v663TrendText(t){return `${v663TrendShort(t)} Vergleich: ${t.early.matches} frühere und ${t.late.matches} neuere Matches.`;}
+function v663Unique(items,max=3){const seen=new Set(),out=[];for(const x of items){if(seen.has(x.domain))continue;seen.add(x.domain);out.push(x);if(out.length>=max)break;}return out;}
+function v663Trends(ctx){return V663_METRICS.map(x=>v663Compare(ctx.comparable,x)).filter(Boolean);}
+function v663TrendFindings(trends,dir){const a=trends.filter(x=>x.trend===dir);const relevant=a.some(x=>x.domain!=='result')?a.filter(x=>x.domain!=='result'):a;return v663Unique(relevant.sort((a,b)=>b.score-a.score)).map(x=>({domain:x.domain,title:x[dir],body:v663TrendText(x),short:v663TrendShort(x),tone:dir}));}
+function v663FocusAccess(key){if(['vhEffect','rhEffect','vhError','rhError','returnInPlay','returnError','returnPoints'].includes(key))return hasProductAccess('strokes');if(['depthAll','depthVH','depthRH','altDirection'].includes(key))return hasProductAccess('court');if(['shortWin','shortError','longerWin'].includes(key))return hasProductAccess('rally');if(['servePoints','serveAdv','firstIn','secondIn','dfRate','secondPoints','secondAdv'].includes(key))return hasProductAccess('serve');return ['overallOwnError','overallPositive'].includes(key);}
+function v663FocusMetric(m,key){if(!v663FocusAccess(key))return null;if(['returnInPlay','returnError','returnPoints'].includes(key)&&!v663ShotKnown(v66Counts(m).rows))return null;if(['overallOwnError','overallPositive'].includes(key)&&!v663Classified(v66Counts(m).rows))return null;const v=focusMetricRaw(m,key);return v&&v.n>=5&&Number.isFinite(v.pos)?v:null;}
+function v663FocusStatus(ctx){
+ const f=currentDevelopmentFocus(),def=DEV_FOCUS_DEFS[f?.id];
+ if(!f||!def)return {title:'Noch kein Trainingsschwerpunkt gewählt.',body:'Wähle einen Schwerpunkt. Erst dann lässt sich die Veränderung seit Beginn gezielt betrachten.',tone:'neutral',action:'developmentFocusSetup',button:'Trainingsschwerpunkt wählen'};
+ const name=f.title||def.title,baseIds=new Set(f.baseline?.matchIds||[]),all=developmentSourceMatches().filter(v663ValidMatch),post=ctx.comparable.filter(m=>focusMatchTime(m)>Number(f.createdAt||0));
+ const last=post[post.length-1],ref=last?v663Format(last):null;
+ const base=all.filter(m=>baseIds.has(m.id)&&focusMatchTime(m)<=Number(f.createdAt||0)&&(!ref||v663Format(m)===ref));
+ const series=(ms,key)=>ms.map(m=>v663FocusMetric(m,key)).filter(Boolean),a=series(base,def.main),b=series(post,def.main);
+ const result={name,action:'developmentFocusDetail',button:'Trainingsschwerpunkt ansehen',tone:'neutral'};
+ if(!v663FocusAccess(def.main))return {...result,title:'Für deinen Schwerpunkt fehlen freigeschaltete Daten.',body:'Die bisherige Zielwahl bleibt erhalten.'};
+ if(a.length<2||b.length<2)return {...result,title:b.length===0?'Noch keine neuen geeigneten Matches.':'Noch zu früh für eine Bewertung.',body:`${a.length} geeignete Ausgangsmatches · ${b.length} neue geeignete Matches. Für einen Vergleich brauchen wir mindestens zwei je Zeitraum.`};
+ const early=v663Pool(a),late=v663Pool(b),dir=FOCUS_METRICS[def.main]?.dir||1,diff=(late.value-early.value)*dir,confirmed=b.filter(x=>(x.value-early.value)*dir*Math.sign(diff)>=2.5).length;
+ const clear=Math.abs(diff)>=5&&confirmed>=Math.max(2,Math.ceil(b.length*2/3));
+ let title=clear?(diff>0?'Dein Schwerpunkt entwickelt sich in die gewünschte Richtung.':'Dein Schwerpunkt entwickelt sich noch nicht wie gewünscht.'):'Noch keine eindeutige Veränderung im Trainingsschwerpunkt.';
+ let tone=clear?(diff>0?'up':'down'):'neutral';
+ let body=`${FOCUS_METRICS[def.main]?.label||def.main}: ${v663Num(early.value)} % → ${v663Num(late.value)} % (${a.length} Ausgangs- und ${b.length} neue Matches).`;
+ if(tone==='up'){
+  const guard=[...new Set([...def.guards,...def.companions])].map(key=>({key,a:series(base,key),b:series(post,key)})).find(x=>x.a.length>=2&&x.b.length>=2&&(v663Pool(x.b).value-v663Pool(x.a).value)*(FOCUS_METRICS[x.key]?.dir||1)<=-5);
+  if(guard){title='Fortschritt im Schwerpunkt, aber ein anderer Wert ist rückläufig.';body+=` Gleichzeitig ist „${FOCUS_METRICS[guard.key]?.label||guard.key}“ rückläufig.`;tone='neutral';}
+ }
+ return {...result,title,body,tone};
+}
+function v663Recurring(ctx){
+ const rows=ctx.comparable.slice(-3);if(rows.length<3)return [];
+ const groups=new Map();rows.forEach((m,i)=>v662TrainingPlan(m).forEach(p=>{const a=groups.get(p.key)||[];a.push({plan:p,index:i});groups.set(p.key,a);}));
+ return [...groups.values()].filter(a=>a.length>=2&&a.some(x=>x.index===rows.length-1)).map(a=>({plan:a[a.length-1].plan,count:a.length,total:rows.length,score:a.reduce((s,x)=>s+x.plan.score,0)})).sort((a,b)=>b.count-a.count||b.score-a.score);
+}
+function v663RecurringFinding(x){const k=x.plan.key,domain=k==='shot:Return'?'return':k==='shot:Doppelfehler'||k==='shot:Aufschlag'||['first','second'].includes(k)?'serve':k.startsWith('shot:')||k==='basic'?'errors':x.plan.theme;return {domain,title:x.plan.title,body:`Dieser Trainingsansatz erschien in ${x.count} der letzten ${x.total} vergleichbaren Matches. Zuletzt: ${x.plan.body}`,short:`In ${x.count} der letzten ${x.total} vergleichbaren Matches empfohlen.`,tone:'neutral'};}
+function v663Answer(ctx,id){
+ const trends=v663Trends(ctx),rec=v663Recurring(ctx);
+ if(id==='training'){const f=v663FocusStatus(ctx);return {items:[{...f,title:f.title,body:(f.name?f.name+' · ':'')+f.body}],action:f};}
+ if(id==='better'){
+  const items=v663TrendFindings(trends,'up');
+  // Stability/offense pairing only when both have sufficient early/late data.
+  const err=trends.find(x=>x.key==='ownErrors'),w=trends.find(x=>x.key==='winners');
+  if(err?.trend==='up'&&w&&Math.abs(w.late.value-w.early.value)<5){const combined={domain:'errors',title:'Du machst weniger Fehler und erzielst weiterhin ähnlich viele direkte Winner.',body:v663TrendShort(err)+' '+v663TrendShort(w)+` Vergleich: ${err.early.matches} frühere und ${err.late.matches} neuere Matches.`,short:v663TrendShort(err)+' Winner bleiben ähnlich häufig.',tone:'up'};return {items:[combined,...items.filter(x=>!['errors','offense'].includes(x.domain))].slice(0,3)};}
+  return {items};
+ }
+ if(id==='stuck'){
+  const items=v663TrendFindings(trends,'down');const repeat=rec.map(v663RecurringFinding);return {items:v663Unique([...items,...repeat])};
+ }
+ if(id==='next'){
+  const active=currentDevelopmentFocus();if(active)return {items:[{title:'Bleibe zunächst bei deinem aktuellen Trainingsschwerpunkt.',body:`${active.title||DEV_FOCUS_DEFS[active.id]?.title||'Aktiver Schwerpunkt'}. Überprüfe ihn vor einem Wechsel; einzelne Matches sollten nicht automatisch einen neuen Schwerpunkt auslösen.`,tone:'neutral'}],action:{action:'developmentFocusDetail',button:'Aktuellen Schwerpunkt prüfen'}};
+  if(rec.length)return {items:v663Unique(rec.map(x=>({...v663RecurringFinding(x),body:`In ${x.count} der letzten ${x.total} vergleichbaren Matches empfohlen. ${x.plan.drill}`}))),action:{action:'developmentFocusSetup',button:'Trainingsschwerpunkt wählen'}};
+  const last=ctx.comparable[ctx.comparable.length-1],p=last&&v662TrainingPlan(last)[0];return {items:p?[{title:p.title,body:`Erster Vorschlag aus dem letzten geeigneten Match (noch kein wiederkehrendes Muster). ${p.drill}`,tone:'neutral'}]:[],action:{action:'developmentFocusSetup',button:'Trainingsschwerpunkt wählen'}};
+ }
+ return {items:[]};
+}
+function v663Empty(ctx,id){if(ctx.comparable.length<4)return 'Für einen Entwicklungsvergleich brauchen wir mindestens vier vergleichbare Matches mit genügend Daten. Einzelne Matchauffälligkeiten sind noch keine Entwicklung.';return id==='next'?'Noch kein klarer neuer Trainingsansatz. Weitere Matches erfassen und den bisherigen Trainingsplan überprüfen.':id==='better'?'Noch keine eindeutige Verbesserung in den ausreichend erfassten Bereichen. Das bedeutet nicht, dass du dich nicht verbessert hast.':'Noch kein eindeutig rückläufiger oder wiederholt empfohlener Trainingsbereich. Das bedeutet nicht, dass alle Schwächen behoben sind.';}
+function v663Period(ctx){const a=ctx.selected;return a.length?`${a.length} ausgewählte ${a.length===1?'Partie':'Matches'} · ${formatMatchDate(a[0])}${a.length>1?' – '+formatMatchDate(a[a.length-1]):''}`:'Noch keine Matches ausgewählt';}
+function v663ContextHtml(ctx){return `<section class="card v662-answer v663-context"><div class="v66-kicker">MATCHDNA · ENTWICKLUNG</div><h2>${esc(player()?.name||'Deine')} · Entwicklung</h2><p>${esc(v663Period(ctx))}</p><p class="v66-note">${ctx.comparable.length} für den automatischen Vergleich geeignet${ctx.excluded?` · ${ctx.excluded} ausgeschlossen (Format, Erfassungslücke, Aufgabe, fehlendes Datum oder zu wenige Punkte)`:''}. ${developmentSelectionConfig()?.manual?'Manuelle Auswahl.':'Automatisch: letzte sechs vollständige Matches.'}</p><button class="v66-open" onclick="showDevelopmentMatches()">Matches ansehen / ändern</button></section>`;}
+function v663AnswerHtml(items,compact=false){return items.map((x,i)=>`<article class="v662-answer-item v663-finding"><div class="v662-answer-index ${x.tone==='up'?'v663-up':x.tone==='down'?'v663-down':''}">${i+1}</div><div><h3>${esc(x.title)}</h3><p>${esc(compact?(x.short||x.body):x.body)}</p></div></article>`).join('');}
+function v663Action(a){return a&&['developmentFocusSetup','developmentFocusDetail'].includes(a.action)?`<button class="v66-open" onclick="${a.action}()">${esc(a.button)}</button>`:'';}
+function v663Caveat(){return '<p class="v66-note">Die Aussagen beschreiben die erfassten Matches, nicht die Ursache einer Veränderung. Gegnerstärke, Ballstufe und Bedingungen können Ergebnisse beeinflussen. Ohne ausreichende Daten gibt es keine automatische Bewertung.</p>';}
+function v663OpenQuestion(id){if(!hasProductAccess('development'))return openProductFeature('development');const q=V663_QUESTIONS.find(x=>x.id===id);if(!q)return development();const ctx=v663Context(devRecentMatches()),a=v663Answer(ctx,id);shell('Entwicklung',`<button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(q.title)}</h2><p>${esc(q.sub)}</p><p class="v66-note">${esc(v663Period(ctx))}</p></div><section class="card v662-answer v663-answer"><div class="v66-kicker">DEINE ANTWORT</div>${a.items.length?v663AnswerHtml(a.items.slice(0,3)):`<p>${esc(v663Empty(ctx,id))}</p>`}${ctx.selected.length?v663Action(a.action):''}${v663Caveat()}</section><details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-direct"><button onclick="developmentOverallDetail()">Gesamtentwicklung</button><button onclick="developmentStrokeServeDetail()">Schläge, Aufschlag & Return</button><button onclick="developmentGameDetail()">Spielentwicklung</button><button onclick="developmentExpert()">Alle Entwicklungsstatistiken</button></div></details>`,'development');window.scrollTo(0,0);}
+function development(){
+ if(!hasProductAccess('development'))return openProductFeature('development');
+ const ctx=v663Context(devRecentMatches()),up=v663Answer(ctx,'better').items,down=v663Answer(ctx,'stuck').items,f=v663FocusStatus(ctx),highlights=[];
+ if(up.length)highlights.push(up[0]);if(down.length)highlights.push(down[0]);
+ const headline=up.length&&down.length?'Fortschritte sind sichtbar. Ein Bereich bleibt im Blick.':up.length?'In deinen Matches sind erste Fortschritte sichtbar.':down.length?'Einige Bereiche verdienen besondere Aufmerksamkeit.':'Deine Entwicklung braucht noch weitere Bestätigung.';
+ shell('Entwicklung',`${v663ContextHtml(ctx)}<section class="card v662-answer v663-summary"><div class="v66-kicker">DEINE ENTWICKLUNG IN KÜRZE</div><h2>${esc(headline)}</h2>${highlights.length?v663AnswerHtml(highlights,true):`<p>${esc(v663Empty(ctx,'better'))}</p>`}<p class="v66-note">Vergleich der erfassten Matches, kein Beweis für Trainingswirkung.</p></section>${f.name?`<section class="card v662-answer v663-focus"><div class="v66-kicker">DEIN TRAININGSSCHWERPUNKT</div>${f.name?`<h2>${esc(f.name)}</h2>`:''}<h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>${ctx.selected.length?v663Action(f):''}</section>`:''}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V663_QUESTIONS.map((q,i)=>`<button class="v66-question" onclick="v663OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span></span><i aria-hidden="true">›</i></button>`).join('')}</section><details class="v66-details"><summary>Alle Entwicklungsstatistiken <span>Expertenansicht</span></summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Bisherige Expertenansicht öffnen</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF</button></div></details>`,'development');window.scrollTo(0,0);
+}
 
 const SCOUT_CATEGORIES=[
   {id:'forehand',label:'Vorhand',questions:[
