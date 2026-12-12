@@ -1,1 +1,32 @@
-
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151d1b">
+<meta name="description" content="Athletiktraining planen, Tests erfassen und persönliche Bestwerte im Tennis verfolgen.">
+<title>AthletikDNA | MBS Sports Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="../lab.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="lab-home" href="../">← MBS Sports Lab</a>
+<a class="brand" href="#start"><span class="brand-mark">↗</span><span>AthletikDNA<small>Tennis</small></span></a>
+<nav aria-label="Menü">
+<a href="#start" data-nav="start"><span>◫</span>Übersicht</a>
+<a href="#tests" data-nav="tests"><span>◴</span>Testprotokoll</a>
+<a href="#training" data-nav="training"><span>▦</span>Wochenplan</a>
+<a href="#vergleich" data-nav="vergleich"><span>⇄</span>Soll / Ist</a>
+<a href="#referenzen" data-nav="referenzen"><span>◎</span>Teststandards</a>
+</nav>
+<div class="sidebar-bottom"><a href="#profil" data-nav="profil"><span>◇</span>Profil & Datensicherung</a><div class="local"><i></i> Daten im Browser</div></div>
+</aside>
+<main><header class="top"><span id="context">Übersicht</span><a class="avatar" href="#profil" aria-label="Spielerprofil">◇</a></header><div id="view" class="view"></div></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status"></div>
+<input id="import" type="file" accept=".json,application/json" hidden>
+</body>
+</html>
