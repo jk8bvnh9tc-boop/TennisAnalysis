@@ -33,6 +33,7 @@ dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 30px);border
 @media(max-width:570px){.top{align-items:flex-start;flex-direction:column;gap:2px}.profile-picker{width:100%;grid-template-columns:minmax(0,1fr) auto}}
 
 .startup-message{margin:0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#protocol,.practice-note{white-space:pre-line}
 </style>
 <script src="../lab.js" defer></script>
 </head>
@@ -107,7 +108,7 @@ Object.assign(sources,{
   medOver:{page:11,official:"Beidarmiger Überkopfwurf nach vorn mit 1 kg aus parallelem Stand ohne Anlauf. Das nächste Kind wirft vom Aufprallpunkt weiter.",practice:"Wurfweite bis zum ersten Aufprall. Ballgewicht und Untergrund festhalten."},
   medBack:{page:14,official:"Beidarmiger Schockwurf rückwärts über Kopf mit 1 kg, hüftbreiter Stand mit dem Rücken zur Wurfrichtung. Im Team geht es am Aufprallpunkt weiter.",practice:"Wurfweite bis zum ersten Aufprall. Ballgewicht und Untergrund festhalten."},
   medSide:{page:13,official:"Beidarmiger Seitschockwurf auf Hüfthöhe mit 1 kg, rechte oder linke Seite. Das nächste Kind wirft vom Aufprallpunkt weiter.",practice:"Rechts und links in getrennten Messreihen führen."},
-  slalom:{page:17,official:"Koordinationsslalom als Teamstaffel. Stangen im Abstand von 2 m entlang der Doppelauslinie. Tennisball mit dem Schläger im Langgriff auf den Boden prellen, durch den Slalom hin und zurück. Bei Ballverlust ab der Verluststelle fortsetzen.",practice:"Einzelzeit in Sekunden. Aufbau, Strecke, Ball, Schläger oder Hand und Fehlerregel dokumentieren. Handprellen als eigene Messreihe führen."},
+  slalom:{page:17,official:"Koordinationsslalom als Teamstaffel. Stangen im Abstand von 2 m entlang der Doppelauslinie. Tennisball mit dem Schläger im Langgriff auf den Boden prellen, durch den Slalom hin und zurück. Bei Ballverlust ab der Verluststelle fortsetzen.",practice:"Aufbau · Vier Stangen auf einer Doppelauslinie bei 2, 4, 6 und 8 m ab der Grundlinie Richtung Netz aufstellen.\nAblauf · Hinter der Grundlinie starten. Den Tennisball mit dem Schläger auf den Boden prellen. Die Hand bleibt vollständig auf dem Griffband. Durch den Slalom hinlaufen, hinter der letzten Stange wenden und durch den Slalom zurücklaufen.\nZeitnahme · Beim Startsignal beginnen und beim Überqueren der Grundlinie auf dem Rückweg stoppen. Bei Ballverlust an der Verluststelle weitermachen. Die Uhr läuft weiter. Die Zeit in Sekunden erfassen.\nMessreihe · Stangenabstände, Ball und Schläger für Vergleiche gleich halten. Handprellen separat erfassen."},
   rope30:{practice:"Zähle alle sauberen Sprünge in 30 Sekunden. Nach einem Fehler weiterspringen, die Zeit läuft weiter. Seil und Sprungart gleich halten."},
   rope60:{practice:"Zähle alle sauberen Sprünge in 60 Sekunden. Nach einem Fehler weiterspringen, die Zeit läuft weiter. Seil und Sprungart gleich halten."},
   racketTap30:{practice:"Tippe den Ball mit derselben Schlagfläche nach oben. Zähle alle gültigen Kontakte in 30 Sekunden. Fällt der Ball herunter, starte bei laufender Zeit neu und zähle weiter."},
@@ -383,7 +384,7 @@ function refsView() {
   <section class="card"><h2>Offizielle TNB-Beschreibungen und eigene Protokolle</h2><p><a href="${tnbLink}" target="_blank" rel="noopener">TNB-Jüngstenmeisterschaften · Mehrkampfübungen 2025 ↗</a></p></section>
   ${cards.map(([key,t]) => {
     const reference = sources[key];
-    return `<section class="card"><div class="section-head"><h2>${esc(t.name)}</h2>${chip(reference?.official ? "TNB 2025 · dokumentiert" : "TNB-Anforderung offen",reference?.official ? "official" : "open")}</div>${reference?.official ? `<p>${esc(reference.official)} · S. ${reference.page}</p>` : ""}${reference?.practice ? `<p class="note"><strong>Eigenes Trainingsprotokoll</strong> · ${esc(reference.practice)}</p>` : ""}</section>`;
+    return `<section class="card"><div class="section-head"><h2>${esc(t.name)}</h2>${chip(reference?.official ? "TNB 2025 · dokumentiert" : "TNB-Anforderung offen",reference?.official ? "official" : "open")}</div>${reference?.official ? `<p>${esc(reference.official)} · S. ${reference.page}</p>` : ""}${reference?.practice ? `<p class="note practice-note"><strong>Eigenes Trainingsprotokoll</strong> · ${esc(reference.practice)}</p>` : ""}</section>`;
   }).join("")}</div>`;
 }
 function profileView() {
