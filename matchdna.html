@@ -3153,9 +3153,9 @@ body.dark :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-hea
 @media(prefers-color-scheme:dark){body[data-appearance="system"] :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-head,.v66-navigation,.v66-details){--v66-bg:#1b241f;--v66-soft:#26382d;--v66-text:#f0f5f1;--v66-muted:#b8c8bd;--v66-line:#40554a;--v66-accent:#b0e8c1}}
 body.us-open :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-head,.v66-navigation,.v66-details){--v66-bg:#f8fbff;--v66-soft:#e4edf9;--v66-text:#173353;--v66-muted:#4a6179;--v66-line:#c1d3e8;--v66-accent:#225f9a}
 .v66-detail-context{padding:9px 3px 4px;display:grid;gap:4px;font-size:13px}.v66-detail-context small{font-size:12px;opacity:.76}.v66-match-line{align-items:center;font-size:14px}.v66-match-line span{font-size:12px;color:var(--v66-muted)}.v66-match-line strong .outcome-chip{color:inherit}.v66-match .v66-note{margin-top:5px}.v66-finding.compact{padding:10px}.v66-finding.compact h3{margin:4px 0;font-size:16px}.v66-cockpit-row span span{font-weight:550}.v66-cockpit-row>span{gap:3px}body.dark .v66-match select{background:#26382d;color:#f0f5f1;border-color:#40554a}@media(prefers-color-scheme:dark){body[data-appearance="system"] .v66-match select{background:#26382d;color:#f0f5f1;border-color:#40554a}}
-</style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
+.v662-answer-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--v66-line)}.v662-answer-item:last-of-type{border-bottom:0}.v662-answer-index{flex:0 0 25px;height:25px;border-radius:7px;background:var(--v66-soft);color:var(--v66-accent);font-weight:850;display:grid;place-items:center}.v662-answer-item h3{margin:0 0 5px;color:var(--v66-text);font-size:17px;line-height:1.35}.v662-answer-item p{margin:0;color:var(--v66-muted);line-height:1.45;font-size:14px}.v662-answer-item small{display:block;color:var(--v66-muted);margin-top:5px;font-size:12px}</style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V66.0.1';
+const APP_VERSION='Beta 1.0 · V66.0.2';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -6438,69 +6438,7 @@ function matchInsightCard(item){
   </div>`;
 }
 
-function matchOverviewInsights(m){
-  const rows=matchOverviewRows(m),n=rows.length;
-  if(!n)return [];
-  const ownWinner=rows.filter(p=>p.winner==='player'&&p.kind==='winner').length;
-  const oppErr=rows.filter(p=>p.winner==='player'&&p.kind==='error').length;
-  const oppWinner=rows.filter(p=>p.winner==='opponent'&&p.kind==='winner').length;
-  const ownErr=rows.filter(p=>p.winner==='opponent'&&p.kind==='error').length;
-  const positive=ownWinner+oppErr,lost=ownErr+oppWinner,notes=[];
-
-  if(positive>lost)notes.push({
-    tone:'plus',
-    fact:`${positive} Punkte gingen über eigene Winner oder Fehler der Gegnerin an ${m.player}.`,
-    interp:`${m.player} hat das Spiel damit stark selbst geprägt. Nicht jeder Gegnerfehler muss dabei erzwungen gewesen sein.`
-  });
-  else if(positive<lost)notes.push({
-    tone:'minus',
-    fact:`${lost} verlorenen Punktentscheidungen stehen ${positive} positiv endende Punkte gegenüber.`,
-    interp:`In diesem Match reichte die eigene Wirkung noch nicht aus, um die verlorenen Punkte auszugleichen.`
-  });
-  else notes.push({
-    tone:'balance',
-    fact:`Positive und negative Punktentscheidungen sind mit ${positive}:${lost} ausgeglichen.`,
-    interp:`Das Match zeigt damit kein klares Übergewicht bei der Art, wie die Punkte entschieden wurden.`
-  });
-
-  if(positive>ownErr&&ownErr>oppWinner)notes.push({
-    tone:'alert',
-    fact:`${ownErr} Punkte gingen durch eigene Fehler verloren.`,
-    interp:`Trotz guter Wirkung ist das die größte sichtbare Baustelle. Ziel wäre nicht weniger offensiv zu spielen, sondern die vorhandene Wirkung mit weniger eigenen Fehlern zu behalten.`
-  });
-  else if(positive>ownErr)notes.push({
-    tone:'plus',
-    fact:`Die positive Wirkung ist deutlich größer als die Zahl der eigenen Fehler.`,
-    interp:`Das ist ein effizientes Matchbild. Andere Baustellen können deshalb zunächst wichtiger sein.`
-  });
-  else if(ownErr>positive)notes.push({
-    tone:'minus',
-    fact:`Die eigenen Fehler (${ownErr}) übersteigen die positiv endenden Punkte (${positive}).`,
-    interp:`Hier liegt die deutlichste Begrenzung im Match: Es geht zu viel Wirkung durch eigene Fehler verloren.`
-  });
-  else notes.push({
-    tone:'balance',
-    fact:`Positive Wirkung und eigene Fehler liegen gleichauf.`,
-    interp:`Aus diesem Match allein ergibt sich daraus noch keine klare Priorität.`
-  });
-
-  if(oppWinner<=Math.max(1,Math.round(lost*.15))&&ownErr>oppWinner)notes.push({
-    tone:'alert',
-    fact:`Die Gegnerin erzielte nur ${oppWinner} ${oppWinner===1?'direkten Winner':'direkte Winner'}.`,
-    interp:`These für dieses Match: Sie konnte ${m.player} nur selten direkt ausspielen; viele verlorene Punkte endeten vorher durch eigene Fehler.`
-  });
-  else if(oppWinner>ownErr)notes.push({
-    tone:'alert',
-    fact:`Die Gegnerin erzielte mehr direkte Winner (${oppWinner}) als ${m.player} eigene Fehler machte (${ownErr}).`,
-    interp:`These für dieses Match: Die Gegnerin konnte selbst viel Wirkung erzeugen. Gegnerqualität, eigene Ballqualität oder Feldabdeckung können dabei eine Rolle spielen.`
-  });
-  else notes.push({
-    tone:'balance',
-    fact:`Eigene Fehler und Gegner-Winner liegen bei den verlorenen Punkten relativ nah beieinander.`,
-    interp:`Es gibt damit keinen einzelnen klaren Grund, wie die verlorenen Punkte entstanden.`
-  });
-  return notes.slice(0,3);
-}
+function matchOverviewInsights(m){return v662Findings(m,'why').map(x=>({tone:'balance',fact:x.title,interp:x.body}));}
 
 function matchKpi(label,value,sub=''){
   return `<div class="match-kpi"><div class="match-kpi-label">${esc(label)}</div><div class="match-kpi-value">${esc(value)}</div>${sub?`<div class="match-kpi-sub">${esc(sub)}</div>`:''}</div>`;
@@ -7335,8 +7273,9 @@ function chartInsight(text,interpretation=''){
 function strokeImpactInsight(stats){
   const valid=stats.filter(s=>s.n);
   const total=valid.reduce((a,b)=>a+b.n,0);
-  if(total<6)return {fact:`Kleine Stichprobe (n=${total}): Die Schlagwirkung ist noch nicht belastbar einzuordnen.`,interp:'Noch keine Schlagseite als Stärke oder Baustelle festlegen.'};
-  const eligible=valid.filter(s=>s.n>=3).sort((a,b)=>b.eff-a.eff||b.n-a.n);
+  if(total<5)return {fact:`Kleine Stichprobe (n=${total}): Die Schlagwirkung ist noch nicht belastbar einzuordnen.`,interp:'Noch keine Schlagseite als Stärke oder Baustelle festlegen.'};
+  const eligible=valid.filter(s=>s.n>=5).sort((a,b)=>b.eff-a.eff||b.n-a.n);
+  if(eligible.length<2)return {fact:'Zu wenige Schlagseiten mit mindestens fünf Aktionen für einen Vergleich.',interp:'Kleinere Gruppen bleiben als Statistik sichtbar.'};
   if(eligible.length>=2&&eligible[0].eff-eligible[1].eff>=15){
     const a=eligible[0],b=eligible[1];
     return {fact:`${a.shot} hat die stärkste positive Punktwirkung: ${a.eff}% gegenüber ${b.eff}% bei ${b.shot}.`,interp:`Das spricht für eine klare ${a.shot}-Stärke in diesem Match. Die schwächere Seite kann tatsächlich weniger wirksam sein, aber auch häufiger aus schwierigeren Situationen gespielt worden sein. Die starke Seite sollte nicht künstlich nivelliert werden.`};
@@ -7344,11 +7283,11 @@ function strokeImpactInsight(stats){
   return {fact:'Bei der positiven Punktwirkung hebt sich keine Schlagseite klar ab.',interp:'Das spricht für ein ausgeglicheneres Schlagprofil; daraus ergibt sich aktuell keine klare Priorität allein aus VH/RH.'};
 }
 function strokeBalanceInsight(stats){
-  const valid=stats.filter(s=>s.n>=3);
+  const valid=stats.filter(s=>s.n>=5);
   if(!valid.length)return {fact:'Noch zu wenige punktentscheidende Aktionen für eine belastbare Schlagbilanz.',interp:'Keine Entwicklungspriorität aus diesem Block ableiten.'};
   const weak=[...valid].sort((a,b)=>a.eff-b.eff)[0];
   if(weak.eff<40)return {fact:`${weak.shot} fällt in der Bilanz auf: Positive Punktentscheidungen sind seltener als eigene Fehler.`,interp:'Das kann auf geringere Wirkung oder höhere Fehleranfälligkeit hindeuten. Mögliche Ursachen sind unter anderem Technik, Risiko, Positionierung oder schwierigere Spielsituationen; die Matchdaten unterscheiden das nicht.'};
-  return {fact:'Keine Schlagseite zeigt aktuell eine klar negative Bilanz.',interp:'Die vorhandenen Schlagseiten wirken in den punktentscheidenden Aktionen insgesamt tragfähig; andere Baustellen können vorerst wichtiger sein.'};
+  return {fact:'Keine Schlagseite zeigt aktuell eine klar negative Bilanz.',interp:'Unter den Gruppen mit mindestens fünf Entscheidungen liegt keine positive Punktwirkung unter 40 %. Auch hier werden nur punktentscheidende Aktionen erfasst.'};
 }
 function strokeDir(m,shot,court){
   if(!Number.isInteger(court)||court<0||court>8)return null;
@@ -7363,7 +7302,7 @@ function strokeDir(m,shot,court){
 }
 function strokeInsights(m){
   const shots=['Vorhand','Rückhand','Volley'],notes=[];
-  const ss=shots.map(s=>({name:s,shot:s,...strokeStats(m,s)})).filter(x=>x.n);
+  const ss=shots.map(s=>({name:s,shot:s,...strokeStats(m,s)})).filter(x=>x.n>=5);
   const total=ss.reduce((a,b)=>a+b.n,0);
   if(ss.length){
     if(total<6){
@@ -7372,7 +7311,7 @@ function strokeInsights(m){
       const sorted=[...ss].sort((a,b)=>b.eff-a.eff||b.n-a.n);
       const best=sorted[0],second=sorted[1];
       const lead=second?best.eff-second.eff:best.eff;
-      if(best.n>=3&&lead>=15)notes.push(`${best.shot} ist bei punktentscheidenden Schlägen auffällig effizient: ${best.eff}% positiv (${best.w} Winner, ${best.e} Fehler).`);
+      if(second&&best.n>=5&&lead>=15)notes.push(`${best.shot} ist bei punktentscheidenden Schlägen auffällig effizient: ${best.eff}% positiv (${best.w} Winner, ${best.e} Fehler).`);
       else notes.push('Ausgeglichenes Schlagbild: keine Schlagseite hebt sich bei den punktentscheidenden Aktionen klar ab.');
     }
   }
@@ -7389,7 +7328,7 @@ function strokeInsights(m){
   const dirTotal=dirs.reduce((a,b)=>a+b.n,0);
   if(dirTotal>=6){
     const a=patternAssessment(dirs,dirTotal);
-    if(a.level==='tendency'||a.level==='clear')notes.push(`${a.level==='clear'?'Klares':'Leichtes'} Winner-Muster: ${a.top.name} tritt am häufigsten auf (${a.share}%, n=${a.top.n}).`);
+    if(a.top?.n>=5&&(a.level==='tendency'||a.level==='clear'))notes.push(`${a.level==='clear'?'Klares':'Leichtes'} Winner-Muster: ${a.top.name} tritt am häufigsten auf (${a.share}%, n=${a.top.n}).`);
   }
 
   const rallyData=[];
@@ -7397,8 +7336,8 @@ function strokeInsights(m){
     const rows=strokeDecisionRows(m,shot).filter(p=>p.rally&&p.rally!=='ns');
     ['1','2–3','4–6','7+'].forEach(r=>{
       const a=rows.filter(p=>p.rally===r);
-      if(a.length>=3){
-        const w=a.filter(p=>p.winner==='player'&&p.kind==='winner').length;
+      if(a.length>=5){
+        const w=a.filter(p=>p.winner==='player').length;
         rallyData.push({shot,r,n:a.length,eff:pct(w,a.length)});
       }
     });
@@ -7416,14 +7355,14 @@ function strokeCourtInsight(m){
   if(rows.length<6)return {fact:`Kleine Stichprobe (n=${rows.length}): Noch kein belastbares Platzierungsmuster.`,interp:'Richtung und Tiefe vorerst nur beschreiben, nicht bewerten.'};
   const dirs=['Cross','Mitte','Longline'].map(name=>({name,n:rows.filter(p=>strokeDir(m,p.shot,p.court)?.dir===name).length}));
   const a=patternAssessment(dirs,rows.length);
-  if(a.level==='tendency'||a.level==='clear')return {fact:`${a.top.name} dominiert bei den punkterzeugenden Grundschlägen (${a.share}%).`,interp:'Das ist zunächst ein erfolgreich sichtbares Spielmuster, keine Erfolgsquote dieser Richtung. Eine dominante Richtung kann eine Stärke sein; erst über mehrere Matches wird relevant, ob zusätzliche erfolgreiche Optionen fehlen.'};
+  if(a.top?.n>=5&&(a.level==='tendency'||a.level==='clear'))return {fact:`${a.top.name} dominiert bei den punkterzeugenden Grundschlägen (${a.share}%).`,interp:'Das ist zunächst ein erfolgreich sichtbares Spielmuster, keine Erfolgsquote dieser Richtung. Eine dominante Richtung kann eine Stärke sein; erst über mehrere Matches wird relevant, ob zusätzliche erfolgreiche Optionen fehlen.'};
   return {fact:'Die punkterzeugenden Grundschläge sind in der Richtung weitgehend ausgeglichen.',interp:'Es gibt in diesem Match keine starke Richtungsdominanz unter den positiv endenden Bällen.'};
 }
 function strokeRallyInsight(m){
   const data=[];
   ['Vorhand','Rückhand'].forEach(shot=>['1','2–3','4–6','7+'].forEach(r=>{
     const a=strokeDecisionRows(m,shot).filter(p=>p.rally===r);
-    if(a.length>=3){const pos=a.filter(p=>p.winner==='player').length;data.push({shot,r,n:a.length,rate:pct(pos,a.length)})}
+    if(a.length>=5){const pos=a.filter(p=>p.winner==='player').length;data.push({shot,r,n:a.length,rate:pct(pos,a.length)})}
   }));
   if(data.length<2)return {fact:'Noch zu wenige Daten, um die Schlagwirkung nach Ballwechsellänge sinnvoll zu vergleichen.',interp:'Noch keine Aussage darüber treffen, ob eine Schlagseite nur früh oder auch in längeren Rallys trägt.'};
   const hi=[...data].sort((a,b)=>b.rate-a.rate)[0],lo=[...data].sort((a,b)=>a.rate-b.rate)[0];
@@ -8766,10 +8705,7 @@ function v66Stat(label,value){return {label,value:String(value)}}
 function v66Finding(title,body,stats=[],note=''){return {title,body,stats,note}}
 function v66Summary(m,key,mode='all'){
  const d=v66Counts(m),p=d.rows,ratio=(a,b)=>b?`${a}/${b} · ${pct(a,b)}%`:'–';
- if(key==='match'){
-   const major=d.lost&&d.oe>d.gw&&d.oe>d.lost/2?`${d.oe} von ${d.lost} verlorenen Punkten endeten mit eigenen Fehlern.`:d.lost&&d.gw>d.oe&&d.gw>d.lost/2?`${d.gw} von ${d.lost} verlorenen Punkten endeten mit Gegner-Winnern.`:d.lost?'Die erfassten Punktenden zeigen keinen eindeutigen Schwerpunkt bei den verlorenen Punkten.':'Kein verlorener Punkt erfasst.';
-   return v66Finding(major,'Ein eigener Fehler kann durch Gegnerdruck entstanden sein. Aus dem Punktende allein lässt sich keine Ursache ableiten.',[v66Stat('Punkte gewonnen',ratio(d.won,d.n)),v66Stat('Eigene Winner',d.ow),v66Stat('Gegnerfehler',d.ge),v66Stat('Eigene Fehler',d.oe),v66Stat('Gegner-Winner',d.gw)],v66Note(d.n));
- }
+ if(key==='match'){const a=v662Findings(m,'why')[0];return a||v66Finding('Keine erfassten Punkte.','',[], '');}
  if(key==='flow'){
    let best={player:0,opponent:0},run=0,last=null;const gaps=new Set((m.captureGaps||[]).map(g=>g.pointIndex));
    (m.points||[]).forEach((x,i)=>{if(gaps.has(i)){last=null;run=0}if(!['player','opponent'].includes(x.winner)){last=null;run=0;return}run=x.winner===last?run+1:1;last=x.winner;best[last]=Math.max(best[last],run)});
@@ -8777,9 +8713,9 @@ function v66Summary(m,key,mode='all'){
  }
  if(key==='strokes'){
    const rows=['Vorhand','Rückhand','Volley'].map(shot=>({shot,...strokeStats(m,shot)})).filter(s=>s.n);
-   const sorted=[...rows].sort((a,b)=>b.bal-a.bal),top=sorted[0],n=rows.reduce((s,x)=>s+x.n,0);
-   const title=!top?'Keine Schlagentscheidungen erfasst.':top.bal>0&&(!sorted[1]||top.bal>sorted[1].bal)?`${top.shot} hat die positivste erfasste Punktbilanz (${top.bal>0?'+':''}${top.bal}).`:'Die Schlagbilanzen zeigen keine eindeutige positive Führungsseite.';
-   return v66Finding(title,'Bilanz = eigene Winner + Gegnerfehler nach diesem Schlag − eigene Fehler. Nicht die Erfolgsquote aller gespielten Schläge.',rows.map(x=>v66Stat(x.shot,`${x.bal>0?'+':''}${x.bal} · ${x.n} Entscheidungen`)),v66Note(n));
+   const sorted=rows.filter(x=>x.n>=5).sort((a,b)=>b.bal-a.bal),top=sorted[0],n=rows.reduce((s,x)=>s+x.n,0);
+   const title=!top?'Keine Schlagart mit mindestens fünf punktentscheidenden Aktionen.':top.bal>0&&(!sorted[1]||top.bal>sorted[1].bal)?`${top.shot} hat die positivste erfasste Punktbilanz (${top.bal>0?'+':''}${top.bal}).`:'Unter den Schlagarten mit mindestens fünf Entscheidungen gibt es keine eindeutige positive Führungsseite.';
+   return v66Finding(title,'Bilanz = eigene Winner + Gegnerfehler nach diesem Schlag − eigene Fehler. Nicht die Erfolgsquote aller gespielten Schläge.',rows.map(x=>v66Stat(x.shot,`${x.bal>0?'+':''}${x.bal} · ${x.n} ${x.n===1?'Entscheidung':'Entscheidungen'}${x.n<5?' (nur Statistik)':''}`)),`Mindestens 5 Aktionen je Gruppe für Kernaussagen. ${v66Note(n)}`);
  }
  if(key==='court'){
    const rows=placementSuccessRows(m,mode),n=rows.length,zones=['kurz','mittig','tief'].map((name,i)=>({name,n:rows.filter(p=>Math.floor(p.court/3)===i).length})).sort((a,b)=>b.n-a.n);
@@ -8821,14 +8757,58 @@ function v66Cockpit(m){const d=v66Counts(m),notes=[];
  return `<section class="card v66-cockpit"><div class="v66-kicker">MATCH-COCKPIT</div><h2>Dein Match in 20 Sekunden</h2><div class="v66-cockpit-kpi"><div><span>Punkte gewonnen</span><strong>${d.n?pct(d.won,d.n)+'%':'–'}</strong><small>${d.won} von ${d.n}</small></div><div><span>Eigene Winner</span><strong>${d.ow}</strong><small>Gegner: ${d.gw}</small></div></div>${notes.map(([label,txt,q])=>`<button class="v66-cockpit-row" onclick="v66OpenQuestion('${q}')"><span><b>${esc(label)}</b><span>${esc(txt)}</span></span><i aria-hidden="true">›</i></button>`).join('')}<div class="v66-note">${esc(v66Note(d.n))} Nur erfasste Punkte; Gegnerfehler sind nicht automatisch erzwungen.</div></section>`}
 function v66FeatureCard(m,key){const f=V66_FEATURES[key],available=v66Available(m,key),access=hasProductAccess(key),isMulti=['development','opponent'].includes(key),id=esc(JSON.stringify(m.id)),action=key==='match'?`matchOverview(${id})`:key==='flow'?`matchFlow(${id})`:`openProductFeature('${key}',${id})`;
  const status=!available?'Keine Daten für dieses Match':!access?'Nicht freigeschaltet':isMulti?'Matchübergreifende Auswertung':'Auswertbar';
- return `<section class="card v66-feature"><div class="v66-feature-head"><div><div class="v66-kicker">${esc(f.title)}</div><h3>${esc(f.question)}</h3></div><span class="v66-tier">${esc(f.tier)}</span></div>${available&&access&&!isMulti?v66FindingHtml(v66Summary(m,key),true):`<p>${esc(f.desc)}</p><p class="v66-note">${esc(status)}</p>`}<button class="v66-open" ${available?`onclick="${action}"`:'disabled'}>${available?(access?'Detailanalyse öffnen':'Freischaltung ansehen'):'Keine Daten verfügbar'} ${available?'›':''}</button></section>`;
+ return `<section class="card v66-feature"><div class="v66-feature-head"><div><div class="v66-kicker">${esc(f.title)}</div><h3>${esc(f.question)}</h3></div><span class="v66-tier">${esc(f.tier)}</span></div>${`<p>${esc(f.desc)}</p><p class="v66-note">${esc(status)}</p>`}<button class="v66-open" ${available?`onclick="${action}"`:'disabled'}>${available?(access?'Detailanalyse öffnen':'Freischaltung ansehen'):'Keine Daten verfügbar'} ${available?'›':''}</button></section>`;
 }
+// Question-specific findings. No inferred causes and no forced ranking of tiny samples.
+function v662Findings(m,id){
+ const d=v66Counts(m),p=d.rows,out=[],can=k=>v66Available(m,k)&&hasProductAccess(k),add=(title,body,n=d.n)=>out.push(v66Finding(title,body,[],n<10?`Kleine Stichprobe (n=${n}) – als Beobachtung verstehen.`:''));
+ const signed=n=>`${n>0?'+':''}${n}`, ratio=(a,b)=>`${a} von ${b} (${pct(a,b)} %)`;
+ const own=p.filter(x=>x.winner==='opponent'&&x.kind==='error');
+ const shots=['Vorhand','Rückhand','Volley','Return','Doppelfehler','Aufschlag'];
+ const err=shots.map(shot=>({shot,n:own.filter(x=>x.shot===shot).length})).filter(x=>x.n>=5).sort((a,b)=>b.n-a.n);
+ const strokes=['Vorhand','Rückhand','Volley'].map(shot=>({shot,...strokeStats(m,shot)})).filter(s=>s.n>=5);
+ const rally=rallyGroups().map(g=>{const r=rallyRows(m,g.key);return {label:g.label,n:r.length,w:r.filter(x=>x.winner==='player').length}}).filter(x=>x.n>=5).sort((a,b)=>b.w/b.n-a.w/a.n);
+ if(id==='why'){
+  if(!d.n)return out;
+  const o=matchOutcome(m),wm=d.ow-d.gw,em=d.ge-d.oe,net=d.won-d.lost,known=d.ow+d.ge+d.oe+d.gw===d.n;
+  const context=m.retirement?'Das Match endete durch Aufgabe; die erfassten Punktenden erklären nicht die Aufgabe.':!o?'Das Match ist nicht abschließend entschieden.':(o==='win'&&net<0||o==='loss'&&net>0)?'Matchausgang und Punktbilanz können wegen der Spiel- und Satzwertung voneinander abweichen.':'Die Bilanz beschreibt die erfassten Punkte, nicht automatisch die Ursachen des Matchausgangs.';
+  const winner=()=>add(wm>0?`Du hattest ${wm} Winner mehr als dein Gegenüber.`:wm<0?`Dein Gegenüber hatte ${-wm} Winner mehr als du.`:'Bei den direkten Winnern wart ihr gleichauf.',`${d.ow} eigene gegenüber ${d.gw} gegnerischen Winnern. ${wm>0?'Das war ein Vorteil für dich.':wm<0?'Das kostete dich im direkten Vergleich Punkte.':'Hier entstand kein Unterschied.'}`);
+  const errors=()=>add(em>0?`Du hast ${em} Fehler weniger gemacht als dein Gegenüber.`:em<0?`Du hast ${-em} Fehler mehr gemacht als dein Gegenüber.`:'Bei der Fehlerzahl wart ihr gleichauf.',`${d.oe} eigene gegenüber ${d.ge} gegnerischen Fehlern. Eigene Fehler können auch durch Gegnerdruck erzwungen sein.`);
+  // The result explanation is the net of the two independent point-ending components.
+  const opposite=known&&wm*em<0;
+  add(opposite?(Math.abs(em)>Math.abs(wm)?(em<0?'Der Winner-Vorteil reichte nicht aus, um den Fehler-Rückstand auszugleichen.':'Dein Fehler-Vorteil überwog den Winner-Rückstand.'):(Math.abs(wm)>Math.abs(em)?(wm>0?'Dein Winner-Vorteil überwog den Fehler-Rückstand.':'Der Fehler-Vorteil reichte nicht aus, um den Winner-Rückstand auszugleichen.'):'Winner- und Fehlerbilanz glichen sich aus.')):net>0?'Du hast insgesamt mehr erfasste Punkte gewonnen.':net<0?'Du hast insgesamt weniger erfasste Punkte gewonnen.':'Die erfasste Punktbilanz ist ausgeglichen.',`${d.won}:${d.lost} Punkte (${signed(net)}). ${known?`Winner-Bilanz ${signed(wm)}, Fehler-Bilanz ${signed(em)}. `:''}${context}`);
+  if(Math.abs(em)>=Math.abs(wm)){errors();winner()}else{winner();errors()}
+ }else if(id==='works'){
+  if(can('rally')){const a=rally[0];if(a&&a.w/a.n>.5)add(`Bei ${a.label} eigenen Schlägen hast du mehr Punkte gewonnen als verloren.`,`${ratio(a.w,a.n)} Punkte gewonnen. ${rally.length>1?'Das ist deine höchste Quote unter den Ballwechselgruppen mit mindestens fünf Punkten. ':''}Die Ballwechsellänge ist keine Ursache.`,a.n)}
+  if(can('court')){const rows=placementSuccessRows(m),groups=['kurz','mittig','tief'].map((name,i)=>({name,n:rows.filter(x=>Math.floor(x.court/3)===i).length})).sort((a,b)=>b.n-a.n),a=groups[0];if(rows.length>=5&&a.n>=5&&a.n>groups[1].n)add(`Deine punktbringenden Bälle landeten am häufigsten ${a.name}.`,`${ratio(a.n,rows.length)} erfasste punktbringende Bälle. Das ist ein häufiges erfolgreiches Muster, keine Erfolgsquote aller Bälle.`,rows.length)}
+  if(can('strokes')){const a=[...strokes].sort((a,b)=>b.bal-a.bal)[0];if(a&&a.bal>0)add(`${a.shot} brachte dir mehr Punkte, als du damit verloren hast.`,`${a.w} Winner + ${a.ge} Gegnerfehler − ${a.e} eigene Fehler = ${signed(a.bal)} (n=${a.n}). Nur punktentscheidende Aktionen.`,a.n);else{const b=[...strokes].sort((a,b)=>b.w-a.w)[0];if(b&&b.w>=5)add(`Mit ${b.shot==='Volley'?'dem Volley':'der '+b.shot} hast du ${b.w} direkte Winner erzielt.`,`Das zeigt direkte offensive Wirkung; die gesamte Schlagbilanz ist damit nicht automatisch positiv (n=${b.n}).`,b.n)}}
+  if(can('serve')&&out.length<3){const rows=serveRows(m).filter(x=>x.serveDetail.first?.in===true),w=rows.filter(x=>x.winner==='player').length;if(rows.length>=5&&w/rows.length>.5)add('Nach einem gültigen ersten Aufschlag hast du häufiger gewonnen als verloren.',`${ratio(w,rows.length)} Punkte gewonnen. Das umfasst auch den folgenden Ballwechsel.`,rows.length)}
+  if(!out.length&&d.ow>=5)add(`Du hast ${d.ow} direkte Winner erzielt.`, 'Das sind unmittelbar selbst beendete Punkte; daraus allein folgt keine positive Gesamtbilanz.',d.n);
+  if(!out.length&&d.ge>=5)add(`${d.ge} deiner Punktgewinne endeten mit einem Gegnerfehler.`, 'Ob du diese Fehler erzwungen hast, lässt sich ohne entsprechende Klassifizierung nicht bestimmen.',d.n);
+ }else if(id==='loss'){
+  if(can('strokes')||can('errors'))err.slice(0,3).forEach(a=>add(`${a.shot}: ${a.n} Punkte durch eigene Fehler verloren.`,`${ratio(a.n,d.lost)} aller erfassten Punktverluste. ${a.shot==='Doppelfehler'?'Der Punkt endet beim Aufschlag.':'Die Fehlerzahl ist keine Fehlerquote aller gespielten Schläge.'}`,a.n));
+  if(can('rally')&&out.length<3){const a=rally[rally.length-1];if(a&&a.n-a.w>=5&&a.w/a.n<.5)add(`Bei ${a.label} eigenen Schlägen war deine Punktgewinnquote am niedrigsten.`,`${ratio(a.n-a.w,a.n)} Punkte verloren; niedrigste Gewinnquote unter den Gruppen mit mindestens fünf Punkten.`,a.n)}
+  if(out.length<3&&d.gw>=5)add(`${d.gw} Punkte gingen durch direkte Gegner-Winner verloren.`,`${ratio(d.gw,d.lost)} aller Punktverluste.`,d.gw);
+  if(!out.length&&d.oe)add(`${d.oe} Punktverluste endeten durch eigene Fehler.`,`${ratio(d.oe,d.lost)} der verlorenen Punkte. Nicht automatisch Unforced Errors.`,d.lost);
+ }else if(id==='when'){
+  if(can('pressure')){const rows=pressureReplay(m);for(const [key,title] of [['gameFor','Eigene Spielbälle genutzt'],['gameAgainst','Gegnerische Spielbälle abgewehrt']]){const a=pressureCategory(rows,key);if(a.n>=5)add(`${title}: ${a.success} von ${a.n}.`,`${a.rate} % Erfolg in dieser Situation. Keine Aussage über mentale Stärke allein.`,a.n)}const a=pressureCategory(rows,'breakFor'),b=pressureCategory(rows,'breakAgainst');if((a.n>=5||b.n>=5)&&out.length<3){const t=a.n>=5?`Breakchancen: ${a.success} von ${a.n} genutzt.`:`Breakbälle gegen dich: ${b.success} von ${b.n} abgewehrt.`;add(t,a.n>=5&&b.n>=5?`Bei gegnerischen Breakchancen: ${b.success} von ${b.n} abgewehrt.`:'Die Quote beschreibt die erfassten Breakchancen, nicht deren Ursache.',Math.max(a.n,b.n));}if(!out.length&&rows.length)add(`${rows.filter(x=>x.winner==='player').length} von ${rows.length} wichtigen Punkten gewonnen.`, 'Zu wenige einzelne Situationen für differenzierte Aussagen.',rows.length)}
+ }else if(id==='work'){
+  if((can('strokes')||can('errors'))&&err.length){const a=err[0];add(`Prüfe zuerst die ${a.shot==='Doppelfehler'?'Sicherheit des zweiten Aufschlags':a.shot==='Return'?'Returnsicherheit':a.shot+'-Stabilität'}.`,`Trainingsidee: ${a.shot==='Doppelfehler'?'zweite Aufschläge unter Spielstanddruck':a.shot==='Return'?'Returns auf ein großes Zielfeld':a.shot+'-Serien mit großem Zielfeld und anschließender Punktöffnung'}. Im nächsten Match eigene ${a.shot}-Fehler pro 100 erfassten Punkten vergleichen; bisher ${pct(a.n,d.n)} pro 100. Ursache zunächst im Training prüfen.`,a.n)}
+  if(can('rally')){const a=rally[rally.length-1];if(a&&a.n-a.w>=5&&a.w/a.n<.5)add('Überprüfe die Punktgestaltung bei der Ballwechsellänge mit der niedrigsten Gewinnquote.',`Bei ${a.label} eigenen Schlägen: ${a.w}/${a.n} Punkte gewonnen. Trainiere variable Ballwechsel mit Entscheidung über Angriff oder Absicherung; nicht absichtlich auf diese Schlagzahl spielen.`,a.n)}
+  if(can('serve')&&err[0]?.shot!=='Doppelfehler'){const r=serveRows(m).filter(x=>x.serveDetail.first?.in===false&&typeof x.serveDetail.second?.in==='boolean'),n=r.filter(x=>x.serveDetail.second.in===false).length;if(r.length>=5&&n>=3)add('Überprüfe die Sicherheit des zweiten Aufschlags.',`${n} Doppelfehler bei ${r.length} vollständig erfassten zweiten Aufschlägen. Trainiere mit großem Zielfeld und überprüfe die Quote im nächsten Match.`,r.length)}
+  if(!out.length&&d.oe>=5)add('Prüfe, welche eigenen Fehler sich im Training reduzieren lassen.',`Ziel: eigene Fehler pro 100 erfassten Punkten reduzieren, ohne die offensive Wirkung aufzugeben. Eine konkrete technische Ursache ist nicht erfasst.`,d.oe);
+ }
+ return out.slice(0,3);
+}
+function v662QuestionTitle(m,q){if(q.id!=='why')return q.title;const o=matchOutcome(m);return o==='win'?'Warum habe ich gewonnen?':o==='loss'?'Warum habe ich verloren?':'Wie kommt der bisherige Spielstand zustande?';}
+function v662QuestionAnswer(m,id){const out=v662Findings(m,id);return `<section class="card v662-answer"><div class="v66-kicker">DEINE ANTWORT</div>${out.length?out.map((x,i)=>`<article class="v662-answer-item"><div class="v662-answer-index">${i+1}</div><div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>${x.note?`<small>${esc(x.note)}</small>`:''}</div></article>`).join(''):'<p>Für diese Frage liegen noch keine ausreichend aussagekräftigen oder freigeschalteten Daten vor.</p>'}${out.length<3?'<p class="v66-note">Keine zusätzlichen Aussagen ohne ausreichende Datengrundlage.</p>':''}</section>`}
+
 function v66OpenQuestion(id){const q=V66_QUESTIONS.find(x=>x.id===id),m=visiblePlayerMatches().find(x=>x.id===selectedAnalysisMatchId());if(!q||!m){analysis();return}if(id==='flow'){v66ActiveQuestion=null;matchFlow(m.id);window.scrollTo(0,0);return}v66ActiveQuestion=id;
  const keys=[...q.features].sort((a,b)=>Number(v66Available(m,b)&&hasProductAccess(b))-Number(v66Available(m,a)&&hasProductAccess(a)));
- shell('Analyse',`<button class="analysis-back" onclick="analysis()">↩ ZUM MATCH-COCKPIT</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(q.title)}</h2><p>${esc(q.sub)}</p><div class="v66-note">${esc(m.player)} – ${esc(m.opponent)} · ${esc(analysisResultText(m))}</div></div>${id==='work'?'<div class="card v66-note">Die folgenden Auswertungen zeigen Ansatzpunkte zur Prüfung. Die Daten zeigen Muster, aber keine sichere Ursache. Prüfe die Auffälligkeiten im Training oder mit einer Trainerin bzw. einem Trainer.</div>':''}${keys.map(k=>v66FeatureCard(m,k)).join('')}`,'analysis');window.scrollTo(0,0);
+ shell('Analyse',`<button class="analysis-back" onclick="analysis()">↩ ZUM MATCH-COCKPIT</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(v662QuestionTitle(m,q))}</h2><p>${esc(q.sub)}</p><div class="v66-note">${esc(m.player)} – ${esc(m.opponent)} · ${esc(analysisResultText(m))}</div></div>${v662QuestionAnswer(m,id)}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-details-content">${keys.map(k=>v66FeatureCard(m,k)).join('')}</div></details>`,'analysis');window.scrollTo(0,0);
 }
 function analysis(){v66ActiveQuestion=null;window.scrollTo(0,0);const sorted=analysisSort(visiblePlayerMatches().filter(m=>(m.points||[]).length)),selected=sorted.find(m=>m.id===selectedAnalysisMatchId())||sorted[0];if(!selected){shell('Analyse','<div class="card"><h2>Noch keine Matchdaten</h2><p>Erfasse ein Match, um deine ersten Erkenntnisse zu erhalten.</p><button class="primary" onclick="home()">ZUM START</button></div>','analysis');return}if(state.analysisMatchId!==selected.id){state.analysisMatchId=selected.id;save()}
- shell('Analyse',`${v66MatchPicker(selected,sorted)}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V66_QUESTIONS.map((q,i)=>{const n=q.features.filter(k=>v66Available(selected,k)&&hasProductAccess(k)).length;return `<button class="v66-question" onclick="v66OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span>${q.id==='flow'?'':`<small>${n} ${n===1?'Auswertung':'Auswertungen'} verfügbar</small>`}</span><i aria-hidden="true">›</i></button>`}).join('')}</section>${v66Cockpit(selected)}<details class="v66-details"><summary>Alle Analysen direkt öffnen <span>Expertenansicht</span></summary><div class="v66-direct">${Object.keys(V66_FEATURES).map(k=>{const f=V66_FEATURES[k],available=v66Available(selected,k),access=hasProductAccess(k),id=esc(JSON.stringify(selected.id)),action=k==='match'?`matchOverview(${id})`:k==='flow'?`matchFlow(${id})`:`openProductFeature('${k}',${id})`;return `<button ${available?`onclick="${action}"`:'disabled'}><strong>${esc(f.title)}</strong><small>${!available?'Keine Daten':!access?esc(f.tier)+' · gesperrt':esc(f.tier)}</small></button>`}).join('')}</div></details><div class="expose-launch"><div><div class="expose-launch-title">Trainer-Exposé</div><div class="expose-launch-copy">Alle verfügbaren Analysen als PDF auf zwei A4-Seiten.</div></div><button class="primary" onclick="openTrainerExpose(${esc(JSON.stringify(selected.id))})">2-SEITEN-PDF</button></div>`,'analysis');
+ shell('Analyse',`${v66MatchPicker(selected,sorted)}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V66_QUESTIONS.map((q,i)=>{const n=q.features.filter(k=>v66Available(selected,k)&&hasProductAccess(k)).length;return `<button class="v66-question" onclick="v66OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(v662QuestionTitle(selected,q))}</strong><span>${esc(q.sub)}</span>${q.id==='flow'?'':`<small>${n} ${n===1?'Auswertung':'Auswertungen'} verfügbar</small>`}</span><i aria-hidden="true">›</i></button>`}).join('')}</section>${v66Cockpit(selected)}<details class="v66-details"><summary>Alle Analysen direkt öffnen <span>Expertenansicht</span></summary><div class="v66-direct">${Object.keys(V66_FEATURES).map(k=>{const f=V66_FEATURES[k],available=v66Available(selected,k),access=hasProductAccess(k),id=esc(JSON.stringify(selected.id)),action=k==='match'?`matchOverview(${id})`:k==='flow'?`matchFlow(${id})`:`openProductFeature('${k}',${id})`;return `<button ${available?`onclick="${action}"`:'disabled'}><strong>${esc(f.title)}</strong><small>${!available?'Keine Daten':!access?esc(f.tier)+' · gesperrt':esc(f.tier)}</small></button>`}).join('')}</div></details><div class="expose-launch"><div><div class="expose-launch-title">Trainer-Exposé</div><div class="expose-launch-copy">Alle verfügbaren Analysen als PDF auf zwei A4-Seiten.</div></div><button class="primary" onclick="openTrainerExpose(${esc(JSON.stringify(selected.id))})">2-SEITEN-PDF</button></div>`,'analysis');
 }
 
 function analysisPick(x){
