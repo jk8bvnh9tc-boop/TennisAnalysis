@@ -1,6 +1,6 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}64.0`;
+const cacheName = `${cachePrefix}64.0-recovery`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'matchdna.html', 'reactiondna.html',
   'athletik/', 'athletik/index.html', 'athletik/app.js', 'athletik/data.js', 'athletik/style.css',
@@ -8,11 +8,12 @@ const paths = [
   'favicon-32x32.png?v=631', 'favicon.svg?v=631', 'icon-192.png?v=631',
   'icon-512.png?v=631', 'icon-512-maskable.png?v=631'
 ];
+const hubUrls = new Set(['./', 'index.html'].map(path => new URL(path, base).href));
 const urls = new Set(paths.map(path => new URL(path, base).href));
 
 self.addEventListener('install', event => {
   const files = [...urls].map(url => new Request(url, {cache: 'reload'}));
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -30,6 +31,19 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.mode === 'navigate') url.search = '';
   if (!urls.has(url.href)) return;
+  if (request.mode === 'navigate' && hubUrls.has(url.href)) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, {cache: 'no-cache'});
+        if (response.ok) return response;
+      } catch {
+        // Fall back to the installed copy when offline.
+      }
+      const cache = await caches.open(cacheName);
+      return await cache.match(url.href) || Response.error();
+    })());
+    return;
+  }
   event.respondWith(caches.open(cacheName).then(async cache => {
     return await cache.match(url.href) || fetch(request);
   }));
