@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#151d1b">
 <meta name="description" content="Athletiktraining planen, Tests erfassen und persönliche Bestwerte im Tennis verfolgen.">
 <title>AthletikDNA | MBS Sports Lab</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=642">
 <script src="../lab.js" defer></script>
 <script src="data.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=642" defer></script>
 </head>
 <body>
 <aside class="sidebar">
@@ -24,7 +24,7 @@
 </nav>
 <div class="sidebar-bottom"><a href="#profil" data-nav="profil"><span>◇</span>Profil & Datensicherung</a><div class="local"><i></i> Daten im Browser</div></div>
 </aside>
-<main><header class="top"><span id="context">Übersicht</span><a class="avatar" href="#profil" aria-label="Spielerprofil">◇</a></header><div id="view" class="view"></div></main>
+<main><header class="top"><span id="context">Übersicht</span><div class="profile-picker"><label for="active-profile">Spielerprofil</label><select id="active-profile"></select><a id="manage-profiles" href="#profil">Profile verwalten</a></div></header><div id="view" class="view"></div></main>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status"></div>
 <input id="import" type="file" accept=".json,application/json" hidden>

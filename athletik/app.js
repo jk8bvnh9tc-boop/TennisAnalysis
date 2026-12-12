@@ -9,7 +9,8 @@ const today = () => iso(new Date());
 const monday = value => shift(value, -((fromISO(value).getUTCDay() + 6) % 7));
 const dateText = (value, year = true) => value ? new Intl.DateTimeFormat("de-DE", {day:"2-digit",month:"2-digit",...(year ? {year:"numeric"} : {}),timeZone:"UTC"}).format(fromISO(value)) : "—";
 const initial = () => ({version:1, profile:{name:"", birthday:"", goals:""}, results:[], sessions:[], targets:{}});
-const KEY = "bella-athletik-u10-v1";
+const LEGACY_KEY = "bella-athletik-u10-v1";
+const KEY = "athletikdna-profiles-v2";
 const views = {start:"Übersicht",tests:"Testprotokoll",training:"Wochenplan",vergleich:"Soll / Ist",referenzen:"Teststandards",profil:"Profil & Datensicherung"};
 const filters = {test:"",goal:"",from:"",to:"",series:""};
 let weekStart = monday(today());
@@ -17,11 +18,31 @@ let route = "start";
 let toastTimer;
 let loadIssue = "";
 let state = initial();
+let profiles = [{id:"original", data:state}];
+let activeProfileId = "original";
+let savedCollection;
 try {
-  const saved = localStorage.getItem(KEY);
-  if (saved) state = validate(JSON.parse(saved));
+  savedCollection = localStorage.getItem(KEY);
+  if (savedCollection !== null) {
+    const saved = JSON.parse(savedCollection);
+    if (saved?.version !== 2 || !Array.isArray(saved.profiles) || !saved.profiles.length ||
+        saved.profiles.some(p => typeof p?.id !== "string" || !p.id) ||
+        new Set(saved.profiles.map(p => p.id)).size !== saved.profiles.length ||
+        !saved.profiles.some(p => p.id === saved.activeProfileId)) {
+      throw Error("Die Profilliste ist ungültig.");
+    }
+    profiles = saved.profiles.map(p => ({id:p.id,data:validate(p.data)}));
+    activeProfileId = saved.activeProfileId;
+    state = profiles.find(p => p.id === activeProfileId).data;
+  } else {
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy !== null) {
+      state = validate(JSON.parse(legacy));
+      profiles = [{id:activeProfileId,data:state}];
+    }
+  }
 } catch {
-  loadIssue = "Der Browser konnte die gespeicherten Daten nicht laden. Sichere vorhandene Daten über ein Backup, bevor du den Speicher wieder verwendest.";
+  loadIssue = "Die lokalen Profile konnten nicht geladen werden. Importiere bei Bedarf eine gültige Sicherung.";
 }
 function validate(data) {
   const string = value => typeof value === "string";
@@ -35,18 +56,34 @@ function validate(data) {
   if (!data.targets || Array.isArray(data.targets) || typeof data.targets !== "object" || !Object.entries(data.targets).every(([id,t]) => Object.hasOwn(tests,id) && t && valueOK(id,t.value) && (t.date === "" || validDate(t.date)) && string(t.setup) && t.setup.trim())) throw Error("Die Datei enthält ungültige Zielwerte.");
   return {version:1,profile,results:data.results,sessions:data.sessions,targets:data.targets};
 }
-function persist(next, message, overwrite = false) {
+function saveProfiles(nextProfiles, nextId, message, overwrite = false) {
   try {
     if (loadIssue && !overwrite) throw Error("Bitte zuerst ein gültiges Backup importieren.");
-    localStorage.setItem(KEY, JSON.stringify(validate(next)));
+    if (localStorage.getItem(KEY) !== savedCollection) throw Error("Der Datenstand wurde in einem anderen Fenster geändert. Lade die Seite neu.");
+    const saved = JSON.stringify({version:2,activeProfileId:nextId,profiles:nextProfiles});
+    localStorage.setItem(KEY, saved);
+    savedCollection = saved;
     loadIssue = "";
-    state = next;
+    profiles = nextProfiles;
+    activeProfileId = nextId;
+    state = profiles.find(p => p.id === nextId).data;
     if (message) toast(message);
     return true;
   } catch (error) {
     showError(error.name === "QuotaExceededError" ? "Der lokale Browserspeicher ist voll oder gesperrt." : error.message);
     return false;
   }
+}
+function persist(next, message, overwrite = false) {
+  const validated = validate(next);
+  const updated = profiles.map(p => p.id === activeProfileId ? {...p,data:validated} : p);
+  return saveProfiles(updated,activeProfileId,message,overwrite);
+}
+function activateProfile(nextProfiles, nextId, message) {
+  if (!saveProfiles(nextProfiles,nextId,message)) return false;
+  for (const key of Object.keys(filters)) filters[key] = "";
+  weekStart = monday(today());
+  return true;
 }
 function toast(message) {
   $("#toast").textContent = message;
@@ -208,9 +245,11 @@ function refsView() {
   }).join("")}</div>`;
 }
 function profileView() {
-  return `${pageHead("Spielerprofil","Trainingsziele, Testhistorie und Datensicherung.",btn("Profil bearbeiten","profile","primary"))}
+  const edit = btn(state.profile.name ? "Profil bearbeiten" : "Profil benennen","profile","quiet");
+  const add = btn("+ Profil anlegen","new-profile","primary");
+  return `${pageHead("Spielerprofile","Trainingsziele, Testhistorie und Datensicherung.",edit + add)}
   <div class="stack"><div class="grid"><section class="card"><h2>${esc(state.profile.name || "Profil anlegen")}</h2>${state.profile.birthday ? `<p class="sub">${age()} Jahre · Geboren am ${dateText(state.profile.birthday)}</p>` : ""}<h3 class="sub">Trainingsziele</h3><p class="sub">${esc(state.profile.goals)}</p></section>
-  <section class="card"><h2>Datensicherung</h2><p class="sub">Daten werden im Browser dieses Geräts gespeichert. Per JSON-Export kannst du sie sichern und auf einem anderen Gerät importieren.</p><div class="actions sub">${btn("JSON exportieren","export","quiet")}${btn("JSON importieren","import","quiet")}</div>${loadIssue ? `<p class="note sub">${esc(loadIssue)}</p>` : ""}</section></div>
+  <section class="card"><h2>Datensicherung</h2><p class="sub">Daten werden im Browser dieses Geräts gespeichert. Die JSON-Sicherung gilt für das ausgewählte Profil.</p><div class="actions sub">${btn("JSON exportieren","export","quiet")}${btn("JSON importieren","import","quiet")}</div>${loadIssue ? `<p class="note sub">${esc(loadIssue)}</p>` : ""}</section></div>
   <section class="card"><div class="section-head"><h2>Testhistorie</h2><a class="btn small-btn" href="#tests">Testprotokoll →</a></div>${table([...state.results].sort((a,b) => b.date.localeCompare(a.date)))}</section></div>`;
 }
 const dialog = $("#dialog");
@@ -218,7 +257,9 @@ const view = $("#view");
 function redraw() {
   const screen = {start:startView,tests:testView,training:trainingView,vergleich:compareView,referenzen:refsView,profil:profileView};
   $("#context").textContent = views[route];
-  $(".avatar").textContent = state.profile.name[0]?.toUpperCase() || "◇";
+  const picker = $("#active-profile");
+  picker.innerHTML = options(profiles.map((p,i) => [p.id,p.data.profile.name || "Unbenanntes Profil " + (i + 1)]),activeProfileId);
+  $("#manage-profiles").textContent = state.profile.name ? "Profile verwalten" : "Profil einrichten";
   document.querySelectorAll("[data-nav]").forEach(a => {
     if (a.dataset.nav === route) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
@@ -257,7 +298,7 @@ function testInputAttrs(test) {
 function resultEditor(testId, existing) {
   const r = existing || {id:id(),test:testId || "long",date:today(),setup:"Training",conditions:"",notes:"",attempts:[undefined,undefined,undefined]};
   const form = openForm(existing ? "Testergebnis bearbeiten" : "Testergebnis erfassen",`<div class="form-grid">
-    <label class="field">Test<select name="test">${options(testOptions,r.test)}</select></label>
+    <label class="field full test-choice">Übung auswählen<select name="test">${options(testOptions,r.test)}</select></label>
     ${field("Datum","date",r.date,{type:"date",attrs:"required"})}
     ${field("Messreihe","setup",r.setup,{full:true,attrs:'required maxlength="90" list="setup-list"'})}<datalist id="setup-list"></datalist>
     ${area("Bedingungen","conditions",r.conditions,'maxlength="500" placeholder="Untergrund, Aufwärmen, Ballgewicht oder Slalomaufbau"')}
@@ -386,17 +427,38 @@ function targetEditor(key) {
     return persist({...state,targets},"Ziel gelöscht.");
   }));
 }
-function profileEditor() {
-  const p = state.profile;
-  openForm("Spielerprofil bearbeiten",`<div class="form-grid">${field("Vorname","name",p.name,{attrs:'required maxlength="50"'})}${field("Geburtsdatum","birthday",p.birthday,{type:"date",attrs:'max="' + today() + '"'})}${area("Trainingsziele","goals",p.goals,'maxlength="1000"')}</div>`,data => persist({...state,profile:{name:data.get("name").trim(),birthday:data.get("birthday"),goals:data.get("goals").trim()}},"Profil gespeichert."));
+function profileEditor(create = false) {
+  const base = create ? initial() : state;
+  const p = base.profile;
+  openForm(create ? "Spielerprofil anlegen" : "Spielerprofil bearbeiten",`<div class="form-grid">${field("Vorname","name",p.name,{attrs:'required maxlength="50"'})}${field("Geburtsdatum","birthday",p.birthday,{type:"date",attrs:'max="' + today() + '"'})}${area("Trainingsziele","goals",p.goals,'maxlength="1000"')}</div>`,data => {
+    const name = data.get("name").trim();
+    if (!name) throw Error("Gib einen Vornamen ein.");
+    const next = {...base,profile:{name,birthday:data.get("birthday"),goals:data.get("goals").trim()}};
+    if (!create) return persist(next,"Profil gespeichert.");
+    if (profiles.length === 1 && !state.profile.name && !state.profile.birthday && !state.profile.goals &&
+        !state.results.length && !state.sessions.length && !Object.keys(state.targets).length) {
+      return persist(next,"Profil angelegt.");
+    }
+    const newId = id();
+    return activateProfile([...profiles,{id:newId,data:validate(next)}],newId,"Profil angelegt.");
+  });
 }
+$("#active-profile").addEventListener("change", e => {
+  const nextId = e.target.value;
+  if (!profiles.some(p => p.id === nextId) || !activateProfile(profiles,nextId)) {
+    e.target.value = activeProfileId;
+    return;
+  }
+  redraw();
+});
 function download() {
   if (loadIssue) {toast("Der gespeicherte Datenstand konnte nicht geladen werden.");return;}
   const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "athletikdna-" + today() + ".json";
+  const label = state.profile.name.replace(/[^\p{L}\p{N}-]+/gu,"-");
+  link.download = ["athletikdna",label,today()].filter(Boolean).join("-") + ".json";
   document.body.append(link);
   link.click();
   link.remove();
@@ -407,12 +469,14 @@ $("#import").addEventListener("change", async e => {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
+  const targetId = activeProfileId;
   try {
     if (file.size > 5 * 1024 * 1024) throw Error("Die Sicherungsdatei darf höchstens 5 MB groß sein.");
     let parsed;
     try {parsed = JSON.parse(await file.text());} catch {throw Error("Die Datei enthält kein gültiges JSON.");}
     const incoming = validate(parsed);
-    openForm("Sicherung importieren",`<p>${esc(incoming.profile.name)} · ${incoming.results.length} Testeinträge · ${incoming.sessions.length} Trainingseinheiten</p><p class="note sub">Beim Speichern ersetzt diese Datei die lokal gespeicherten Einträge, Ziele und Profildaten.</p>`,() => persist(incoming,"Sicherung importiert.",true));
+    if (targetId !== activeProfileId) throw Error("Wähle die Sicherung für das aktive Profil erneut aus.");
+    openForm("Sicherung importieren",`<p>${esc(incoming.profile.name)} · ${incoming.results.length} Testeinträge · ${incoming.sessions.length} Trainingseinheiten</p><p class="note sub">Beim Speichern ersetzt die Datei die Daten des aktiven Profils „${esc(state.profile.name || "Unbenannt")}“.</p>`,() => persist(incoming,"Sicherung importiert.",true));
   } catch (error) {showError(error.message);}
 });
 document.addEventListener("click", e => {
@@ -428,7 +492,8 @@ document.addEventListener("click", e => {
     template:() => sessionEditor(inWeek(today()) ? today() : weekStart,undefined,templates.find(t => t.id === value)),
     week:() => { weekStart = value === "0" ? monday(today()) : shift(weekStart,Number(value)); redraw(); },
     target:() => targetEditor(value),
-    profile:profileEditor,
+    profile:() => profileEditor(),
+    "new-profile":() => profileEditor(true),
     focus:() => {filters.goal = value;filters.test = "";filters.series = "";location.hash = "vergleich";},
     export:download,
     import:() => $("#import").click()

@@ -13,3 +13,12 @@ dialog{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 30px);border
 [hidden]{display:none!important}button:disabled{cursor:not-allowed;opacity:.5}
 
 .sidebar .lab-home{display:inline-flex;align-items:center;min-height:44px;padding:0 7px;color:var(--lime);font-size:13px;font-weight:700;text-decoration:none;align-self:flex-start}
+
+.top{min-height:68px;height:auto;gap:12px;padding-top:8px;padding-bottom:8px}
+.profile-picker{display:grid;grid-template-columns:minmax(0,13em) auto;gap:0 8px;align-items:center}
+.profile-picker label{grid-column:1/-1;color:var(--muted);font-size:11px}
+.profile-picker select{min-width:0;text-overflow:ellipsis}
+.profile-picker a{color:var(--green);font-size:12px;line-height:1.2}
+.field.test-choice{background:#edf5dc;border:1px solid #8da376;border-radius:10px;padding:12px;color:#29452c;font-size:14px}
+.test-choice select{background:#fff;border:2px solid #527b46;min-height:48px;color:var(--ink);font-size:16px;font-weight:720}
+@media(max-width:570px){.top{align-items:flex-start;flex-direction:column;gap:2px}.profile-picker{width:100%;grid-template-columns:minmax(0,1fr) auto}}
