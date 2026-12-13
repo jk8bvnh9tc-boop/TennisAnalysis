@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head>
+<!doctype html><html lang="de" data-lab-module="match"><head>
 <meta name="application-timezone" content="Europe/Berlin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07131d">
 <meta name="application-name" content="MatchDNA Tennis">
 <meta name="apple-mobile-web-app-title" content="MatchDNA Tennis">
@@ -3193,13 +3193,13 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 .v67-data-note{border:1px solid var(--v66-line);background:var(--v66-soft);color:var(--v66-muted);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.45;overflow-wrap:anywhere;}.v67-data-note b{color:var(--v66-accent);font-size:12px}.v67-data-note p{margin:4px 0 0}.v67-focus-link{margin:10px 0;padding:12px;border:1px solid var(--v66-line);border-radius:12px;background:var(--v66-soft);font-size:13px;line-height:1.45;overflow-wrap:anywhere}.v67-focus-link button{margin-top:8px;}
 #v67-storage-alert{position:fixed;z-index:90;top:max(5px,env(safe-area-inset-top));left:8px;right:8px;max-width:680px;margin:auto;background:#fff2df;color:#512c14;border:2px solid #a85824;border-radius:12px;padding:12px;font-size:13px;box-shadow:0 3px 20px #0004;}#v67-storage-alert button{min-height:44px;padding:7px 10px;margin:7px 5px 0 0;color:#512c14;background:#fff;border:1px solid #a85824;font-size:12px;}#v67-storage-alert p{margin:4px 0;line-height:1.4;}
 
-</style><script src="lab.js" defer></script>
+</style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
 <style id="v665-css">
 .v665-card h2,.v665-card h3{margin:.5rem 0 .65rem;line-height:1.3}.v665-card p{line-height:1.5;margin:.5rem 0 .8rem}.v665-card .primary{width:100%;margin-top:.5rem}.v665-summary{border:1px solid var(--border,#85968a);border-radius:12px;padding:14px;margin-top:12px}.v665-question{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;text-align:left;width:100%;align-items:center;margin-top:8px;padding:12px;min-height:64px}.v665-question b,.v665-question small{display:block;white-space:normal;line-height:1.35}.v665-question small{font-weight:400;margin-top:5px;opacity:.82}.v665-no{font-size:13px;font-weight:800}.v665-question i{font-size:24px;font-style:normal}.v665-evidence{margin-top:12px;border-top:1px solid var(--border,#85968a);padding-top:10px;font-size:13px}.v665-evidence summary{cursor:pointer;font-weight:700;min-height:32px}.v665-switch{font-size:14px}.v665-court{margin:12px auto;text-align:center;max-width:290px}.v665-court svg{width:100%;height:auto;max-height:230px}.v665-court figcaption{font-size:12px;opacity:.85;line-height:1.4}.v665-feedback{display:grid;gap:6px;margin-top:8px}.v665-feedback button{min-height:44px;padding:8px;font-size:13px}.v665-review{border-top:1px solid var(--border,#85968a);padding-top:12px;margin-top:10px}.v665-card button{white-space:normal}.v665-quickplan{display:grid;gap:6px;margin:12px 0}.v665-quickplan button{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:44px;font-size:14px}.v665-quickplan b{font-size:17px}.v665-plan{scroll-margin-top:12px}.v665-summary .v66-note{margin:4px 0}.v665-card .v66-note{font-size:12px}.v665-card .scout-actions{display:grid;grid-template-columns:1fr 1fr}.v665-card .scout-actions button{margin:0;min-height:48px}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V67.0';
+const APP_VERSION='Beta 1.0 · V67.0 (Design V68.2)';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -3347,15 +3347,11 @@ function planName(){
 }
 
 function applyAppearance(){
+  if(window.MBSLabTheme){window.MBSLabTheme.apply();return;}
   const mode=state.settings?.appearance||'system';
   document.body.classList.toggle('dark',mode==='dark');
   document.body.classList.toggle('us-open',mode==='usopen');
   document.body.dataset.appearance=mode;
-}
-
-function setAppearance(mode){
-  if(!['system','dark','usopen'].includes(mode))return;
-  state.settings.appearance=mode;save();applyAppearance();settings();
 }
 
 function matchBelongsToPlayer(m,p=player()){
@@ -4127,26 +4123,14 @@ function settings(){
       <button style="width:100%;margin-top:10px" onclick="showPlans('premium')">TARIFE & PREISE ANSEHEN</button>
     </div>
 
-    <div class="card">
-      <div class="section">Ansicht</div>
-      <div class="appearance-grid appearance-grid-three">
-        <button class="appearance-choice ${(state.settings.appearance||'system')==='system'?'active':''}" onclick="setAppearance('system')"><div class="appearance-swatch system-swatch"></div><div class="appearance-name">System</div><div class="appearance-copy">Helle MatchDNA-Standardansicht.</div></button>
-        <button class="appearance-choice ${(state.settings.appearance||'system')==='dark'?'active':''}" onclick="setAppearance('dark')"><div class="appearance-swatch dark-swatch"></div><div class="appearance-name">Dark Mode</div><div class="appearance-copy">Dunkel und kontrastreich.</div></button>
-        <button class="appearance-choice ${(state.settings.appearance||'system')==='usopen'?'active':''}" onclick="setAppearance('usopen')"><div class="appearance-swatch usopen-swatch"></div><div class="appearance-name">US Open</div><div class="appearance-copy">Blau · Gelb · Weiß.</div></button>
-      </div>
-    </div>
-
     <div class="card v61-settings-small">
       <div class="section">Beta & Diagnose</div>
       <div class="v61-settings-list"><button class="v61-settings-link" onclick="diagnosticsPage()"><span>Technische Informationen</span><span>›</span></button></div>
     </div>
 
     <div class="card v61-settings-small">
-      <div class="section">App & Rechtliches</div>
+      <div class="section">Über das Modul</div>
       <div class="v61-settings-list">
-        <button class="v61-settings-link" onclick="appLegalPage('privacy')"><span>Datenschutz</span><span>›</span></button>
-        <button class="v61-settings-link" onclick="appLegalPage('imprint')"><span>Impressum</span><span>›</span></button>
-        <button class="v61-settings-link" onclick="appLegalPage('support')"><span>Support & Kontakt</span><span>›</span></button>
         <button class="v61-settings-link" onclick="appLegalPage('about')"><span>Über MatchDNA Tennis</span><span>›</span></button>
       </div>
     </div>
