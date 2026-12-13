@@ -3162,9 +3162,11 @@ body.us-open :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-
 
 /* V66.3.2 Goal tracking */
 .v6632-goal h2{font-size:22px;line-height:1.25}.v6632-chart{width:100%;height:auto;display:block;margin:4px 0}.v6632-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 14px}.v6632-values>div{background:var(--v66-soft);border-radius:8px;padding:8px 6px;min-width:0}.v6632-values small{display:block;color:var(--v66-muted);font-size:11px;line-height:1.25}.v6632-values strong{font-size:19px;color:var(--v66-text);display:block;margin-top:3px}.v6632-values>div:last-child strong{color:var(--v66-accent)}button.v6632-adopt{background:var(--v66-accent);color:var(--v66-bg);font-weight:850;margin:10px 0 4px}.v6632-evidence{padding:12px;line-height:1.45;color:var(--v66-text)}.v6632-match{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--v66-line);font-size:12px}.v6632-match span{flex:1;min-width:0;overflow-wrap:anywhere}.v6632-match b{white-space:nowrap}.v6632-milestones h2{font-size:20px;margin:5px 0}.v6632-adopt+.v66-note{margin-top:8px}.v6632-goal .v66-note{font-size:12px}.v6632-milestones .v662-answer-item>div:last-child{min-width:0;overflow-wrap:anywhere}
+
+.v664-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0}.v664-choices button{min-height:48px;font-weight:700;font-size:15px;text-align:left;padding:12px 16px}.v664-choices .v664-muted{font-weight:500;opacity:.8}.v664-card h2{font-size:21px;line-height:1.28;margin:10px 0}.v664-card p{line-height:1.45}.v664-meta{border-top:1px solid var(--v66-line,#a6afa8);margin-top:10px;padding-top:10px;display:grid;gap:5px}.v664-meta small{color:var(--v66-muted,inherit)}.v664-context-line{margin:8px 0}.v664-unseen{margin:10px 0;font-size:13px}.v664-unseen summary{cursor:pointer;padding:9px 5px;text-align:center}.v664-unseen .v65-block{margin-top:6px}
 </style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V66.3.2';
+const APP_VERSION='Beta 1.0 · V66.4';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -4672,13 +4674,13 @@ function developmentFocusSetup(){
 }
 
 function showDevelopmentMatches(){
-  const visible=analysisSort(visiblePlayerMatches().filter(m=>m.finished&&(m.points||[]).length)),selected=new Set(effectiveDevelopmentIds());
+  const visible=analysisSort(visiblePlayerMatches().filter(m=>m.finished&&(m.points||[]).length)),ctx=v663Context(devRecentMatches()),selected=new Set(developmentSelectionConfig()?.manual?effectiveDevelopmentIds():(ctx.comparable.length?ctx.comparable:ctx.allComparable).map(m=>m.id));
   const archivedSelected=[...selected].filter(id=>!visible.some(m=>m.id===id)&&archivedPlayerMatches().some(m=>m.id===id));
   const e=document.createElement('div');e.className='modal';
-  e.innerHTML=`<div class="modalbox"><div class="plan-head"><div><div class="plan-title">Analysierte Matches</div><div class="plan-copy">Wähle bis zu 6 Matches für die Entwicklungsansicht. Standard sind die letzten 6 vollständigen Matches ohne Aufgabe.</div></div><button style="min-width:42px;min-height:42px;padding:8px" onclick="this.closest('.modal').remove()">×</button></div>
-    <div style="margin-top:10px">${visible.length?visible.map(m=>`<label class="dev-select-row"><input type="checkbox" class="dev-match-check" value="${m.id}" ${selected.has(m.id)?'checked':''} onchange="limitDevelopmentChecks(this)"><div><div class="dev-select-name">${outcomeChip(m)}${esc(m.opponent)} · ${esc(analysisResultText(m))}</div><div class="dev-select-meta">${formatMatchDate(m)} · ${esc(m.type||'Spielart nicht angegeben')}${m.playerClass?' · '+esc(m.playerClass):''}${m.retirement?' · Aufgabe':''}</div></div></label>`).join(''):'<div class="pressure-empty">Keine sichtbaren Matches vorhanden.</div>'}</div>
+  e.innerHTML=`<div class="modalbox"><div class="plan-head"><div><div class="plan-title">Analysierte Matches</div><div class="plan-copy">Wähle bis zu 6 Matches. Automatisch sucht MatchDNA bis zu 6 passende Matches derselben Gegnerstufe. Aufschlagquoten können separat verglichen werden.</div></div><button style="min-width:42px;min-height:42px;padding:8px" onclick="this.closest('.modal').remove()">×</button></div>
+    <div style="margin-top:10px">${visible.length?visible.map(m=>`<label class="dev-select-row"><input type="checkbox" class="dev-match-check" value="${m.id}" ${selected.has(m.id)?'checked':''} onchange="limitDevelopmentChecks(this)"><div><div class="dev-select-name">${outcomeChip(m)}${esc(m.opponent)} · ${esc(analysisResultText(m))}</div><div class="dev-select-meta">${formatMatchDate(m)} · ${esc(m.type||'Spielart nicht angegeben')}${m.playerClass?' · '+esc(m.playerClass):''}${m.retirement?' · Aufgabe':''} · ${esc(v664Label(v664Level(m)))}</div></div></label>`).join(''):'<div class="pressure-empty">Keine sichtbaren Matches vorhanden.</div>'}</div>
     ${archivedSelected.length?`<div class="archive-note">${archivedSelected.length} zuvor ausgewählte${archivedSelected.length===1?'s':''} und aus der Matchliste gelöschte${archivedSelected.length===1?'s':''} Match${archivedSelected.length===1?'':'es'} wird aktuell intern weiter berücksichtigt. Wenn du jetzt eine neue Auswahl speicherst, fällt es aus der Entwicklungs-Auswahl.</div>`:''}
-    <div class="dev-select-actions"><button onclick="resetDevelopmentSelection()">STANDARD · LETZTE 6</button><button class="primary" onclick="saveDevelopmentSelection()">AUSWAHL SPEICHERN</button></div></div>`;
+    <div class="dev-select-actions"><button onclick="resetDevelopmentSelection()">AUTOMATISCH</button><button class="primary" onclick="saveDevelopmentSelection()">AUSWAHL SPEICHERN</button></div></div>`;
   document.body.appendChild(e);
 }
 function limitDevelopmentChecks(el){
@@ -4926,7 +4928,7 @@ function updateModHint(){
     el.className='module-hint warn';
     el.innerHTML=`<b>${n} Module aktiv:</b> Die Felder werden gemeinsam angezeigt. Mehr Module bedeuten weiterhin mehr Beobachtungsdetails.`;
   }
-  if(mods.errorPro)el.innerHTML+=' <b>Fehler Pro:</b> Forced/Unforced bei beiden Seiten; Hauptgrund bei eigenen Unforced Errors (Quick optional, Full erforderlich).';
+  if(mods.errorPro)el.innerHTML+=' <b>Fehler Pro:</b> Forced = erheblicher Gegnerdruck; Unforced = grundsätzlich kontrollierbarer Ball. Bei beiden Seiten; Hauptgrund bei eigenen Unforced Errors (Quick optional, Full erforderlich).';
 }
 function mod(k){
   mods[k]=!mods[k];
@@ -4939,7 +4941,7 @@ function askFirstServer(){
   trackingShell('Matchbeginn',`<div class="tracking-stage"><h2 style="text-align:center">Wer schlägt zuerst auf?</h2><p class="muted" style="text-align:center">Der Aufschläger wechselt nach jedem Spiel.</p><div class="tracking-choice-grid"><button class="${m.server==='player'?'selected':''}" onclick="chooseServer('player')">🎾 ${esc(m.player)}</button><button class="${m.server==='opponent'?'selected':''}" onclick="chooseServer('opponent')">🎾 ${esc(m.opponent)}</button></div><button class="primary" style="margin-top:12px" onclick="confirmFirstServer()">MATCH STARTEN</button></div>`)
 }
 function chooseServer(x){const m=match();m.server=x;m.firstServer=x;m.setFirstServers=m.setFirstServers||[];m.setFirstServers[0]=x;m.currentSet=1;save();askFirstServer()}
-function confirmFirstServer(){if(!match().server){toast('Bitte Aufschläger auswählen.');return}point()}
+function confirmFirstServer(){const m=match();if(!m?.server){toast('Bitte Aufschläger auswählen.');return}if(m.matchContext?.prePending&&!isScoutMatch(m))return v664Pre(m);point()}
 
 function currentMatchStartRules(){
   return {
@@ -4973,7 +4975,7 @@ function start(){
   const opponentMatchHand=oppHand||oppProfile?.hand||null;
   const m={id:id(),playerId:p.id,player:p.name,playerLK,playerClass,playerBirthYear:p.birthYear||null,playerHand:p.hand,opponentId:oppProfile?.id||null,opponent:opponentName,opponentBirthYear,opponentLK:document.getElementById('olk').value.trim().replace(',','.'),opponentHand:opponentMatchHand,type:document.getElementById('type').value,createdAt:Date.now(),mods:{...mods},sets:[0,0],startGames:[...g],rules,games:[...g],gamePoints:[0,0],points:[],finished:false,status:'nicht beendet',paused:false,pending:null,court:null,rally:null,server:null,currentSet:1,setGames:[[...g],[0,0],[0,0]],completedSets:[],firstServer:null,setFirstServers:[],tiebreak:false,tiebreakPoints:[0,0],matchTiebreak:false,serveDraft:null};
   if(oppProfile)oppProfile.updatedAt=m.createdAt;
-  state.matches.push(m);state.currentMatchId=m.id;save();askFirstServer()
+  m.matchContext={pre:null,post:null,prePending:true};state.matches.push(m);state.currentMatchId=m.id;save();askFirstServer()
 }
 
 function resume(x){state.currentMatchId=x;const m=match();if(!m)return;m.paused=true;m.navParked=false;save();scoreCorrection()}
@@ -5426,12 +5428,12 @@ function errorProPressureMask(){
         <button class="${p.errorPressure==='forced'?'selected':''}" onclick="trackingErrorPressurePick('forced',this)">FORCED</button>
         <button class="${p.errorPressure==='unforced'?'selected':''}" onclick="trackingErrorPressurePick('unforced',this)">UNFORCED</button>
       </div>
-      <button class="${p.errorPressure==='ns'?'selected':''}" style="width:100%;margin-top:10px" onclick="trackingErrorPressurePick('ns',this)">NICHT SICHER</button>
+      
       <p class="muted"><b>Erzwungen:</b> Tempo, Winkel, Tiefe oder Reichweite des gegnerischen Balls lassen kaum Kontrolle. <b>Nicht erzwungen:</b> Der Ball war unter normalen Bedingungen kontrollierbar.</p>
     </div>${trackingFooter("trackingBackFromErrorProPressure()")}`);
 }
 function trackingErrorPressurePick(value,el){
-  const m=match();if(!m?.pending)return;
+  const m=match();if(!m?.pending||!['forced','unforced'].includes(value))return;
   trackingConfirmButton(el,()=>{
     m.pending.errorPressure=value;
     if(value==='forced'||value==='ns'){
@@ -5712,6 +5714,7 @@ function finishView(m){
     `,'opponents');
     return;
   }
+  if(!v664Known(m.matchContext?.post))return v664Post(m,true);
   if(m.retirement){
     const by=m.retirement.by==='player'?m.player:m.opponent;
     shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Gespielter Stand</div><div class="score-value" style="font-size:24px">${esc(retirementScoreText(m))}</div><div class="retirement-badge">Aufgabe · ${esc(by)}</div></div><button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button></div>`,'matches');return;
@@ -6394,7 +6397,7 @@ function analysisCapabilities(m){
     court:typeof placementSuccessRows==='function'&&placementSuccessRows(m).length>0,
     rally:pts.some(p=>p.rally&&p.rally!=='ns'),
     serve:typeof serveRows==='function'&&serveRows(m).length>0,
-    errors:pts.some(p=>p.winner==='opponent'&&p.kind==='error'&&['Vorhand','Rückhand','Return','Volley'].includes(p.shot)&&DEV60_ERROR_TYPES.includes(p.errorType))
+    errors:pts.some(p=>p.kind==='error'&&(['forced','unforced'].includes(p.errorPressure)||(p.winner==='opponent'&&['Vorhand','Rückhand','Return','Volley'].includes(p.shot)&&DEV60_ERROR_TYPES.includes(p.errorType))))
   };
 }
 function analysisBadges(m){
@@ -6458,7 +6461,7 @@ function decisionBlock(title,total,a,aLabel,b,bLabel){
   const ap=pct(a,total),bp=pct(b,total);
   return `<div class="decision-group"><div class="decision-title">${title} · n=${total}</div>
     <div class="decision-bar">${a?`<span class="decision-a" style="width:${ap}%"></span>`:''}${b?`<span class="decision-b" style="width:${bp}%"></span>`:''}</div>
-    <div class="decision-legend"><span>${aLabel}: <b>${a} · ${ap}%</b></span><span>${bLabel}: <b>${b} · ${bp}%</b></span></div>
+    <div class="decision-legend"><span>${aLabel}: <b>${a} · ${ap}%</b></span><span>${bLabel}: <b>${b} · ${bp}%</b></span>${total>a+b?`<span>Nicht beobachtet: <b>${total-a-b}</b></span>`:''}</div>
   </div>`;
 }
 
@@ -6475,7 +6478,7 @@ function reportGeneratedAt(){return new Intl.DateTimeFormat('de-DE',{timeZone:AP
 function reportMatchOverviewModel(m){const rows=matchOverviewRows(m),n=rows.length;const won=rows.filter(p=>p.winner==='player').length,lost=n-won;const ownWinner=rows.filter(p=>p.winner==='player'&&p.kind==='winner').length;const oppErr=rows.filter(p=>p.winner==='player'&&p.kind==='error').length;const oppWinner=rows.filter(p=>p.winner==='opponent'&&p.kind==='winner').length;const ownErr=rows.filter(p=>p.winner==='opponent'&&p.kind==='error').length;return {m,rows,n,won,lost,ownWinner,oppErr,oppWinner,ownErr,insights:matchOverviewInsights(m),sets:matchSetScore(m)||analysisResultText(m),generatedAt:reportGeneratedAt()}}
 function reportInsightHtml(item){const tone=['plus','minus','balance','alert'].includes(item?.tone)?item.tone:'balance';const meta={plus:{icon:'+',label:'Stärke'},minus:{icon:'−',label:'Begrenzung'},balance:{icon:'=',label:'Ausgeglichen'},alert:{icon:'!',label:'Auffällig'}}[tone];return `<div class="report-insight ${tone}"><div class="report-insight-icon">${meta.icon}</div><div><div class="report-insight-label">${esc(meta.label)}</div><div class="report-insight-main">${esc(item.fact)}</div><div class="report-insight-sub">${esc(item.interp)}</div></div></div>`}
 function reportKpiHtml(label,value,sub=''){return `<div class="report-kpi"><div class="report-kpi-label">${esc(label)}</div><div class="report-kpi-value">${esc(value)}</div>${sub?`<div class="report-kpi-sub">${esc(sub)}</div>`:''}</div>`}
-function reportDecisionHtml(title,total,a,aLabel,b,bLabel,loss=false){const ap=pct(a,total),bp=pct(b,total);return `<div class="report-decision ${loss?'loss':''}"><div class="report-decision-title">${esc(title)}<span class="report-decision-total">n=${total}</span></div><div class="report-decision-bar">${a?`<span class="report-decision-a" style="width:${ap}%"></span>`:''}${b?`<span class="report-decision-b" style="width:${bp}%"></span>`:''}</div><div class="report-decision-row"><span>${esc(aLabel)}</span><b>${a} · ${ap}%</b></div><div class="report-decision-row"><span>${esc(bLabel)}</span><b>${b} · ${bp}%</b></div></div>`}
+function reportDecisionHtml(title,total,a,aLabel,b,bLabel,loss=false){const ap=pct(a,total),bp=pct(b,total);return `<div class="report-decision ${loss?'loss':''}"><div class="report-decision-title">${esc(title)}<span class="report-decision-total">n=${total}</span></div><div class="report-decision-bar">${a?`<span class="report-decision-a" style="width:${ap}%"></span>`:''}${b?`<span class="report-decision-b" style="width:${bp}%"></span>`:''}</div><div class="report-decision-row"><span>${esc(aLabel)}</span><b>${a} · ${ap}%</b></div><div class="report-decision-row"><span>${esc(bLabel)}</span><b>${b} · ${bp}%</b></div>${total>a+b?`<div class="report-decision-row"><span>Nicht beobachtet</span><b>${total-a-b}</b></div>`:''}</div>`}
 function reportMatchOverviewPage(m){const d=reportMatchOverviewModel(m);return `<div class="report-page"><div class="report-header"><div class="report-brand">${reportBrandMarkSvg()}<div><div class="report-brand-word">Match<span class="dna">DNA</span></div><div class="report-brand-tennis">TENNIS</div><div class="report-brand-claim">Track. Analyze. Improve.</div></div></div><div class="report-doc-type"><div class="report-doc-kicker">Matchanalyse · Einzelanalyse</div><div class="report-doc-title">Matchübersicht</div><div class="report-doc-page">One-Pager · Seite 1/1</div></div></div><div class="report-match-head"><div><div class="report-match-kicker">${esc(formatMatchDate(m))}${m.type?` · ${esc(m.type)}`:''}</div><div class="report-match-title">${esc(m.player)} – ${esc(m.opponent)}</div><div class="report-match-meta">Datenbasis: ${d.n} erfasste Punkte${m.playerLK?` · LK ${esc(String(m.playerLK).replace('.',','))}`:''}${m.opponentLK?` · Gegner-LK ${esc(String(m.opponentLK).replace('.',','))}`:''}</div></div><div class="report-result"><div class="report-result-main">${esc(analysisResultText(m))}</div>${d.sets&&d.sets!==analysisResultText(m)?`<div class="report-result-sets">${esc(d.sets)}</div>`:''}</div></div><div class="report-rule"></div><div class="report-section"><div class="report-section-head"><div class="report-section-title">Match-Fazit</div><div class="report-section-note">max. 3 Kernaussagen</div></div><div class="report-insights">${d.insights.map(reportInsightHtml).join('')}</div></div><div class="report-section"><div class="report-section-head"><div class="report-section-title">Kernwerte</div><div class="report-section-note">Punktentscheidungen aus diesem Match</div></div><div class="report-kpis">${reportKpiHtml('Punkte gewonnen',pct(d.won,d.n)+'%',`${d.won} / ${d.n}`)}${reportKpiHtml('Punkte verloren',pct(d.lost,d.n)+'%',`${d.lost} / ${d.n}`)}${reportKpiHtml('Eigene Winner',String(d.ownWinner))}${reportKpiHtml('Eigene Fehler',String(d.ownErr))}${reportKpiHtml('Gegner-Winner',String(d.oppWinner))}${reportKpiHtml('Gegnerfehler',String(d.oppErr))}</div></div><div class="report-section"><div class="report-section-head"><div class="report-section-title">Wie wurden die Punkte entschieden?</div><div class="report-section-note">Winner vs. Fehler</div></div><div class="report-decisions">${reportDecisionHtml('Gewonnene Punkte',d.won,d.ownWinner,'Eigene Winner',d.oppErr,'Gegnerfehler')}${reportDecisionHtml('Verlorene Punkte',d.lost,d.oppWinner,'Gegner-Winner',d.ownErr,'Eigene Fehler',true)}</div></div><div class="report-data-note"><b>Einordnung:</b> Der Report fasst ausschließlich die in MatchDNA erfassten Matchdaten zusammen. Prozentwerte und Kernaussagen beziehen sich auf dieses Match und ersetzen keine technische Trainerdiagnose.</div><div class="report-footer"><div>Erstellt am ${esc(d.generatedAt)} · Europe/Berlin</div><div class="report-footer-center">MBS SPORTS LAB</div><div class="report-footer-right">MatchDNA Tennis · Track. Analyze. Improve.</div></div></div>`}
 function openMatchOverviewReport(matchId){
   if(!requirePdfAccess('overview',matchId))return;const m=state.matches.find(x=>x.id===matchId);if(!m){toast('Match nicht gefunden.');return}shell('PDF Vorschau',`<div class="report-toolbar"><button onclick="matchOverview('${m.id}')">↩ ZUR ANALYSE</button><button class="report-export-btn" onclick="printCurrentReport()">PDF EXPORTIEREN</button></div><div class="report-preview-wrap">${reportMatchOverviewPage(m)}</div>`,'analysis')}
@@ -7646,13 +7649,13 @@ function errorProPanel(matches){
       <div><span>Klassifiziert</span><b>${s.classified}/${s.eligible} · ${s.coverage}%</b></div>
     </div>
     ${s.unforced?`<div class="section" style="margin-top:12px">Unforced · Hauptgrund</div><div class="error-pro-reasons">${reasonRows}</div>`:''}
-    <div class="muted" style="margin-top:10px">Forced/Unforced beschreibt den situativen Druck, nicht die technische Qualität des Schlags. Bei nicht erzwungenen Fehlern wird nur der wahrgenommene Hauptgrund gespeichert.</div>
+    <div class="muted" style="margin-top:10px">Diese Ursachenübersicht betrachtet eigene Fehler ohne Doppelfehler. Die neue Stabilitätskennzahl berücksichtigt auch ausdrücklich als Unforced erfasste Doppelfehler. Forced/Unforced beschreibt situativen Druck, nicht die technische Qualität des Schlags.</div>
   </div>`;
 }
 function reportErrorProTable(stats){
   if(!stats.classified)return '';
   const rows=Object.entries(ERROR_PRO_REASON_LABELS).map(([k,label])=>`<tr><td>${esc(label)}</td><td class="num">${stats.reasons[k]}</td><td class="num">${stats.reasonKnown?pct(stats.reasons[k],stats.reasonKnown)+'%':'—'}</td></tr>`).join('');
-  return `<div class="report-two"><div class="report-mini-card"><div class="report-mini-title">Forced / Unforced</div><table class="report-table"><tbody><tr><td>Forced</td><td class="num"><b>${stats.forced}</b></td><td class="num">${pct(stats.forced,stats.classified)}%</td></tr><tr><td>Unforced</td><td class="num"><b>${stats.unforced}</b></td><td class="num">${pct(stats.unforced,stats.classified)}%</td></tr><tr><td>Klassifiziert</td><td class="num"><b>${stats.classified}/${stats.eligible}</b></td><td class="num">${stats.coverage}%</td></tr></tbody></table></div><div class="report-mini-card"><div class="report-mini-title">Nicht erzwungen · Ursache</div><table class="report-table"><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="report-two"><div class="report-mini-card"><div class="report-mini-title">Forced / Unforced (ohne Doppelfehler)</div><table class="report-table"><tbody><tr><td>Forced</td><td class="num"><b>${stats.forced}</b></td><td class="num">${pct(stats.forced,stats.classified)}%</td></tr><tr><td>Unforced</td><td class="num"><b>${stats.unforced}</b></td><td class="num">${pct(stats.unforced,stats.classified)}%</td></tr><tr><td>Klassifiziert</td><td class="num"><b>${stats.classified}/${stats.eligible}</b></td><td class="num">${stats.coverage}%</td></tr></tbody></table></div><div class="report-mini-card"><div class="report-mini-title">Nicht erzwungen · Ursache</div><table class="report-table"><tbody>${rows}</tbody></table></div></div>`;
 }
 
 function dev60OverallErrorInsight(matches){
@@ -8743,6 +8746,7 @@ function v66Summary(m,key,mode='all'){
    return v66Finding(n?`${first.length} von ${n} erfassten ersten Aufschlägen waren im Feld.`:'Keine auswertbaren Aufschlagversuche.','Die Aufschlagquote beschreibt Sicherheit. Die Punktgewinnquote nach einem gültigen Aufschlag beschreibt das Ergebnis des gesamten anschließenden Punktes.',[v66Stat('1. Aufschlag drin',ratio(first.length,n)),v66Stat('2. Aufschlag drin',ratio(second.length,attempts.length)),v66Stat('Punkte nach 1.',ratio(first.filter(x=>x.winner==='player').length,first.length)),v66Stat('Punkte nach 2.',ratio(second.filter(x=>x.winner==='player').length,second.length)),v66Stat('Doppelfehler',attempts.length?df:'–')],v66Note(n));
  }
  if(key==='errors'){
+   const c=v6633Stats(m);if(c?.own.evidence){const a=c.own;return v66Finding(a.complete?`${a.u} eigene Unforced Errors · ${a.f} Forced Errors.`:`${a.u} bekannte Unforced Errors; ${a.missing} eigene Fehler nicht eindeutig klassifiziert.`,v6633LossText(c),[v66Stat('Unforced',a.u),v66Stat('Forced',a.f),v66Stat('Nicht klassifiziert',a.missing)],v6633Note(c));}
    const rows=dev60OwnErrorRows([m]).filter(p=>DEV60_ERROR_TYPES.includes(p.errorType)),n=rows.length,groups=DEV60_ERROR_TYPES.map(t=>({t,n:rows.filter(p=>p.errorType===t).length})).sort((a,b)=>b.n-a.n),s=errorProStats([m]);
    const top=groups[0],title=n&&top.n>(groups[1]?.n||0)?`${top.t}: häufigste erfasste eigene Fehlerart.`:'Kein eindeutiger Schwerpunkt bei den erfassten Fehlerarten.';
    const stats=groups.filter(x=>x.n).map(x=>v66Stat(x.t,ratio(x.n,n)));if(s.classified){stats.push(v66Stat('Unforced',ratio(s.unforced,s.classified)),v66Stat('Forced',ratio(s.forced,s.classified)))}
@@ -8759,8 +8763,8 @@ function v66DetailContext(m){return `<div class="v66-detail-context"><strong>${o
 function v66DetailStart(m,key,mode='all',expanded=false){const f=V66_FEATURES[key];return `<div class="v66-detail"><div class="v66-kicker">${esc(f.title)}</div><h2>${esc(f.question)}</h2>${v66FindingHtml(v66Summary(m,key,mode))}</div><details class="v66-details" ${expanded?'open':''}><summary>Statistiken & vollständige Detailanalyse <span>anzeigen</span></summary><div class="v66-details-content">`}
 function v66DetailEnd(){return '</div></details>'}
 function v66Back(){if(v66ActiveQuestion){const q=v66ActiveQuestion;v66OpenQuestion(q);return}analysis();window.scrollTo(0,0)}
-function v66MatchPicker(m,sorted){return `<div class="card v66-match"><label for="v66-match-select" class="v66-kicker">ANALYSIERTES MATCH</label><select id="v66-match-select" onchange="selectAnalysisMatch(this.value)">${analysisMatchOptions(sorted,m.id)}</select><div class="v66-match-line"><strong>${outcomeChip(m)} ${esc(analysisResultText(m))}</strong><span>${(m.points||[]).length} Punkte erfasst</span></div><p class="v66-note">${formatMatchDate(m)}${!m.finished?' · nicht beendet':''}${(m.captureGaps||[]).length?' · mit Erfassungslücken':''}</p></div>`}
-function v66Cockpit(m){const d=v66Counts(m),notes=[];
+function v66MatchPicker(m,sorted){return `<div class="card v66-match"><label for="v66-match-select" class="v66-kicker">ANALYSIERTES MATCH</label><select id="v66-match-select" onchange="selectAnalysisMatch(this.value)">${analysisMatchOptions(sorted,m.id)}</select><div class="v66-match-line"><strong>${outcomeChip(m)} ${esc(analysisResultText(m))}</strong><span>${(m.points||[]).length} Punkte erfasst</span></div><p class="v66-note">${formatMatchDate(m)}${!m.finished?' · nicht beendet':''}${(m.captureGaps||[]).length?' · mit Erfassungslücken':''}</p>${v664MatchContextHtml(m)}${v664MissingHtml(m)}</div>`}
+function v66CockpitLegacy(m){const d=v66Counts(m),notes=[];
  const good=d.won?(d.ow>d.gw&&d.ow>0?`${d.ow} eigene Winner gegenüber ${d.gw} Gegner-Winnern.`:d.ow>d.ge?`${d.ow} gewonnene Punkte durch eigene Winner.`:d.ge>d.ow?`${d.ge} gewonnene Punkte endeten mit Gegnerfehlern.`:`${d.ow} eigene Winner und ${d.ge} Gegnerfehler trugen zu den Punktgewinnen bei.`):'Kein Punktgewinn erfasst.';
  const loss=d.lost?(d.oe>d.gw&&d.oe>d.lost/2?`${d.oe} von ${d.lost} verlorenen Punkten endeten durch eigene Fehler.`:d.gw>d.oe&&d.gw>d.lost/2?`${d.gw} von ${d.lost} verlorenen Punkten endeten durch Gegner-Winner.`:'Kein eindeutiger Schwerpunkt unter den verlorenen Punktenden.'):'Kein Punktverlust erfasst.';
  notes.push(['Was Punkte brachte',good,'works']);notes.push(['Was Punkte kostete',loss,'loss']);
@@ -8933,7 +8937,7 @@ function v661Findings(m,id){
  return legacy.filter(x=>!x.note.includes('(n=1)')&&!x.note.includes('(n=2)')&&!x.note.includes('(n=3)')&&!x.note.includes('(n=4)')).slice(0,3);
 }
 // V66.2 IMPROVE — read-only priorities from the selected match. No inferred diagnoses.
-function v662TrainingPlan(m){
+function v662TrainingPlanLegacy(m){
  const d=v66Counts(m),p=d.rows,can=k=>hasProductAccess(k)&&v66Available(m,k),own=x=>x.winner==='opponent'&&x.kind==='error',won=x=>x.winner==='player',direct=x=>won(x)&&x.kind==='winner',errors=p.filter(own),plans=[];
  if(d.n<5)return [];
  const shotAccess=can('strokes')||can('errors'),shotMod=can('strokes')?'strokes':'errors',rallyAccess=can('rally'),serveAccess=can('serve'),pro=hasProductAccess('errors');
@@ -8978,14 +8982,14 @@ function v662TrainingPlan(m){
 }
 function v662ImproveHtml(m){const items=v662TrainingPlan(m);return `<section class="card v662-answer v662-improve"><div class="v66-kicker">IMPROVE · DEIN TRAININGSFOKUS</div><h2>Deine nächsten Trainingsschritte</h2>${items.length?`<p class="v66-note">Beginne mit Priorität 1. Die Ziele sind Vorschläge, keine Altersnormen. Bei vergleichbaren Matches und ausreichender Stichprobe prüfen.</p>${items.map((x,i)=>`<article class="v662-training"><div class="v662-training-priority">PRIORITÄT ${i+1}${x.modules.length>1?' · DNA Insight':''}</div><h3>${esc(x.title)}</h3><div class="v662-training-label">Warum?</div><p>${esc(x.body)}</p><div class="v662-training-label">So kannst du trainieren</div><p>${esc(x.drill)}</p><div class="v662-training-metric"><div class="v662-training-label">Erfolg im nächsten Match prüfen</div><b>${esc(x.metric.label)}</b><div class="v662-training-pair"><div><small>Ausgangswert</small><strong>${esc(x.metric.baseline)}</strong></div><div><small>Vorgeschlagenes Ziel</small><strong>${esc(x.metric.target)}</strong></div></div><p>${esc(x.guard)}</p></div>${v6632AdoptButton(m,x)}<small class="v66-note">${esc(x.note)}</small></article>`).join('')}`:'<p>Für einen gezielten Trainingsfokus fehlen noch ausreichend klare, freigeschaltete Beobachtungen. Erfasse weitere Punkte oder Matches, statt aus Einzelaktionen ein Trainingsproblem abzuleiten.</p>'}</section>`;}
 
-function v662Findings(m,id){return id==='work'?v662TrainingPlan(m).map(x=>({...v66Finding(x.title,x.body,[],x.note),dna:x.modules.length>1,modules:x.modules})):v661Findings(m,id);}
+function v662FindingsLegacy(m,id){return id==='work'?v662TrainingPlan(m).map(x=>({...v66Finding(x.title,x.body,[],x.note),dna:x.modules.length>1,modules:x.modules})):v661Findings(m,id);}
 
 function v662QuestionTitle(m,q){if(q.id!=='why')return q.title;const o=matchOutcome(m);return o==='win'?'Warum habe ich gewonnen?':o==='loss'?'Warum habe ich verloren?':'Wie kommt der bisherige Spielstand zustande?';}
 function v662QuestionAnswer(m,id){if(id==='work')return v662ImproveHtml(m);const out=v662Findings(m,id);return `<section class="card v662-answer"><div class="v66-kicker">DEINE ANTWORT</div>${out.length?out.map((x,i)=>`<article class="v662-answer-item"><div class="v662-answer-index">${i+1}</div><div>${x.dna?'<span class="v661-insight-label">DNA Insight</span>':''}<h3>${esc(x.title)}</h3><p>${esc(x.body)}</p>${x.note?`<small>${esc(x.note)}</small>`:''}</div></article>`).join(''):'<p>Für diese Frage liegen noch keine ausreichend aussagekräftigen oder freigeschalteten Daten vor.</p>'}${out.length<3?'<p class="v66-note">Keine zusätzlichen Aussagen ohne ausreichende Datengrundlage.</p>':''}</section>`}
 
 function v66OpenQuestion(id){const q=V66_QUESTIONS.find(x=>x.id===id),m=visiblePlayerMatches().find(x=>x.id===selectedAnalysisMatchId());if(!q||!m){analysis();return}if(id==='flow'){v66ActiveQuestion=null;matchFlow(m.id);window.scrollTo(0,0);return}v66ActiveQuestion=id;
  const keys=[...new Set([...q.features,...v662Findings(m,id).flatMap(x=>x.modules||[]).filter(k=>V66_FEATURES[k]&&v66Available(m,k)&&hasProductAccess(k))])].sort((a,b)=>Number(v66Available(m,b)&&hasProductAccess(b))-Number(v66Available(m,a)&&hasProductAccess(a)));
- shell('Analyse',`<button class="analysis-back" onclick="analysis()">↩ ZUM MATCH-COCKPIT</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(v662QuestionTitle(m,q))}</h2><p>${esc(q.sub)}</p><div class="v66-note">${esc(m.player)} – ${esc(m.opponent)} · ${esc(analysisResultText(m))}</div></div>${v662QuestionAnswer(m,id)}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-details-content">${keys.map(k=>v66FeatureCard(m,k)).join('')}</div></details>`,'analysis');window.scrollTo(0,0);
+ shell('Analyse',`<button class="analysis-back" onclick="analysis()">↩ ZUM MATCH-COCKPIT</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(v662QuestionTitle(m,q))}</h2><p>${esc(q.sub)}</p><div class="v66-note">${esc(m.player)} – ${esc(m.opponent)} · ${esc(analysisResultText(m))}</div></div>${v664QuestionContext(m,id)}${v664MissingHtml(m)}${v662QuestionAnswer(m,id)}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-details-content">${keys.map(k=>v66FeatureCard(m,k)).join('')}</div></details>`,'analysis');window.scrollTo(0,0);
 }
 function analysis(){v66ActiveQuestion=null;window.scrollTo(0,0);const sorted=analysisSort(visiblePlayerMatches().filter(m=>(m.points||[]).length)),selected=sorted.find(m=>m.id===selectedAnalysisMatchId())||sorted[0];if(!selected){shell('Analyse','<div class="card"><h2>Noch keine Matchdaten</h2><p>Erfasse ein Match, um deine ersten Erkenntnisse zu erhalten.</p><button class="primary" onclick="home()">ZUM START</button></div>','analysis');return}if(state.analysisMatchId!==selected.id){state.analysisMatchId=selected.id;save()}
  shell('Analyse',`${v66MatchPicker(selected,sorted)}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V66_QUESTIONS.map((q,i)=>{const n=q.features.filter(k=>v66Available(selected,k)&&hasProductAccess(k)).length;return `<button class="v66-question" onclick="v66OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(v662QuestionTitle(selected,q))}</strong><span>${esc(q.sub)}</span>${q.id==='flow'?'':`<small>${n} ${n===1?'Auswertung':'Auswertungen'} verfügbar</small>`}</span><i aria-hidden="true">›</i></button>`}).join('')}</section>${v66Cockpit(selected)}<details class="v66-details"><summary>Alle Analysen direkt öffnen <span>Expertenansicht</span></summary><div class="v66-direct">${Object.keys(V66_FEATURES).map(k=>{const f=V66_FEATURES[k],available=v66Available(selected,k),access=hasProductAccess(k),id=esc(JSON.stringify(selected.id)),action=k==='match'?`matchOverview(${id})`:k==='flow'?`matchFlow(${id})`:`openProductFeature('${k}',${id})`;return `<button ${available?`onclick="${action}"`:'disabled'}><strong>${esc(f.title)}</strong><small>${!available?'Keine Daten':!access?esc(f.tier)+' · gesperrt':esc(f.tier)}</small></button>`}).join('')}</div></details><div class="expose-launch"><div><div class="expose-launch-title">Trainer-Exposé</div><div class="expose-launch-copy">Alle verfügbaren Analysen als PDF auf zwei A4-Seiten.</div></div><button class="primary" onclick="openTrainerExpose(${esc(JSON.stringify(selected.id))})">2-SEITEN-PDF</button></div>`,'analysis');
@@ -9605,8 +9609,8 @@ function focusSnapshotFromSeries(series){
   return {level,median:med,spread:Math.max(robust,noise),robust,noise,nMatches:series.length,n:pooledN,values};
 }
 function buildFocusBaseline(def,selectedAt){
-  const all=devAllFinishedMatches().filter(m=>focusMatchTime(m)<=selectedAt);
-  const eligible=all.filter(m=>focusMetricRaw(m,def.main)).slice(0,6).reverse();
+  const ctx=v663Context(devRecentMatches().filter(m=>focusMatchTime(m)<=selectedAt));
+  const eligible=ctx.comparable.filter(m=>focusMatchTime(m)<=selectedAt&&focusMetricRaw(m,def.main));
   const keys=[def.main,...def.companions,...def.guards];
   const metrics={};
   keys.forEach(k=>metrics[k]=focusSnapshotFromSeries(focusSeries(eligible,k)));
@@ -9636,7 +9640,8 @@ function setDevelopmentFocus(id,titleOverride=null,source='manual'){
 }
 function clearDevelopmentFocus(){const current=currentDevelopmentFocus();if(v6632IsGoal(current))return v6632FinishGoal(false);if(current)archiveDevelopmentFocus(current,'completed');setCurrentDevelopmentFocus(null);save();development();}
 function focusPostMatches(f,def){
-  return devAllFinishedMatches().filter(m=>focusMatchTime(m)>(f.createdAt||0)&&focusMetricRaw(m,def.main)).reverse();
+  const source=developmentSourceMatches(),ids=f.baseline?.matchIds||[],bases=source.filter(m=>ids.includes(m.id)),level=v664Level(bases[0]);if(!ids.length||bases.length!==ids.length||level===null||bases.some(m=>v664Level(m)!==level||v663Format(m)!==v663Format(bases[0])))return [];
+  return v664Sort(source.filter(m=>focusMatchTime(m)>(f.createdAt||0)&&v663ValidMatch(m)&&v663Format(m)===v663Format(bases[0])&&v664Level(m)===level&&focusMetricRaw(m,def.main))).slice(-6);
 }
 function focusMetricEval(f,def,key,postMatches){
   const base=f.baseline?.metrics?.[key];if(!base)return null;
@@ -9668,7 +9673,7 @@ function focusEvaluation(f){
   const companions=def.companions.map(k=>focusMetricEval(f,def,k,post)).filter(Boolean);
   const guards=def.guards.map(k=>focusMetricEval(f,def,k,post)).filter(Boolean);
   const n=post.length,stage=focusStage(n);
-  if(!main||!main.now)return {def,post,main,companions,guards,stage,status:'Noch keine neue Matchbestätigung',tone:'neutral',detail:'Der Fokus ist aktiv. Es fehlt noch ein ausreichend erfasstes Match für den Haupt-KPI.'};
+  if(!main||!main.now)return {def,post,main,companions,guards,stage,status:'Noch keine neue Matchbestätigung',tone:'neutral',detail:'Der Fokus ist aktiv. Für eine Bewertung sind passende Ausgangs- und Folgematches derselben bekannten Gegnerstufe erforderlich.'};
 
   const guardIssue=guards.some(x=>x.now&&x.z<=-1&&x.oppose>=Math.max(1,Math.ceil(x.nMatches*2/3)));
   const companionIssue=companions.some(x=>x.now&&x.z<=-1);
@@ -10615,7 +10620,7 @@ function developmentReportPage4(matches){
       <div class="report-dev-priority-sub">${esc(x.sub)}</div>
     </div>`).join('')}</div>
   </div>
-  <div class="report-data-note"><b>Einordnung:</b> Der Bericht beschreibt die Entwicklung der erfassten Matchkennzahlen. Positive oder negative Trends sind keine technische, taktische oder mentale Diagnose. Ursachen sollten mit Matchbeobachtung und Training abgeglichen werden.</div>`;
+  <div class="report-data-note"><b>Einordnung:</b> Der Bericht zeigt die Rohdaten der ausgewählten Matches, ohne Abgleich der Gegnerstärke. Unterschiede sind keine gesicherte Entwicklung und keine technische, taktische oder mentale Diagnose. Ursachen sollten mit Matchbeobachtung und Training abgeglichen werden.</div>`;
   return developmentReportFrame('Spielentwicklung & Fazit','Entwicklung und Prioritäten',body,4,4);
 }
 function developmentReportPages(matches){
@@ -10676,7 +10681,7 @@ function developmentExpert(){
       </div>`;
 
   shell('Entwicklung',`
-    <button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button>${devDetailHeader('Expertenansicht','Alle bisherigen Entwicklungsstatistiken und Detailanalysen.')}<div style="margin:-5px 0 8px"><span class="v61-premium-inline">Premium</span></div>
+    <button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button>${devDetailHeader('Expertenansicht','Alle bisherigen Entwicklungsstatistiken und Detailanalysen. Diese Expertenansicht zeigt die gewählten Rohdaten, nicht die gegnerbereinigte Entwicklung.')}<div style="margin:-5px 0 8px"><span class="v61-premium-inline">Premium</span></div>
     <div class="dev-report-launch">
       <div><div style="display:flex;align-items:center;gap:7px"><div class="dev-report-launch-title">Entwicklungsbericht</div><span class="v61-tier-pill">PREMIUM</span></div><div class="dev-report-launch-copy">Deckblatt mit Stichtag und Matchliste plus drei kompakte Auswertungsseiten.</div></div>
       <button class="primary" onclick="openDevelopmentReport()">PDF ERSTELLEN</button>
@@ -10717,6 +10722,7 @@ const v6632Rate=(rows,fn)=>v663Rate(rows,fn);
 function v6632GoalMetric(m,key){
  if(!v663ValidMatch(m))return null;
  const p=v66Counts(m).rows,access=hasProductAccess,own=v663Own;
+ if(key.startsWith('uf:'))return v6633GoalMetric(m,key);
  if(key==='basic'||key==='defense')return v663Classified(p)?v6632Rate(p,key==='basic'?own:x=>x.winner==='opponent'&&x.kind==='winner'):null;
  if(key.startsWith('shot:')){
   const shot=key.slice(5);if(!V6632_SHOTS.includes(shot)||!(access('strokes')||access('errors'))||!v663ShotKnown(p))return null;
@@ -10742,6 +10748,8 @@ function v6632GoalMetric(m,key){
 function v6632GuardMetric(m,key){
  if(!v663ValidMatch(m))return null;
  const p=v66Counts(m).rows;if(!v663Classified(p))return null;
+ if(key==='ufGuard:offense')return v6633Metric('offensive100',m);
+ if(key==='ufGuard:winners')return v663Rate(p,v663Winner);
  if(key.startsWith('shot:')&&['Vorhand','Rückhand','Volley','Return','Aufschlag'].includes(key.slice(5)))return v6632Rate(p,x=>v663Winner(x)&&x.shot===key.slice(5));
  if(key==='first'||key==='second'||key==='shot:Doppelfehler'){
   if(!hasProductAccess('serve'))return null;
@@ -10754,20 +10762,20 @@ function v6632GuardMetric(m,key){
  return null;
 }
 function ownError6632(p){return v663Own(p)}
-function v6632GuardLabel(key){return key==='first'?'Punktgewinn nach gültigem erstem Aufschlag':key==='second'||key==='shot:Doppelfehler'?'Punktgewinn nach gültigem zweitem Aufschlag':key.startsWith('rally:')?'Anteil ohne eigenen Schlussfehler in dieser Ballwechsellänge':key.startsWith('shot:')?'Direkte '+key.slice(5)+'-Winner pro 100 Punkte':'Direkte Winner pro 100 Punkte';}
-function v6632MakeGoal(m,plan,now=Date.now()){
+function v6632GuardLabel(key){if(key==='ufGuard:offense')return 'Offensive Punktwirkung pro 100 Punkte';if(key==='ufGuard:winners')return 'Direkte Winner pro 100 Punkte (Ersatzindikator)';return key==='first'?'Punktgewinn nach gültigem erstem Aufschlag':key==='second'||key==='shot:Doppelfehler'?'Punktgewinn nach gültigem zweitem Aufschlag':key.startsWith('rally:')?'Anteil ohne eigenen Schlussfehler in dieser Ballwechsellänge':key.startsWith('shot:')?'Direkte '+key.slice(5)+'-Winner pro 100 Punkte':'Direkte Winner pro 100 Punkte';}
+function v6632MakeGoal664Base(m,plan,now=Date.now()){
  if(!plan||!hasProductAccess('development')||!v663ValidMatch(m)||!plan.modules.every(hasProductAccess)||!Number.isFinite(now)||focusMatchTime(m)>now)return null;
  const b=v6632GoalMetric(m,plan.key),meta=plan.metric;if(!b||b.n<5||!Number.isFinite(meta?.value)||!Number.isFinite(meta?.goal)||Math.abs(b.value-meta.value)>1e-7)return null;
- const g=v6632GuardMetric(m,plan.key),useGuard=!!g&&g.pos>=5&&g.n>=5;
- return {id:'improve:'+plan.key,type:'improve',title:plan.title,source:'improve',createdAt:now,goal:{version:1,key:plan.key,format:v663Format(m),matchId:m.id,matchDate:focusMatchTime(m),opponent:String(m.opponent||''),label:meta.label,unit:meta.unit||'%',dir:meta.direction==='down'?-1:1,baseline:b,target:meta.goal,modules:[...plan.modules],drill:plan.drill,guard:plan.guard,guardBase:useGuard?g:null,guardLabel:v6632GuardLabel(plan.key)}};
+ const guardKey=plan.key.startsWith('uf:')?(v6633Stats(m)?.opp.complete?'ufGuard:offense':'ufGuard:winners'):plan.key,g=v6632GuardMetric(m,guardKey),useGuard=!!g&&g.pos>=5&&g.n>=5;
+ return {id:'improve:'+plan.key,type:'improve',title:plan.title,source:'improve',createdAt:now,goal:{version:1,key:plan.key,format:v663Format(m),matchId:m.id,matchDate:focusMatchTime(m),opponent:String(m.opponent||''),label:meta.label,unit:meta.unit||'%',dir:meta.direction==='down'?-1:1,baseline:b,target:meta.goal,modules:[...plan.modules],drill:plan.drill,guard:plan.guard,guardBase:useGuard?g:null,guardKey,guardLabel:v6632GuardLabel(guardKey)}};
 }
 function v6632IsGoal(f){const g=f?.goal;return f?.source==='improve'&&g?.version===1&&typeof g.key==='string'&&typeof g.format==='string'&&Number.isFinite(g.baseline?.value)&&g.baseline.n>=5&&Number.isFinite(g.target)&&g.target>=0&&g.target<=100&&[1,-1].includes(g.dir);}
 function v6632GoalSource(){return developmentSourceMatches().slice().sort((a,b)=>focusMatchTime(a)-focusMatchTime(b)||matchTimestamp(a)-matchTimestamp(b));}
 function v6632EligibleGoal(m,plan){return !!v6632MakeGoal(m,plan);}
 function v6632AdoptButton(m,plan,includeTitle=false){
- if(!hasProductAccess('development')||!v6632EligibleGoal(m,plan))return '';
+ if(!hasProductAccess('development'))return '';const preview=v6632MakeGoal(m,plan);if(!preview)return '';
  const f=currentDevelopmentFocus();if(v6632IsGoal(f)&&f.goal.key===plan.key)return `<button class="v66-open" onclick="developmentFocusDetail()">Aktives Entwicklungsziel ansehen</button>`;
- return `<button class="v66-open v6632-adopt" onclick="v6632Adopt(${esc(JSON.stringify(m.id))},${esc(JSON.stringify(plan.key))})">${includeTitle?esc(plan.title)+' · Ziel übernehmen':'Als Entwicklungsziel übernehmen'}</button>`;
+ return `${preview.goal.contextBaselineIds?.length>1?`<p class="v66-note">Für das Entwicklungsziel: ${preview.goal.contextBaselineIds.length} passende Ausgangsmatches · ${esc(v663Num(preview.goal.baseline.value))} → ${preview.goal.dir===1?'≥':'≤'} ${esc(v663Num(preview.goal.target))} ${esc(preview.goal.unit)}.</p>`:''}<button class="v66-open v6632-adopt" onclick="v6632Adopt(${esc(JSON.stringify(m.id))},${esc(JSON.stringify(plan.key))})">${includeTitle?esc(plan.title)+' · Ziel übernehmen':'Als Entwicklungsziel übernehmen'}</button>`;
 }
 function v6632StoreFocus(next,reason,snapshot=null){
  const prev=JSON.parse(JSON.stringify(state.developmentFocusByPlayer||{})),hist=JSON.parse(JSON.stringify(state.developmentFocusHistoryByPlayer||{})),cur=currentDevelopmentFocus();
@@ -10783,12 +10791,12 @@ function v6632Adopt(mid,key){
  if(f&&!confirm('Aktuellen Trainingsschwerpunkt durch dieses Ziel ersetzen? Der bisherige Schwerpunkt bleibt im Verlauf erhalten.'))return;
  if(v6632StoreFocus(goal,'replaced'))developmentFocusDetail();
 }
-function v6632GoalEval(f,all=v6632GoalSource()){
+function v6632GoalEvalLegacy(f,all=v6632GoalSource()){
  if(!v6632IsGoal(f))return null;
  const g=f.goal,access=hasProductAccess('development')&&g.modules?.every(hasProductAccess),after=all.filter(m=>matchTimestamp(m)>Number(f.createdAt)&&focusMatchTime(m)>Number(f.createdAt)&&m.id!==g.matchId),series=[];
  const result={g,series,excluded:after.length,locked:!access,confirmed:false,guardState:'unknown',hits:0,tone:'neutral',title:'Noch keine neuen geeigneten Matches.',body:'Nach der Zielwahl werden passende abgeschlossene Matches automatisch ausgewertet.'};
  if(!access)return {...result,title:'Für dieses Ziel fehlen freigeschaltete Daten.',body:'Dein Ziel bleibt gespeichert.'};
- for(const m of after){if(!v663ValidMatch(m)||v663Format(m)!==g.format)continue;const x=v6632GoalMetric(m,g.key);if(!x)continue;series.push({...x,match:m,guard:v6632GuardMetric(m,g.key),met:(x.value-g.target)*g.dir>=-1e-8});}
+ for(const m of after){if(!v663ValidMatch(m)||v663Format(m)!==g.format)continue;const x=v6632GoalMetric(m,g.key);if(!x)continue;series.push({...x,match:m,guard:v6632GuardMetric(m,g.guardKey||g.key),met:(x.value-g.target)*g.dir>=-1e-8});}
  series.sort((a,b)=>focusMatchTime(a.match)-focusMatchTime(b.match));result.excluded=after.length-series.length;
  const last=series.at(-1),recent=series.slice(-3);if(!last)return result;
  const pooled=v663Pool(recent),delta=(pooled.value-g.baseline.value)*g.dir;let hits=0;for(let i=series.length-1;i>=0&&series[i].met;i--)hits++;result.hits=hits;result.last=last;result.pooled=pooled;
@@ -10812,7 +10820,7 @@ function v6632Chart(ev){
 }
 function v6632GoalHtml(f,full=false){
  const e=v6632GoalEval(f);if(!e)return '';const g=e.g;
- return `<section class="card v662-answer v663-focus v6632-goal"><div class="v66-kicker">DEIN AKTUELLES ENTWICKLUNGSZIEL</div><h2>${esc(f.title)}</h2>${e.locked?`<h3>${esc(e.title)}</h3><p>${esc(e.body)}</p>`:`<p class="v66-note">${esc(g.label)} · ${esc(v6632Unit(g))}</p>${v6632Chart(e)}<div class="v6632-values"><div><small>Zu Beginn</small><strong>${esc(v663Num(g.baseline.value))}</strong></div><div><small>Letztes Match</small><strong>${e.last?esc(v663Num(e.last.value)):'–'}</strong></div><div><small>Ziel</small><strong>${g.dir===1?'≥':'≤'} ${esc(v663Num(g.target))}</strong></div></div><h3 class="${e.tone==='up'?'v663-up':e.tone==='down'?'v663-down':''}">${esc(e.title)}</h3><p>${esc(e.body)}</p><p class="v66-note">${e.series.length} geeignete neue Matches${e.excluded?' · '+e.excluded+' nicht vergleichbar oder ohne ausreichende Daten':''} · ${Math.min(e.hits,3)}/3 Zielbestätigungen in Folge</p>${e.guardState==='down'?`<p class="v663-down"><b>Im Blick behalten:</b> ${esc(g.guardLabel)} ${esc(v663Num(g.guardBase.value))} → ${esc(v663Num(e.guardNow.value))}.</p>`:e.guardState==='ok'?`<p class="v663-up">Begleitwert ohne deutlichen Rückgang: ${esc(g.guardLabel)}.</p>`:!g.guardBase&&g.key!=='pressure'?'<p class="v66-note">Begleitwert im Ausgangsmatch nicht ausreichend beurteilbar. Zielwert und Spielweise getrennt prüfen.</p>':''}`}${full?`${!e.locked?`<details class="v66-details"><summary>Übung & Belege</summary><div class="v6632-evidence"><b>So kannst du trainieren</b><p>${esc(g.drill)}</p><b>Im Blick behalten</b><p>${esc(g.guard)}</p>${!e.locked?`<p>Ausgangsmatch: ${esc(new Date(g.matchDate).toLocaleDateString('de-DE'))} gegen ${esc(g.opponent)} · ${g.baseline.pos}/${g.baseline.n}. Einzelmatch als vorläufiger Ausgangswert. ${g.guardBase?'Begleitwert: '+esc(v663Num(g.guardBase.value)):'Begleitwert nicht ausreichend messbar oder nicht vorgesehen.'}</p>${e.series.map((r,i)=>`<div class="v6632-match"><span>M${i+1} · ${esc(formatMatchDate(r.match))} · ${esc(r.match.opponent||'')}</span><b>${esc(v663Num(r.value))} · ${r.pos}/${r.n}${r.met?' ✓':''}</b></div>`).join('')}`:''}</div></details>`:''}${!e.locked&&e.confirmed?'<button class="v66-open v6632-adopt" onclick="v6632FinishGoal(true)">Ziel als erreicht abschließen</button>':''}<button class="v66-open" onclick="developmentFocusSetup()">Schwerpunkt ändern</button><button class="v66-open" onclick="v6632FinishGoal(false)">Ziel ohne Erfolgsbestätigung beenden</button>`:'<button class="v66-open" onclick="developmentFocusDetail()">Ziel ansehen & bearbeiten</button>'}</section>`;
+ return `<section class="card v662-answer v663-focus v6632-goal"><div class="v66-kicker">DEIN AKTUELLES ENTWICKLUNGSZIEL</div><h2>${esc(f.title)}</h2>${e.locked?`<h3>${esc(e.title)}</h3><p>${esc(e.body)}</p>`:`<p class="v66-note">${esc(g.label)} · ${esc(v6632Unit(g))}</p>${v6632Chart(e)}<div class="v6632-values"><div><small>Zu Beginn</small><strong>${esc(v663Num(g.baseline.value))}</strong></div><div><small>Letztes Match</small><strong>${e.last?esc(v663Num(e.last.value)):'–'}</strong></div><div><small>Ziel</small><strong>${g.dir===1?'≥':'≤'} ${esc(v663Num(g.target))}</strong></div></div><h3 class="${e.tone==='up'?'v663-up':e.tone==='down'?'v663-down':''}">${esc(e.title)}</h3><p>${esc(e.body)}</p><p class="v66-note">${e.series.length} geeignete neue Matches${e.excluded?' · '+e.excluded+' nicht vergleichbar oder ohne ausreichende Daten':''} · ${Math.min(e.hits,3)}/3 Zielbestätigungen in Folge</p>${e.guardState==='down'?`<p class="v663-down"><b>Im Blick behalten:</b> ${esc(g.guardLabel)} ${esc(v663Num(g.guardBase.value))} → ${esc(v663Num(e.guardNow.value))}.</p>`:e.guardState==='ok'?`<p class="v663-up">Begleitwert ohne deutlichen Rückgang: ${esc(g.guardLabel)}.</p>`:!g.guardBase&&g.key!=='pressure'?'<p class="v66-note">Begleitwert im Ausgangsmatch nicht ausreichend beurteilbar. Zielwert und Spielweise getrennt prüfen.</p>':''}`}${full?`${!e.locked?`<details class="v66-details"><summary>Übung & Belege</summary><div class="v6632-evidence"><b>So kannst du trainieren</b><p>${esc(g.drill)}</p><b>Im Blick behalten</b><p>${esc(g.guard)}</p>${!e.locked?`<p>Ausgangsmatch: ${esc(new Date(g.matchDate).toLocaleDateString('de-DE'))} gegen ${esc(g.opponent)} · ${g.baseline.pos}/${g.baseline.n}. ${(g.contextBaselineIds?.length||1)>1?'Gemeinsamer Ausgangswert aus '+g.contextBaselineIds.length+' Matches.':'Einzelmatch als vorläufiger Ausgangswert.'} ${g.guardBase?'Begleitwert: '+esc(v663Num(g.guardBase.value)):'Begleitwert nicht ausreichend messbar oder nicht vorgesehen.'}</p>${e.series.map((r,i)=>`<div class="v6632-match"><span>M${i+1} · ${esc(formatMatchDate(r.match))} · ${esc(r.match.opponent||'')} · ${esc(v664Label(v664Level(r.match)))}</span><b>${esc(v663Num(r.value))} · ${r.pos}/${r.n}${r.met?' ✓':''}</b></div>`).join('')}`:''}</div></details>`:''}${!e.locked&&e.confirmed?'<button class="v66-open v6632-adopt" onclick="v6632FinishGoal(true)">Ziel als erreicht abschließen</button>':''}<button class="v66-open" onclick="developmentFocusSetup()">Schwerpunkt ändern</button><button class="v66-open" onclick="v6632FinishGoal(false)">Ziel ohne Erfolgsbestätigung beenden</button>`:'<button class="v66-open" onclick="developmentFocusDetail()">Ziel ansehen & bearbeiten</button>'}</section>`;
 }
 function v6632FinishGoal(success){
  if(!hasProductAccess('development'))return openProductFeature('development');const f=currentDevelopmentFocus(),e=v6632GoalEval(f);if(!e||success&&!e.confirmed)return;
@@ -10844,20 +10852,20 @@ function v6632CrossMetric(key,m){
  if(key==='pressureWin')return v6632GoalMetric(m,'pressure');
  if(key==='serveShort')return v663Rate(serveRows(m).filter(x=>p.includes(x)&&['1','2–3'].includes(x.rally)&&(x.serveDetail.first?.in===true||x.serveDetail.second?.in===true)),v663Won);
  const a=p.filter(x=>x.rally==='2–3');if(!v663Classified(a))return null;
- if(key==='ufEarly'){if(a.filter(v663Own).some(x=>!['forced','unforced'].includes(x.errorPressure)))return null;return v663Rate(a,x=>v663Own(x)&&x.errorPressure==='unforced');}
+ if(key==='ufEarly'){if(!v6633Stats(m)?.own.complete)return null;return v663Rate(a,x=>v663Own(x)&&x.errorPressure==='unforced');}
  if(!v663ShotKnown(a))return null;return v663Rate(a,x=>v663Own(x)&&x.shot===(key==='fhEarly'?'Vorhand':'Rückhand'));
 }
 function v6632CrossTrends(ctx){return V6632_CROSS.map(d=>v663Compare(ctx.comparable,d,v6632CrossMetric)).filter(Boolean);}
-function v6632PatternFindings(ctx){
+function v6632PatternFindingsLegacy(ctx){
  // Repeated observed patterns, independent of changing rank in a single-match training plan.
  const ms=ctx.comparable.slice(-4);if(ms.length<3)return [];
  const defs=[{domain:'errors',key:'fhEarly',test:x=>x.pos>=5&&x.value>=25,title:'Eigene Vorhandfehler in frühen Ballwechseln sind ein wiederkehrendes Muster.'},{domain:'errors',key:'rhEarly',test:x=>x.pos>=5&&x.value>=25,title:'Eigene Rückhandfehler in frühen Ballwechseln sind ein wiederkehrendes Muster.'},{domain:'errors',key:'ufEarly',test:x=>x.pos>=5&&x.value>=25,title:'Unforced Errors in frühen Ballwechseln sind ein wiederkehrendes Muster.'}];
  return defs.flatMap(d=>{const a=ms.map(m=>v6632CrossMetric(d.key,m));if(a.some(x=>!x))return [];const n=a.filter(d.test).length;if(n<Math.ceil(ms.length*.75)||!d.test(a.at(-1)))return [];return [{domain:d.domain,title:d.title,body:`In ${n} von ${ms.length} vergleichbaren Matches: mindestens fünf solcher Fehler und mindestens ein Viertel der erfassten Punkte mit 2–3 eigenen Schlägen.`,short:`In ${n} von ${ms.length} vergleichbaren Matches beobachtet.`,tone:'neutral',dna:true}];});
 }
-function v6632Tradeoff(trends){const err=trends.find(x=>x.key==='ownErrors'),w=trends.find(x=>x.key==='winners');if(err?.trend!=='up'||w?.trend!=='down')return null;return {domain:'offense',title:'Du machst weniger Fehler, erzielst aber auch weniger direkte Winner.',body:v663TrendShort(err)+' '+v663TrendShort(w)+' Prüfe im Training, ob deine offensive Wirkung erhalten bleibt.',short:'Fehler sinken, aber auch die Winner-Häufigkeit.',tone:'neutral',dna:true};}
+function v6632TradeoffLegacy(trends){const err=trends.find(x=>x.key==='ownErrors'),w=trends.find(x=>x.key==='winners');if(err?.trend!=='up'||w?.trend!=='down')return null;return {domain:'offense',title:'Du machst weniger Fehler, erzielst aber auch weniger direkte Winner.',body:v663TrendShort(err)+' '+v663TrendShort(w)+' Prüfe im Training, ob deine offensive Wirkung erhalten bleibt.',short:'Fehler sinken, aber auch die Winner-Häufigkeit.',tone:'neutral',dna:true};}
 function v6632StrengthFindings(ctx){const ms=ctx.comparable.slice(-4);if(ms.length<3)return [];const defs=[{domain:'court',title:'Tiefe Platzierung ist ein wiederkehrendes Muster deiner punktbringenden Bälle.',key:'deep',calc:v6632CrossMetric,threshold:65},{domain:'rally',title:'Mittellange Ballwechsel sind ein wiederkehrender positiver Bereich.',key:'mid',calc:v663Metric,threshold:60},{domain:'rally',title:'Kurze Ballwechsel sind ein wiederkehrender positiver Bereich.',key:'short',calc:v663Metric,threshold:60},{domain:'serve',title:'Kurze Ballwechsel nach gültigem eigenem Aufschlag sind ein wiederkehrender positiver Bereich.',key:'serveShort',calc:v6632CrossMetric,threshold:60}];return defs.flatMap(d=>{const a=ms.map(m=>d.calc(d.key,m));if(a.some(x=>!x))return [];const good=x=>x.pos>=5&&x.value>=d.threshold,n=a.filter(good).length;if(n<Math.ceil(ms.length*.75)||!good(a.at(-1)))return [];return [{domain:d.domain,title:d.title,body:`In ${n} von ${ms.length} vergleichbaren Matches beobachtet. Das ist ein wiederkehrendes Muster, nicht automatisch eine Verbesserung.`,short:`In ${n} von ${ms.length} vergleichbaren Matches beobachtet.`,tone:'neutral',dna:true}];});}
 function v6632ChooseGoal(){return v663OpenQuestion('next');}
-function v6632NextPlans(ctx){const last=ctx.comparable.at(-1);if(!last||!hasProductAccess('development'))return '';const rec=v663Recurring(ctx),ps=rec.length?v663Unique(rec.map(x=>({...v663RecurringFinding(x),plan:x.plan}))).map(x=>x.plan):v662TrainingPlan(last).slice(0,1);return ps.slice(0,3).map(p=>v6632AdoptButton(last,p,true)).filter(Boolean).join('');}
+function v6632NextPlans(ctx){const last=ctx.comparable.at(-1)||ctx.latest;if(!last||!hasProductAccess('development'))return '';const rec=v663Recurring(ctx),ps=rec.length?v663Unique(rec.map(x=>({...v663RecurringFinding(x),plan:x.plan}))).map(x=>x.plan):v662TrainingPlan(last).slice(0,1);return ps.slice(0,3).map(p=>v6632AdoptButton(last,p,true)).filter(Boolean).join('');}
 
 // V66.3.0 — Entwicklung: Fragen statt Statistik. Alte Expertenansicht bleibt erhalten.
 const V663_QUESTIONS=[
@@ -10872,7 +10880,7 @@ const v663Winner=p=>v663Won(p)&&p.kind==='winner';
 const v663Num=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:1}).format(n);
 function v663ValidMatch(m){return !!m&&(m.finished||m.status==='beendet')&&!m.retirement&&m.status!=='Aufgabe'&&!(m.captureGaps||[]).length&&!(m.pauseSnapshots||[]).length&&matchTimestamp(m)>0&&v66Counts(m).n>=5;}
 function v663Format(m){const r=m.rules||{};return JSON.stringify([r.startScore||m.startGames?.join(':')||'',typeof r.ad==='boolean'?r.ad:'',r.thirdSet||'',m.ballStage||m.ballColor||m.ballType||'']);}
-function v663Context(matches){const valid=matches.filter(v663ValidMatch);const last=valid[valid.length-1];const comparable=last?valid.filter(m=>v663Format(m)===v663Format(last)):[];return {selected:matches,valid,comparable,excluded:matches.length-comparable.length};}
+function v663ContextLegacy(matches){const valid=matches.filter(v663ValidMatch);const last=valid[valid.length-1];const comparable=last?valid.filter(m=>v663Format(m)===v663Format(last)):[];return {selected:matches,valid,comparable,excluded:matches.length-comparable.length};}
 function v663Rate(rows,predicate){return rows.length>=5?{n:rows.length,pos:rows.filter(predicate).length,value:rows.filter(predicate).length/rows.length*100}:null;}
 function v663Classified(p){return p.length>=5&&p.filter(x=>['winner','error'].includes(x.kind)).length===p.length;}
 function v663ShotKnown(p){const e=p.filter(v663Own);return v663Classified(p)&&e.every(x=>typeof x.shot==='string'&&x.shot&&x.shot!=='ns'&&x.shot!=='Sonstiges');}
@@ -10899,12 +10907,7 @@ function v663Metric(key,m){const p=v66Counts(m).rows,allowed=hasProductAccess;
   if(!allowed('rally'))return null;
   const keys=key==='short'?['1','2–3']:key==='mid'?['4–6']:['7+'];return v663Rate(p.filter(x=>keys.includes(x.rally)),v663Won);
  }
- if(key==='unforced'){
-  if(!allowed('errors')||!v663Classified(p))return null;
-  const e=p.filter(v663Own),known=e.filter(x=>['forced','unforced'].includes(x.errorPressure));
-  if(known.length!==e.length)return null;
-  return v663Rate(known,x=>x.errorPressure==='unforced');
- }
+ if(key==='unforced')return v6633Metric('uf100',m);
  return null;
 }
 const V663_METRICS=[
@@ -10931,10 +10934,10 @@ function v663Compare(matches,metric,calc=v663Metric){
  return {...metric,early,late,delta,trend,confirm,score:Math.abs(delta)*Math.min(1,Math.sqrt(Math.min(early.n,late.n)/40))*(metric.key==='points'?.65:1)};
 }
 function v663TrendShort(t){return `${v663Num(t.early.value)} → ${v663Num(t.late.value)} · ${t.unit}.`;}
-function v663TrendText(t){return `${v663TrendShort(t)} Vergleich: ${t.early.matches} frühere und ${t.late.matches} neuere Matches.`;}
+function v663TrendText(t){return `${v663TrendShort(t)} ${t.contextLow?'Aufschlagquote bei gleichem Spielformat, ggf. unterschiedlichen Gegnerstufen.':'Vergleich innerhalb derselben eingeschätzten Gegnerstufe.'} Vergleich: ${t.early.matches} frühere und ${t.late.matches} neuere Matches.`;}
 function v663Unique(items,max=3){const seen=new Set(),out=[];for(const x of items){if(seen.has(x.domain))continue;seen.add(x.domain);out.push(x);if(out.length>=max)break;}return out;}
-function v663Trends(ctx){return [...V663_METRICS.map(x=>v663Compare(ctx.comparable,x)).filter(Boolean),...v6632CrossTrends(ctx)];}
-function v663TrendFindings(trends,dir){const a=trends.filter(x=>x.trend===dir);const relevant=a.some(x=>x.domain!=='result')?a.filter(x=>x.domain!=='result'):a;return v663Unique(relevant.sort((a,b)=>b.score-a.score)).map(x=>({domain:x.domain,title:x[dir],body:v663TrendText(x),short:v663TrendShort(x),tone:dir,dna:!!x.mods}));}
+function v663TrendsLegacy(ctx){return [...V663_METRICS.map(x=>v663Compare(ctx.comparable,x)).filter(Boolean),...v6632CrossTrends(ctx)];}
+function v663TrendFindings(trends,dir){const a=trends.filter(x=>x.trend===dir);const relevant=a.some(x=>x.domain!=='result')?a.filter(x=>x.domain!=='result'):a;return v663Unique(relevant.sort((a,b)=>Number(b.key==='uf100')-Number(a.key==='uf100')||b.score-a.score)).map(x=>({domain:x.domain,title:x[dir],body:v663TrendText(x),short:v663TrendShort(x),tone:dir,dna:!!x.mods}));}
 function v663FocusAccess(key){if(['vhEffect','rhEffect','vhError','rhError','returnInPlay','returnError','returnPoints'].includes(key))return hasProductAccess('strokes');if(['depthAll','depthVH','depthRH','altDirection'].includes(key))return hasProductAccess('court');if(['shortWin','shortError','longerWin'].includes(key))return hasProductAccess('rally');if(['servePoints','serveAdv','firstIn','secondIn','dfRate','secondPoints','secondAdv'].includes(key))return hasProductAccess('serve');return ['overallOwnError','overallPositive'].includes(key);}
 function v663FocusMetric(m,key){if(!v663FocusAccess(key))return null;if(['returnInPlay','returnError','returnPoints'].includes(key)&&!v663ShotKnown(v66Counts(m).rows))return null;if(['overallOwnError','overallPositive'].includes(key)&&!v663Classified(v66Counts(m).rows))return null;const v=focusMetricRaw(m,key);return v&&v.n>=5&&Number.isFinite(v.pos)?v:null;}
 function v663FocusStatus(ctx){
@@ -10943,7 +10946,7 @@ function v663FocusStatus(ctx){
  if(!f||!def)return {title:'Noch kein Trainingsschwerpunkt gewählt.',body:'Wähle einen Schwerpunkt. Erst dann lässt sich die Veränderung seit Beginn gezielt betrachten.',tone:'neutral',action:'v6632ChooseGoal',button:'Trainingsziel wählen'};
  const name=f.title||def.title,baseIds=new Set(f.baseline?.matchIds||[]),all=developmentSourceMatches().filter(v663ValidMatch),post=ctx.comparable.filter(m=>focusMatchTime(m)>Number(f.createdAt||0));
  const last=post[post.length-1],ref=last?v663Format(last):null;
- const base=all.filter(m=>baseIds.has(m.id)&&focusMatchTime(m)<=Number(f.createdAt||0)&&(!ref||v663Format(m)===ref));
+ const base=all.filter(m=>baseIds.has(m.id)&&focusMatchTime(m)<=Number(f.createdAt||0)&&(!ref||v663Format(m)===ref)&&(!last||v664Level(m)!==null&&v664Level(m)===v664Level(last)));
  const series=(ms,key)=>ms.map(m=>v663FocusMetric(m,key)).filter(Boolean),a=series(base,def.main),b=series(post,def.main);
  const result={name,action:'developmentFocusDetail',button:'Trainingsschwerpunkt ansehen',tone:'neutral'};
  if(!v663FocusAccess(def.main))return {...result,title:'Für deinen Schwerpunkt fehlen freigeschaltete Daten.',body:'Die bisherige Zielwahl bleibt erhalten.'};
@@ -10964,13 +10967,16 @@ function v663Recurring(ctx){
  const groups=new Map();rows.forEach((m,i)=>v662TrainingPlan(m).forEach(p=>{const a=groups.get(p.key)||[];a.push({plan:p,index:i});groups.set(p.key,a);}));
  return [...groups.values()].filter(a=>a.length>=2&&a.some(x=>x.index===rows.length-1)).map(a=>({plan:a[a.length-1].plan,count:a.length,total:rows.length,score:a.reduce((s,x)=>s+x.plan.score,0)})).sort((a,b)=>b.count-a.count||b.score-a.score);
 }
-function v663RecurringFinding(x){const k=x.plan.key,domain=k==='shot:Return'?'return':k==='shot:Doppelfehler'||k==='shot:Aufschlag'||['first','second'].includes(k)?'serve':k.startsWith('shot:')||k==='basic'?'errors':x.plan.theme;return {domain,title:x.plan.title,body:`Dieser Trainingsansatz erschien in ${x.count} der letzten ${x.total} vergleichbaren Matches. Zuletzt: ${x.plan.body}`,short:`In ${x.count} der letzten ${x.total} vergleichbaren Matches empfohlen.`,tone:'neutral'};}
+function v663RecurringFinding(x){const k=x.plan.key,domain=k==='shot:Return'?'return':k==='shot:Doppelfehler'||k==='shot:Aufschlag'||['first','second'].includes(k)?'serve':k.startsWith('shot:')||k.startsWith('uf:')||k==='basic'?'errors':x.plan.theme;return {domain,title:x.plan.title,body:`Dieser Trainingsansatz erschien in ${x.count} der letzten ${x.total} vergleichbaren Matches. Zuletzt: ${x.plan.body}`,short:`In ${x.count} der letzten ${x.total} vergleichbaren Matches empfohlen.`,tone:'neutral'};}
 function v663Answer(ctx,id){
  const trends=v663Trends(ctx),rec=v663Recurring(ctx);
  if(id==='training'){const f=v663FocusStatus(ctx);return {items:[{...f,title:f.title,body:(f.name?f.name+' · ':'')+f.body}],action:f};}
  if(id==='better'){
   const items=v663TrendFindings(trends,'up');
   // Stability/offense pairing only when both have sufficient early/late data.
+  const ue=trends.find(x=>x.key==='uf100'),off=trends.find(x=>x.key==='offensive100'),under=trends.find(x=>x.key==='pressureLoss100');
+  if(ue?.trend==='up'&&under?.trend==='down'&&v6633SamePopulation(ue,under)){const combined={domain:'errors',title:'Du machst weniger Unforced Errors, obwohl du häufiger Punkte unter gegnerischem Druck verlierst.',body:v663TrendShort(ue)+' '+v663TrendShort(under)+' Positive Tendenz der beobachteten Stabilität; Gegnerstärke und Risiko bleiben zu berücksichtigen.',short:v663TrendShort(ue)+' Mehr Verluste unter Druck – kein eindeutiger Rückschritt.',tone:'up',dna:true};return {items:[combined,...items.filter(x=>x.domain!=='errors')].slice(0,3)};}
+  if(ue?.trend==='up'&&off&&v6633SamePopulation(ue,off)&&Math.abs(off.late.value-off.early.value)<5){const combined={domain:'errors',title:'Du machst weniger Unforced Errors; deine offensive Punktwirkung bleibt ähnlich.',body:v663TrendShort(ue)+' '+v663TrendShort(off)+' Beobachtung der Matchleistung, kein Nachweis der Trainingswirkung.',short:v663TrendShort(ue)+' Offensive Punktwirkung bleibt ähnlich.',tone:'up',dna:true};return {items:[combined,...items.filter(x=>!['errors','offense'].includes(x.domain))].slice(0,3)};}
   const err=trends.find(x=>x.key==='ownErrors'),w=trends.find(x=>x.key==='winners');
   if(err?.trend==='up'&&w&&Math.abs(w.late.value-w.early.value)<5){const combined={domain:'errors',title:'Du machst weniger Fehler und erzielst weiterhin ähnlich viele direkte Winner.',body:v663TrendShort(err)+' '+v663TrendShort(w)+` Vergleich: ${err.early.matches} frühere und ${err.late.matches} neuere Matches.`,short:v663TrendShort(err)+' Winner bleiben ähnlich häufig.',tone:'up'};return {items:[combined,...items.filter(x=>!['errors','offense'].includes(x.domain))].slice(0,3)};}
   return {items};
@@ -10981,27 +10987,27 @@ function v663Answer(ctx,id){
  if(id==='next'){
   const active=currentDevelopmentFocus();if(v6632IsGoal(active)){const e=v6632GoalEval(active);return {items:[{title:e.confirmed?'Dein Ziel ist bestätigt. Entscheide über deinen nächsten Schwerpunkt.':e.tone==='down'?'Überprüfe deinen bisherigen Trainingsansatz.':'Bleibe zunächst bei deinem aktuellen Trainingsziel.',body:active.title+' · '+e.body,tone:e.tone}],action:{action:'developmentFocusDetail',button:'Aktuelles Ziel prüfen'}};}if(active)return {items:[{title:'Bleibe zunächst bei deinem aktuellen Trainingsschwerpunkt.',body:`${active.title||DEV_FOCUS_DEFS[active.id]?.title||'Aktiver Schwerpunkt'}. Überprüfe ihn vor einem Wechsel; einzelne Matches sollten nicht automatisch einen neuen Schwerpunkt auslösen.`,tone:'neutral'}],action:{action:'developmentFocusDetail',button:'Aktuellen Schwerpunkt prüfen'}};
   if(rec.length)return {items:v663Unique(rec.map(x=>({...v663RecurringFinding(x),body:`In ${x.count} der letzten ${x.total} vergleichbaren Matches empfohlen. ${x.plan.drill}`}))),action:{action:'developmentFocusSetup',button:'Anderen Schwerpunkt manuell wählen'}};
-  const last=ctx.comparable[ctx.comparable.length-1],p=last&&v662TrainingPlan(last)[0];return {items:p?[{title:p.title,body:`Erster Vorschlag aus dem letzten geeigneten Match (noch kein wiederkehrendes Muster). ${p.drill}`,tone:'neutral'}]:[],action:{action:'developmentFocusSetup',button:'Schwerpunkt manuell wählen'}};
+  const last=ctx.comparable.at(-1)||ctx.latest,p=last&&v662TrainingPlan(last)[0];return {items:p?[{title:p.title,body:`Erster Vorschlag aus dem letzten geeigneten Match (noch kein wiederkehrendes Muster). ${p.drill}`,tone:'neutral'}]:[],action:{action:'developmentFocusSetup',button:'Schwerpunkt manuell wählen'}};
  }
  return {items:[]};
 }
 function v663Empty(ctx,id){if(ctx.comparable.length<4)return 'Für einen Entwicklungsvergleich brauchen wir mindestens vier vergleichbare Matches mit genügend Daten. Einzelne Matchauffälligkeiten sind noch keine Entwicklung.';return id==='next'?'Noch kein klarer neuer Trainingsansatz. Weitere Matches erfassen und den bisherigen Trainingsplan überprüfen.':id==='better'?'Noch keine eindeutige Verbesserung in den ausreichend erfassten Bereichen. Das bedeutet nicht, dass du dich nicht verbessert hast.':'Noch kein eindeutig rückläufiger oder wiederholt empfohlener Trainingsbereich. Das bedeutet nicht, dass alle Schwächen behoben sind.';}
-function v663Period(ctx){const a=ctx.selected;return a.length?`${a.length} ausgewählte ${a.length===1?'Partie':'Matches'} · ${formatMatchDate(a[0])}${a.length>1?' – '+formatMatchDate(a[a.length-1]):''}`:'Noch keine Matches ausgewählt';}
-function v663ContextHtml(ctx){return `<section class="card v662-answer v663-context"><div class="v66-kicker">MATCHDNA · ENTWICKLUNG</div><h2>${esc(player()?.name||'Deine')} · Entwicklung</h2><p>${esc(v663Period(ctx))}</p><p class="v66-note">${ctx.comparable.length} für den automatischen Vergleich geeignet${ctx.excluded?` · ${ctx.excluded} ausgeschlossen (Format, Erfassungslücke, Aufgabe, fehlendes Datum oder zu wenige Punkte)`:''}. ${developmentSelectionConfig()?.manual?'Manuelle Auswahl.':'Automatisch: letzte sechs vollständige Matches.'}</p><button class="v66-open" onclick="showDevelopmentMatches()">Matches ansehen / ändern</button></section>`;}
+function v663Period(ctx){const a=ctx.comparable?.length?ctx.comparable:ctx.allComparable||ctx.selected;return a.length?`${a.length} ${a.length===1?'berücksichtigte Partie':'berücksichtigte Matches'} · ${formatMatchDate(a[0])}${a.length>1?' – '+formatMatchDate(a[a.length-1]):''}`:'Noch keine Matches ausgewählt';}
+function v663ContextHtmlLegacy(ctx){return `<section class="card v662-answer v663-context"><div class="v66-kicker">MATCHDNA · ENTWICKLUNG</div><h2>${esc(player()?.name||'Deine')} · Entwicklung</h2><p>${esc(v663Period(ctx))}</p><p class="v66-note">${ctx.comparable.length} für den automatischen Vergleich geeignet${ctx.excluded?` · ${ctx.excluded} ausgeschlossen (Format, Erfassungslücke, Aufgabe, fehlendes Datum oder zu wenige Punkte)`:''}. ${developmentSelectionConfig()?.manual?'Manuelle Auswahl.':'Automatische Auswahl.'}</p><button class="v66-open" onclick="showDevelopmentMatches()">Matches ansehen / ändern</button></section>`;}
 function v663AnswerHtml(items,compact=false){return items.map((x,i)=>`<article class="v662-answer-item v663-finding"><div class="v662-answer-index ${x.tone==='up'?'v663-up':x.tone==='down'?'v663-down':''}">${i+1}</div><div>${x.dna?'<span class="v661-insight-label">DNA Development Insight</span>':''}<h3>${esc(x.title)}</h3><p>${esc(compact?(x.short||x.body):x.body)}</p></div></article>`).join('');}
 function v663Action(a){return a&&['developmentFocusSetup','developmentFocusDetail','v6632ChooseGoal'].includes(a.action)?`<button class="v66-open" onclick="${a.action}()">${esc(a.button)}</button>`:'';}
-function v663Caveat(){return '<p class="v66-note">Die Aussagen beschreiben die erfassten Matches, nicht die Ursache einer Veränderung. Gegnerstärke, Ballstufe und Bedingungen können Ergebnisse beeinflussen. Ohne ausreichende Daten gibt es keine automatische Bewertung.</p>';}
+function v663Caveat(){return '<p class="v66-note">Die Aussagen beschreiben die erfassten Matches, nicht die Ursache einer Veränderung. Auch Unforced Errors hängen von Risiko, Gegnerstärke und Beobachtereinschätzung ab. Ohne ausreichende Daten gibt es keine automatische Bewertung.</p>';}
 function v663OpenQuestion(id){
  if(!hasProductAccess('development'))return openProductFeature('development');const q=V663_QUESTIONS.find(x=>x.id===id);if(!q)return development();const ctx=v663Context(devRecentMatches()),a=v663Answer(ctx,id),f=currentDevelopmentFocus();
  const answer=id==='training'&&v6632IsGoal(f)?v6632GoalHtml(f,true):`<section class="card v662-answer v663-answer"><div class="v66-kicker">DEINE ANTWORT</div>${a.items.length?v663AnswerHtml(a.items.slice(0,3)):`<p>${esc(v663Empty(ctx,id))}</p>`}${id==='next'&&!f?v6632NextPlans(ctx):''}${ctx.selected.length?v663Action(a.action):''}${v663Caveat()}</section>`;
- shell('Entwicklung',`<button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(q.title)}</h2><p>${esc(q.sub)}</p><p class="v66-note">${esc(v663Period(ctx))}</p></div>${answer}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-direct"><button onclick="developmentOverallDetail()">Gesamtentwicklung</button><button onclick="developmentStrokeServeDetail()">Schläge, Aufschlag & Return</button><button onclick="developmentGameDetail()">Spielentwicklung</button><button onclick="developmentExpert()">Alle Entwicklungsstatistiken</button></div></details>`,'development');window.scrollTo(0,0);
+ shell('Entwicklung',`<button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(q.title)}</h2><p>${esc(q.sub)}</p><p class="v66-note">${esc(v663Period(ctx))} · ${ctx.contextUnknown?'Gegnerstärke fehlt':'Gegnerstufe: '+esc(v664Label(ctx.level))}</p>${v664ShiftHtml(ctx)}</div>${answer}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-direct"><button onclick="developmentOverallDetail()">Gesamtentwicklung</button><button onclick="developmentStrokeServeDetail()">Schläge, Aufschlag & Return</button><button onclick="developmentGameDetail()">Spielentwicklung</button><button onclick="developmentExpert()">Alle Entwicklungsstatistiken</button></div></details>`,'development');window.scrollTo(0,0);
 }
 function development(){
  if(!hasProductAccess('development'))return openProductFeature('development');
  const ctx=v663Context(devRecentMatches()),up=v663Answer(ctx,'better').items,down=v663Answer(ctx,'stuck').items,f=v663FocusStatus(ctx),highlights=[];
  const trade=v6632Tradeoff(v663Trends(ctx));const positive=trade?up.find(x=>x.domain!=='errors'&&x.domain!=='offense'):up[0];if(positive)highlights.push(positive);if(down.length)highlights.push(down[0]);const strength=v6632StrengthFindings(ctx).find(x=>!highlights.some(y=>y.domain===x.domain));if(strength)highlights.push(strength);
  const headline=trade?'Fortschritt und offensive Wirkung gemeinsam betrachten.':up.length&&down.length?'Fortschritte sind sichtbar. Ein Bereich bleibt im Blick.':up.length?'In deinen Matches sind erste Fortschritte sichtbar.':down.length?'Einige Bereiche verdienen besondere Aufmerksamkeit.':strength?'Ein wiederkehrendes positives Spielmuster ist erkennbar.':'Deine Entwicklung braucht noch weitere Bestätigung.';
- shell('Entwicklung',`${v663ContextHtml(ctx)}${v6632IsGoal(currentDevelopmentFocus())?v6632GoalHtml(currentDevelopmentFocus()):!currentDevelopmentFocus()&&ctx.comparable.length?`<section class="card v662-answer v663-focus"><div class="v66-kicker">DEIN TRAININGSZIEL</div><h3>Noch kein Ziel festgelegt.</h3><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen</button></section>`:''}<section class="card v662-answer v663-summary"><div class="v66-kicker">DEINE ENTWICKLUNG IN KÜRZE</div><h2>${esc(headline)}</h2>${highlights.length?v663AnswerHtml(highlights,true):`<p>${esc(v663Empty(ctx,'better'))}</p>`}<p class="v66-note">Vergleich der erfassten Matches, kein Beweis für Trainingswirkung.</p></section>${f.name&&!v6632IsGoal(currentDevelopmentFocus())?`<section class="card v662-answer v663-focus"><div class="v66-kicker">DEIN TRAININGSSCHWERPUNKT</div>${f.name?`<h2>${esc(f.name)}</h2>`:''}<h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>${ctx.selected.length?v663Action(f):''}</section>`:''}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V663_QUESTIONS.map((q,i)=>`<button class="v66-question" onclick="v663OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span></span><i aria-hidden="true">›</i></button>`).join('')}</section>${v6632MilestonesHtml()}<details class="v66-details"><summary>Alle Entwicklungsstatistiken <span>Expertenansicht</span></summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Bisherige Expertenansicht öffnen</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF</button></div></details>`,'development');window.scrollTo(0,0);
+ shell('Entwicklung',`${v663ContextHtml(ctx)}${v664ShiftHtml(ctx)}${v6632IsGoal(currentDevelopmentFocus())?v6632GoalHtml(currentDevelopmentFocus()):!currentDevelopmentFocus()&&ctx.latest?`<section class="card v662-answer v663-focus"><div class="v66-kicker">DEIN TRAININGSZIEL</div><h3>Noch kein Ziel festgelegt.</h3><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen</button></section>`:''}<section class="card v662-answer v663-summary"><div class="v66-kicker">DEINE ENTWICKLUNG IN KÜRZE</div><h2>${esc(headline)}</h2>${highlights.length?v663AnswerHtml(highlights,true):`<p>${esc(v663Empty(ctx,'better'))}</p>`}<p class="v66-note">Vergleich der erfassten Matches, kein Beweis für Trainingswirkung. Gegnerstärke kann auch Unforced Errors beeinflussen.</p></section>${f.name&&!v6632IsGoal(currentDevelopmentFocus())?`<section class="card v662-answer v663-focus"><div class="v66-kicker">DEIN TRAININGSSCHWERPUNKT</div>${f.name?`<h2>${esc(f.name)}</h2>`:''}<h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>${ctx.selected.length?v663Action(f):''}</section>`:''}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V663_QUESTIONS.map((q,i)=>`<button class="v66-question" onclick="v663OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span></span><i aria-hidden="true">›</i></button>`).join('')}</section>${v6632MilestonesHtml()}<details class="v66-details"><summary>Alle Entwicklungsstatistiken <span>Expertenansicht</span></summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Bisherige Expertenansicht öffnen</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF</button></div></details>`,'development');window.scrollTo(0,0);
 }
 
 const SCOUT_CATEGORIES=[
@@ -12204,7 +12210,7 @@ function v65Decision(){
   const buttons=choices.map(([w,k,l,c])=>v65Button(l,`v65DecisionPick('${w}','${k}',this)`,p.winner===w&&p.kind===k,`v65-${c}`)).join('');
   const df=server==='opponent'||!m.mods.serve;
   const direct=df?`<div class="v65-shortcut">${v65Button((server==='player'?pn:op)+' · Doppelfehler',`v65DoubleFault(this)`,false,server==='player'?'v65-lost':'v65-won')}</div>`:'';
-  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2><div class="v65-side-labels"><span>${esc(pn)}</span><span>${esc(op)}</span></div><div class="v65-grid" style="--cols:2">${buttons}</div>${direct}<p class="muted">Grün = Punkt gewonnen · Rot = Punkt verloren</p></div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
+  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2><div class="v65-side-labels"><span>${esc(pn)}</span><span>${esc(op)}</span></div><div class="v65-grid" style="--cols:2">${buttons}</div>${direct}${v664UnknownButtons(m)}<p class="muted">Grün = Punkt gewonnen · Rot = Punkt verloren</p></div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
 }
 function v65DecisionPick(w,k,el){v65Action(el,()=>{const m=match();m.pending=v65Fresh(w,k);m.court=null;m.rally=null;save();v65Details(false)})}
 function v65DoubleFault(el){v65Action(el,()=>{const m=match(),w=serverForCurrentState(m)==='player'?'opponent':'player';m.pending={...v65Fresh(w,'error'),shot:'Doppelfehler',serve:'second',errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();v65Details(false)})}
@@ -12219,17 +12225,17 @@ function v65ShotOptions(m,p){
   return [...(p.winner===server?((own&&cont)?[]:['Aufschlag']):['Return']),...base];
 }
 function v65ErrorShotMatrix(m,p){
-  const shots=v65ShotOptions(m,p),pressures=[['forced','Forced'],['unforced','Unforced'],['ns','Nicht sicher']];
+  const shots=v65ShotOptions(m,p),pressures=[['forced','Forced'],['unforced','Unforced']];
   const title=p.winner==='player'?'Fehlerklassifizierung · Eigener Schlag davor':'Fehlerklassifizierung · Eigene Schlagart';
   const cells=shots.filter(x=>x!=='Doppelfehler').flatMap(shot=>pressures.map(([pressure,label])=>`<button type="button" class="${p.errorPressure===pressure?'v65-col-active':''}" aria-label="${esc(shot+' · '+label)}" onclick="v65ErrorShot('${pressure}','${shot}',this)">${esc(shot)}</button>`)).join('');
   const df=shots.includes('Doppelfehler')?`<div class="v65-shortcut">${v65Button('Doppelfehler',"v65ErrorShot('unforced','Doppelfehler',this)")}</div>`:'';
-  return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid v65-matrix" style="--cols:3">${pressures.map(([key,label])=>`<div class="v65-matrix-head ${p.errorPressure===key?'v65-col-active':''}">${esc(label)}</div>`).join('')}${cells}</div>${df}<p class="muted">Ein Klick erfasst Fehlerdruck und Schlagart.</p></section>`;
+  return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid v65-matrix" style="--cols:2">${pressures.map(([key,label])=>`<div class="v65-matrix-head ${p.errorPressure===key?'v65-col-active':''}">${esc(label)}</div>`).join('')}${cells}</div>${df}<p class="muted">Ein Klick erfasst Fehlerdruck und Schlagart.</p></section>`;
 }
 function v65SetShot(m,p,value){
   p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;delete p.v65ReasonOpen;m.court=null;m.rally=null;
 }
 function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
-  const m=match(),p=m.pending;if(!v65PressureNeeded(m,p||{})||!['forced','unforced','ns'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
+  const m=match(),p=m.pending;if(!v65PressureNeeded(m,p||{})||!['forced','unforced'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
   v65SetShot(m,p,shot);p.errorPressure=pressure;save();v65Details(true);
 })}
 function v65RallyOptions(m,p){
@@ -12249,7 +12255,7 @@ function v65PressureNeeded(m,p){return !!(m.mods.errorPro&&p.kind==='error'&&p.s
 function v65ErrorReasonNeeded(m,p){return !!(m.mods.errorPro&&p.kind==='error'&&p.winner==='opponent'&&p.shot!=='Doppelfehler'&&p.errorPressure==='unforced')}
 function v65Ready(m,p){
   if(!p?.winner||!p.kind||!p.shot)return false;
-  if(v65PressureNeeded(m,p)&&!p.errorPressure)return false;
+  if(v65PressureNeeded(m,p)&&!['forced','unforced'].includes(p.errorPressure))return false;
   if(p.shot==='Doppelfehler'&&p.winner==='player')return !!p.opponentServeDetail?.complete;
   if(p.kind==='error'&&!p.errorType)return false;
   if((isOwnReturnError(m,p)||isOwnReturnWinner(m,p))&&!p.returnSide)return false;
@@ -12260,7 +12266,7 @@ function v65Ready(m,p){
 }
 function v65Commit(m){if(!m||m.paused||m.finished||trackingTransitionLocked||!v65Ready(m,m.pending))return;delete m.pending.v65ReasonOpen;finishPoint()}
 function v65Details(auto=false){
-  const m=match(),p=m.pending;if(!p?.kind)return v65Decision();
+  const m=match(),p=m.pending;if(!p?.kind||p.kind==='unknown')return v65Decision();
   if(p.shot==='Doppelfehler'){
     p.errorPressure=m.mods.errorPro?'unforced':(v65Editing(m)?p.errorPressure:null);p.serve='second';m.court=null;m.rally=null;
     if(p.winner==='player'){
@@ -12275,11 +12281,11 @@ function v65Details(auto=false){
   if(!v65CourtNeeded(m,p))m.court=null;
   if(auto&&v65Ready(m,p)&&!v65Editing(m)){save();v65Commit(m);return}
   const actor=p.kind==='error'?(p.winner==='player'?m.opponent:m.player):(p.winner==='player'?m.player:m.opponent);
-  const pressureLabels=[['forced','Forced'],['unforced','Unforced'],['ns','Nicht sicher']];
+  const pressureLabels=[['forced','Forced'],['unforced','Unforced']];
   let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?'Fehler':'Winner'}</div>`;
   if(v65PressureNeeded(m,p)&&!p.shot)body+=v65ErrorShotMatrix(m,p);
   else {
-    if(v65PressureNeeded(m,p))body+=v65Field('Fehlerklassifizierung', 'errorPressure',pressureLabels,p.errorPressure,3);
+    if(v65PressureNeeded(m,p))body+=v65Field('Fehlerklassifizierung', 'errorPressure',pressureLabels,p.errorPressure,2);
     const shots=v65ShotOptions(m,p);
     const title=p.kind==='error'&&p.winner==='player'?'Eigener Schlag vor Gegnerfehler':'Schlagart';
     body+=p.shot?`<div class="v65-chosen"><span>${esc(title)}: <b>${esc(p.shot)}</b></span>${v65Button('Ändern',"v65ChangeShot()")}</div>`:v65Field(title,'shot',shots.map(x=>[x,x]),p.shot,3);
@@ -12295,7 +12301,7 @@ function v65Details(auto=false){
     if(v65CourtNeeded(m,p))body+=v65CourtHtml(m,p);
   }
   if(v65Ready(m,p))body+=v65Button('Punkt übernehmen',"v65Commit(match())",false,'primary');
-  save();v65Shell(m,body,'v65BackDecision()');
+  save();v65Shell(m,body+v664UnknownButtons(m),'v65BackDecision()');
 }
 function v65ChangeShot(){if(trackingTransitionLocked)return;const m=match(),p=m.pending;p.shot=null;p.returnSide=null;p.errorType=null;p.serve=null;p.unforcedReason=null;delete p.v65ReasonOpen;delete p.opponentServeDetail;m.court=null;m.rally=null;save();v65Details(false)}
 function v65OpenReason(){if(trackingTransitionLocked)return;match().pending.v65ReasonOpen=true;save();v65Details(false)}
@@ -12305,7 +12311,7 @@ function v65Pick(key,value,el){v65Action(el,()=>{
   else if(key==='shot'){
     if(!v65ShotOptions(m,p).includes(value))return;
     v65SetShot(m,p,value);if(!m.mods.errorPro)p.errorPressure=null;
-  }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen}}
+  }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p)||!['forced','unforced'].includes(value))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen}}
   else if(key==='oppFirst'||key==='oppSecond'){const d=opponentDoubleFaultDetail(m);d[key==='oppFirst'?'first':'second']={in:false,errorType:value}}
   else p[key]=value;
   save();v65Details(true);
@@ -12323,9 +12329,9 @@ function v65Serve(){
   }else{
     body+=`<div class="v65-chosen"><span>Platzierung: <b>${esc(s.placement||'–')}</b></span>${v65Button('Ändern',"v65ServeBack()")}</div>`;
     body+=v65Grid('Return kam zurück',[['weak','Schwacher Return'],['neutral','Normaler Ballwechsel'],['strong','Starker Return']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','effect','${x}',this)`,s.effect===x)).join(''),3);
-    body+=v65Grid('Direkter Punkt',[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Neutraler Returnfehler'],['attackReturnError','Angriffsreturn verfehlt']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x)).join(''),2);
+    body+=v65Grid('Direkter Punkt',[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Neutraler Returnfehler'],...(m.mods.errorPro?[['attackForced','Angriffsreturn · Forced'],['attackUnforced','Angriffsreturn · Unforced']]:[['attackReturnError','Angriffsreturn verfehlt']])].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x)).join(''),2);
   }
-  v65Shell(m,body,'v65ServeBack()');
+  v65Shell(m,body+v664UnknownButtons(m),'v65ServeBack()');
 }
 function v65ServeBack(){if(trackingTransitionLocked)return;const m=match(),d=serveDraft(m),s=d.stage;d.complete=false;
   if(s.endsWith('Effect')||s.endsWith('Direct'))d.stage=s.startsWith('second')?'secondOutcome':'firstOutcome';
@@ -12344,14 +12350,15 @@ function v65ServePick(key,kind,value,el){v65Action(el,()=>{
   }else if(kind==='effect'){
     d[key].effect=value;delete d[key].directType;d.stage=key+'Effect';d.complete=true;m.pending=null;m.court=null;m.rally=null;save();v65Decision();return;
   }else if(kind==='direct'){
-    d[key].effect='direct';d[key].directType=value;d.stage=key+'Direct';d.complete=true;const ace=value==='ace';
-    m.pending={...v65Fresh('player',ace?'winner':'error'),shot:ace?'Aufschlag':'Return',serve:key,errorPressure:ace||!m.mods.errorPro?null:value==='forcedReturnError'?'forced':value==='neutralReturnError'?'unforced':'ns'};m.court=null;m.rally=m.mods.rally?'1':null;save();finishPoint();return;
+    if(m.mods.errorPro&&value==='attackReturnError')return;
+    d[key].effect='direct';d[key].directType=['attackForced','attackUnforced'].includes(value)?'attackReturnError':value;d.stage=key+'Direct';d.complete=true;const ace=value==='ace';
+    m.pending={...v65Fresh('player',ace?'winner':'error'),shot:ace?'Aufschlag':'Return',serve:key,errorPressure:ace||!m.mods.errorPro?null:['forcedReturnError','attackForced'].includes(value)?'forced':'unforced'};m.court=null;m.rally=m.mods.rally?'1':null;save();finishPoint();return;
   }
   save();v65Serve();
 })}
 // These overrides replace the legacy sequential UI, not the existing scoring/storage functions.
 function point(){
-  const m=match();if(!m)return home();if(m.paused)return pause();
+  const m=match();if(!m)return home();if(m.matchContext?.prePending&&!isScoutMatch(m))return m.server?v664Pre(m):askFirstServer();if(m.paused)return pause();
   if(m.mods.serve&&serverForCurrentState(m)==='player'&&!m.pending&&!m.serveDraft?.complete)return v65Serve();
   if(m.pending?.winner&&m.pending?.kind)return v65Details(false);
   return v65Decision();
@@ -12364,6 +12371,132 @@ function trackingOpenEditedPoint(last){
     m.pending=null;m.court=null;m.rally=null;d.complete=false;d.stage=last.shot==='Doppelfehler'?'secondOutcome':(used.no===2?'secondEffect':'firstEffect');save();v65Serve();return;
   }
   save();v65Details(false);
+}
+
+// V66.3.3 — point-end decomposition; classified and historical metrics never share a denominator.
+function v6633Stats(m){
+ if(!hasProductAccess('errors'))return null;
+ const d=v66Counts(m),p=d.rows,allKnown=d.n>=5&&v663Classified(p),tag=x=>['forced','unforced'].includes(x.errorPressure);
+ const side=w=>{const rows=p.filter(x=>x.kind==='error'&&x.winner===w),u=rows.filter(x=>x.errorPressure==='unforced').length,f=rows.filter(x=>x.errorPressure==='forced').length,missing=rows.length-u-f,evidence=!!m.mods?.errorPro||rows.some(x=>tag(x)||x.errorPressure==='ns');return {rows,u,f,missing,evidence,complete:allKnown&&evidence&&missing===0};};
+ const own=side('opponent'),opp=side('player');return {d,p,own,opp,any:own.evidence||opp.evidence,off:d.ow+opp.f,pressure:d.gw+own.f};
+}
+function v6633Note(c){const n=c.d.n;return `Beobachterklassifizierung · ${n} erfasste Punkte. ${n<10?'Kleine Stichprobe. ':''}Unforced Errors sind trainierbare Hinweise, aber auch von Gegner und Risiko abhängig.`;}
+function v6633LossText(c){const a=c.own,d=c.d;return `${a.u} Unforced Errors (${d.lost?pct(a.u,d.lost):0} % der erfassten Punktverluste), ${a.f} Forced Errors und ${d.gw} Gegner-Winner.${a.missing?` ${a.missing} eigene Fehler ohne eindeutige Klassifizierung.`:''}${d.lost!==a.rows.length+d.gw?` ${d.lost-a.rows.length-d.gw} weitere Punktverluste.`:''} ${a.complete?`${v663Num(a.u*100/d.n)} Unforced Errors pro 100 erfasste Punkte.`:'Kein vollständiger Unforced-Wert pro 100 Punkte ableitbar.'}`;}
+function v6633Finding(title,body,modules=['errors'],note=''){return {...v66Finding(title,body,[],note),dna:modules.length>1,modules};}
+function v6633OffText(c){const a=c.opp,d=c.d;return `${d.ow} eigene Winner + ${a.f} als Forced erfasste Gegnerfehler = ${c.off} ${a.complete?'offensiv wirksame Punktenden':'bekannte offensiv wirksame Punktenden'}.${a.missing?` ${a.missing} gegnerische Fehler sind nicht eindeutig klassifiziert.`:''}${a.complete?` ${v663Num(c.off*100/d.n)} pro 100 erfasste Punkte.`:' Keine vollständige offensive Punktwirkung berechenbar.'} Kein Nachweis der Ursache einzelner Schläge.`;}
+function v662Findings664Base(m,id){
+ if(id==='work')return v662TrainingPlan(m).map(x=>({...v66Finding(x.title,x.body,[],x.note),dna:x.modules.length>1,modules:x.modules}));
+ const old=v662FindingsLegacy(m,id),c=v6633Stats(m);if(!c?.any||c.d.n<5||id==='flow'||id==='when')return old;
+ const {d,own,opp}=c,f=(t,b,mods=['errors','match'])=>v6633Finding(t,b,mods,v6633Note(c));
+ if(id==='why'){
+  if(own.complete&&opp.complete){const u=opp.u-own.u,a=c.off-c.pressure,net=d.won-d.lost;const s=n=>n>0?'+'+n:String(n);const diff=`Punktbilanz ${s(net)}: Unforced-Bilanz ${s(u)}, Bilanz offensiv wirksamer Punktenden ${s(a)}.`;const same=(matchOutcome(m)==='loss'&&net<0)||(matchOutcome(m)==='win'&&net>0);const title= same&&u===a?'Unforced-Bilanz und offensive Punktwirkung trugen gleich stark zur Punktbilanz bei.':same?(net<0?(u<0&&Math.abs(u)>=Math.max(0,-a)?'Vor allem deine Unforced Errors kosteten dich den Vorteil in der Punktbilanz.':'Dein Gegenüber gewann vor allem durch Winner und erzwungene Fehler mehr Punkte.'):u>0&&u>=Math.max(0,a)?'Du hast vor allem durch weniger eigene Unforced Errors mehr Punkte gewonnen.':'Du hast vor allem durch deine offensive Punktwirkung mehr Punkte gewonnen.'):'Die erfasste Punktbilanz erklärt den Satz- und Spielstand nur teilweise.';
+   return [f(title,diff+' Die Spiel- und Satzwertung kann vom Punktverhältnis abweichen.'),f(`Unforced-Bilanz: ${own.u} eigene, ${opp.u} gegnerische Unforced Errors.`,`${v663Num(own.u*100/d.n)} eigene Unforced Errors pro 100 Punkte. Diese Fehler sind ein Ansatz für Stabilitätstraining, keine technische Diagnose.`),f(`Offensiv wirksame Punktenden: ${c.off} für dich, ${c.pressure} gegen dich.`,`${d.ow} eigene Winner + ${opp.f} gegnerische Forced Errors; gegenüber ${d.gw} Gegner-Winnern + ${own.f} eigenen Forced Errors.`)];
+  }
+  return [old[0],own.evidence?f(`${own.u} ${own.complete?'':'bekannte '}eigene Unforced Errors.`,v6633LossText(c)):null,opp.evidence?f(`${c.off} ${opp.complete?'':'bekannte '}offensiv wirksame Punktenden.`,v6633OffText(c)):null,...old.slice(1)].filter(Boolean).slice(0,3);
+ }
+ if(id==='loss'&&own.evidence){const out=[];if(own.u>=5){let body=v6633LossText(c),mods=['errors','match'];const byShot=['Vorhand','Rückhand','Volley','Return','Aufschlag','Doppelfehler'].map(shot=>({shot,n:own.rows.filter(x=>x.errorPressure==='unforced'&&x.shot===shot).length})).sort((a,b)=>b.n-a.n)[0];if(byShot.n>=5)body+=` Größter erfasster Unforced-Schwerpunkt: ${byShot.shot} (${byShot.n}).`;if(hasProductAccess('rally')){const g=rallyGroups().map(g=>({key:g.key,n:own.rows.filter(x=>x.errorPressure==='unforced'&&x.rally===g.key).length})).sort((a,b)=>b.n-a.n)[0];if(g?.n>=5){body+=` ${g.n} bekannte Unforced Errors bei ${g.key} eigenen Schlägen.`;mods.push('rally');}}out.push(f(`${own.u} ${own.complete?'':'bekannte '}Unforced Errors: zuerst die eigene Stabilität prüfen.`,body,mods));}
+  if(c.pressure>=5)out.push(f(`${c.pressure} ${own.complete?'':'bekannte '}Punktverluste durch Forced Errors und Gegner-Winner.`,`${own.f} eigene Forced Errors und ${d.gw} direkte Gegner-Winner. Diese Punktenden sind im Gegnerkontext zu bewerten; sie sind nicht automatisch freie Eigenfehler.`));
+  if(own.u<5)out.unshift(f(own.complete?`Eigene Unforced Errors: ${own.u}.`:`${own.u} bekannte eigene Unforced Errors.`,v6633LossText(c)));else if(own.missing)out.push(f('Fehlerklassifizierung noch nicht vollständig.',v6633LossText(c)));return out.slice(0,3);}
+ if(id==='works'&&opp.evidence){if(c.off>=5)return [f(`${c.off} ${opp.complete?'':'bekannte '}offensiv wirksame Punktenden.`,v6633OffText(c)),...old.filter(x=>!x.title.includes('Winner')&&!x.title.includes('Forced')&&!x.title.includes('Gegnerfehler'))].slice(0,3);}
+ return old;
+}
+function v6633GoalMetric(m,key){const c=v6633Stats(m);if(!c?.own.complete)return null;const shot=key.slice(3);if(shot!=='all'&&!V6632_SHOTS.includes(shot))return null;if(shot!=='all'&&c.own.rows.some(x=>!x.shot||['ns','Sonstiges'].includes(x.shot)))return null;return v663Rate(c.p,x=>v663Own(x)&&x.errorPressure==='unforced'&&(shot==='all'||x.shot===shot));}
+function v662TrainingPlan(m){
+ const old=v662TrainingPlanLegacy(m),c=v6633Stats(m);if(!c?.own.evidence||c.d.n<5)return old;
+ const {d,p,own,opp}=c,plans=[],r=x=>v663Num(x),num=x=>Math.floor(x*.8*10)/10;
+ const drills={Vorhand:'3 × 8 Vorhände aus variablen Zuspielen: neutral groß und tief, kurze Bälle gezielt angreifen. Danach freie Punkte.',Rückhand:'3 × 8 Rückhände auf große Cross-Ziele aus variablen Zuspielen. Danach freie Punkte.',Volley:'3 × 8 Volleys aus wechselnden Höhen auf große Ziele; danach freie Netzpunkte.',Return:'3 × 8 Returns auf große Cross- oder Mittelziele; danach freie Punkte.',Aufschlag:'3 × 10 Aufschläge mit vollständiger Routine und großen Zielfeldern.',Doppelfehler:'3 × 10 zweite Aufschläge mit klarer Routine und großem Zielfeld.',all:'3 × 8 neutrale Ballwechsel mit großem Zielfeld, kurze Bälle gezielt angreifen; anschließend freie Punkte.'};
+ const guard=opp.complete?`Offensive Punktwirkung erhalten: ${r(c.off*100/d.n)} pro 100 Punkte (eigene Winner + gegnerische Forced Errors).`:`Direkte Winner erhalten (${r(d.ow*100/d.n)} pro 100 Punkte); gegnerische Forced Errors sind noch nicht vollständig erfasst.`;
+ const second=old.find(x=>x.key==='second');const u=own.rows.filter(x=>x.errorPressure==='unforced');const groups=V6632_SHOTS.map(shot=>({shot,a:u.filter(x=>x.shot===shot)})).filter(x=>x.a.length>=5&&!(x.shot==='Doppelfehler'&&second)).sort((a,b)=>b.a.length-a.a.length);
+ if(!groups.length&&u.length>=5&&(!second||u.filter(x=>second.affected.includes(x)).length/u.length<.6))groups.push({shot:'all',a:u});
+ for(const {shot,a} of groups){const key='uf:'+shot,label=shot==='all'?'Eigene Unforced Errors':shot+' · Unforced Errors',metric=v6633GoalMetric(m,key),v=metric?.value,mods=['errors'];let body=`${a.length} ${own.complete?'':'bekannte '}Unforced Errors${shot==='all'?'':' · '+shot}. ${pct(a.length,d.lost)} % aller erfassten Punktverluste.`,drill=drills[shot];
+  if(hasProductAccess('rally')){const g=rallyGroups().map(g=>({key:g.key,n:a.filter(x=>x.rally===g.key).length})).sort((a,b)=>b.n-a.n)[0];if(g?.n>=5&&g.n/a.length>=.6){body+=` ${g.n} davon bei ${g.key} eigenen Schlägen.`;mods.push('rally');}}
+  const reasons=Object.keys(ERROR_PRO_REASON_LABELS).map(k=>({k,n:a.filter(x=>x.unforcedReason===k).length})).sort((a,b)=>b.n-a.n)[0];if(reasons?.n>=5&&reasons.n/a.length>=.6){body+=` Häufig dokumentierter Grund: ${ERROR_PRO_REASON_LABELS[reasons.k]} (${reasons.n}/${a.length}). Im Training überprüfen.`;drill+=' Den beobachteten Fehlergrund gemeinsam mit dem Trainer prüfen.';}
+  plans.push({key,theme:shot==='all'?'basic':'shot:'+shot,title:shot==='all'?'Unforced Errors reduzieren':shot==='Return'?'Unforced Returnfehler reduzieren':shot+' · Unforced Errors reduzieren',body,drill,metric:metric?{label,baseline:`${r(v)} pro 100 erfassten Punkten (${metric.pos}/${metric.n})`,target:`höchstens ${r(num(v))} pro 100 erfassten Punkten`,direction:'down',value:v,goal:num(v),unit:'pro 100 erfassten Punkten'}:{label,baseline:`${a.length} bekannte Fehler`,target:'Nach vollständiger Klassifizierung festlegen',direction:'down',value:null,goal:null,unit:'pro 100 erfassten Punkten'},guard,modules:mods,base:p,affected:a,n:p.length,score:1000+a.length,note:own.complete?'Unforced-Klassifizierung vollständig. Zielvorschlag, keine Leistungsnorm; Gegnerkontext beachten.':'Klassifizierung unvollständig. Kein belastbarer Ausgangswert und kein automatisches Entwicklungsziel.'});
+ }
+ // Independent serve and pressure targets remain available; do not turn forced losses into stability goals.
+ for(const q of old.filter(x=>['first','second','pressure'].includes(x.key))){if(plans.some(x=>x.affected.filter(y=>q.affected.includes(y)).length/Math.min(x.affected.length,q.affected.length)>=.6))continue;plans.push(q);}
+ if(plans.length<3&&c.pressure>=5&&c.pressure>=own.u){const a=p.filter(x=>x.winner==='opponent'&&(x.kind==='winner'||x.kind==='error'&&x.errorPressure==='forced'));plans.push({key:'pressureContext',theme:'defense',title:'Umgang mit gegnerischem Druck trainieren',body:`${own.f} eigene Forced Errors und ${d.gw} direkte Gegner-Winner. ${own.missing?'Weitere Fehler nicht eindeutig klassifiziert. ':''}Keine Aussage über eine technische Ursache.`,drill:'3 × 6 freie Punkte mit wechselnder Tiefe, Tempo und Winkeln. Abwehrbälle kontrolliert zurückspielen, danach neu positionieren und den Punkt ausspielen.',metric:{label:'Punktverluste unter gegnerischem Druck (beobachtet)',baseline:`${a.length} erfasste Punktenden`,target:'Im vergleichbaren Gegnerkontext prüfen',value:null,goal:null,direction:'down',unit:'pro 100 erfassten Punkten'},guard:'Gegnerstärke und Spielweise berücksichtigen; nicht pauschal als Stabilitätsdefizit werten.',modules:['errors','match'],base:p,affected:a,n:p.length,score:a.length,note:'Bewusst kein automatisches Ziel für diese gegnerabhängige Kennzahl.'});}
+ return plans.slice(0,3);
+}
+function v6633Metric(key,m){const c=v6633Stats(m);if(!c?.any||!v663ValidMatch(m))return null;const {own,opp,p}=c;
+ if(key==='uf100')return own.complete?v663Rate(p,x=>v663Own(x)&&x.errorPressure==='unforced'):null;
+ if(key==='offensive100')return opp.complete?v663Rate(p,x=>v663Winner(x)||v663Won(x)&&x.kind==='error'&&x.errorPressure==='forced'):null;
+ if(key==='pressureLoss100')return own.complete?v663Rate(p,x=>x.winner==='opponent'&&(x.kind==='winner'||x.kind==='error'&&x.errorPressure==='forced')):null;
+ if(key==='ufFH'||key==='ufRH'||key==='ufReturn')return v6633GoalMetric(m,'uf:'+({ufFH:'Vorhand',ufRH:'Rückhand',ufReturn:'Return'})[key]);
+ return null;
+}
+const V6633_METRICS=[
+ {key:'uf100',domain:'errors',dir:-1,min:5,label:'Unforced Errors',unit:'Unforced Errors pro 100 Punkte',up:'Du machst in den erfassten Matches weniger Unforced Errors.',down:'In deinen erfassten Matches häufen sich Unforced Errors.'},
+ {key:'offensive100',domain:'offense',dir:1,min:5,label:'Offensive Punktwirkung',unit:'Winner + gegnerische Forced Errors pro 100 Punkte',up:'Du erzielst häufiger offensiv wirksame Punktenden.',down:'Du erzielst seltener offensiv wirksame Punktenden.'},
+ {key:'pressureLoss100',domain:'defense',dir:-1,min:5,label:'Punktverluste unter Druck',unit:'eigene Forced Errors + Gegner-Winner pro 100 Punkte',up:'Du verlierst seltener durch Forced Errors und Gegner-Winner.',down:'Du verlierst häufiger durch Forced Errors und Gegner-Winner.'},
+ ...[['ufFH','Vorhand'],['ufRH','Rückhand'],['ufReturn','Return']].map(([key,label])=>({key,domain:key==='ufReturn'?'return':'errors',dir:-1,min:5,label:label+' Unforced Errors',unit:label+'-Unforced Errors pro 100 Punkte',up:`Du machst weniger ${label}-Unforced Errors.`,down:`Du machst mehr ${label}-Unforced Errors.`}))
+];
+function v6633SamePopulation(a,b){return !!a?.population&&a.population===b?.population;}
+function v6633Compare(ms,d,calc=v6633Metric){const a=ms.filter(m=>calc(d.key,m)?.n>=5);const v=v663Compare(a,d,calc);return v?{...v,population:JSON.stringify(a.map(m=>m.id)),mods:['errors'],score:v.score*(d.key==='uf100'?1.5:1)}:null;}
+function v663Trends664Base(ctx){const evidence=ctx.comparable.map(v6633Stats).filter(Boolean),own=evidence.some(c=>c.own.evidence),opp=evidence.some(c=>c.opp.evidence),old=v663TrendsLegacy(ctx).filter(x=>!(own&&['ownErrors','fhErrors','rhErrors','returnErrors','fhEarly','rhEarly','ufEarly'].includes(x.key))&&!(opp&&x.key==='winners'));
+ if(!own&&!opp)return old;
+ const fresh=V6633_METRICS.map(d=>v6633Compare(ctx.comparable,d)).filter(Boolean);if(own){const d=V6632_CROSS.find(x=>x.key==='ufEarly');const v=v6633Compare(ctx.comparable,d,v6632CrossMetric);if(v)fresh.push(v);}
+ return [...fresh,...old];
+}
+function v6632PatternFindings(ctx){const old=v6632PatternFindingsLegacy(ctx);return ctx.comparable.some(m=>v6633Stats(m)?.own.evidence)?old.filter(x=>x.title.includes('Unforced')):old;}
+function v6632Tradeoff(trends){const u=trends.find(x=>x.key==='uf100'),w=trends.find(x=>x.key==='offensive100');if(u?.trend==='up'&&w?.trend==='down'&&v6633SamePopulation(u,w))return {domain:'offense',title:'Du machst weniger Unforced Errors, aber auch weniger offensiv wirksame Punktenden.',body:v663TrendShort(u)+' '+v663TrendShort(w)+' Spielweise und Gegnerkontext prüfen.',short:'Unforced Errors sinken, aber auch die offensive Punktwirkung.',tone:'neutral',dna:true};return v6632TradeoffLegacy(trends);}
+function v663ContextHtml6633Legacy(ctx){const base=v663ContextHtmlLegacy(ctx);if(!hasProductAccess('errors'))return base;const a=ctx.comparable.map(v6633Stats).filter(Boolean),own=a.filter(x=>x.own.complete).length,opp=a.filter(x=>x.opp.complete).length;return base+`<section class="card v662-answer"><div class="v66-kicker">DATENGRUNDLAGE · STABILITÄT</div><h3>${own>=4?'Unforced Errors stehen im Mittelpunkt.':own?'Unforced-Entwicklung braucht noch weitere Matches.':'Noch keine vollständig klassifizierten eigenen Fehlerdaten.'}</h3><p>${own} von ${a.length} geeigneten Matches mit vollständiger eigener Forced-/Unforced-Klassifizierung · ${opp} mit vollständiger Gegnerklassifizierung.</p><p class="v66-note">${a.some(x=>x.any)?'Für Stabilität und offensive Punktwirkung werden nur vollständig klassifizierte Matches verwendet. Ältere unklassifizierte Fehler bleiben in der Expertenansicht.':'Bisherige Fehler- und Winnerzahlen bleiben als Matchbeobachtung nutzbar. Sie erlauben keine Trennung von Stabilität und Gegnerdruck.'} Mindestens vier geeignete Matches je Kennzahl.</p></section>`;}
+function v6632GoalEval664Base(f,all=v6632GoalSource()){const e=v6632GoalEvalLegacy(f,all);if(!e||e.locked)return e;const uf=e.g.key.startsWith('uf:');if(uf)e.body+=' Unforced Errors werden nur bei vollständiger eigener Fehlerklassifizierung ausgewertet. Gegnerstärke und Risiko bleiben Einflussfaktoren.';else if(e.g.key==='basic'||e.g.key.startsWith('shot:'))e.body+=' Bestehendes Ziel auf Basis aller Fehler (nicht nur Unforced); Gegnerdruck kann den Wert verändern.';return e;}
+function v66Cockpit(m){const c=v6633Stats(m);if(!c?.any||c.d.n<5)return v66CockpitLegacy(m);const d=c.d,notes=[['Was Punkte brachte',c.opp.evidence?v6633OffText(c):`${d.ow} eigene Winner; gegnerische Forced Errors noch nicht klassifiziert.`,'works'],['Was Punkte kostete',c.own.evidence?v6633LossText(c):`${d.oe} eigene Fehler; Forced und Unforced nicht getrennt erfasst.`,'loss']];const plan=v662TrainingPlan(m)[0];if(plan)notes.push(['Was sich zu prüfen lohnt',plan.title,'work']);return `<section class="card v66-cockpit"><div class="v66-kicker">MATCH-COCKPIT</div><h2>Dein Match in 20 Sekunden</h2><div class="v66-cockpit-kpi"><div><span>Punkte gewonnen</span><strong>${pct(d.won,d.n)}%</strong><small>${d.won} von ${d.n}</small></div><div><span>${c.own.evidence?'Eigene Unforced Errors':'Eigene Winner'}</span><strong>${c.own.evidence?c.own.u:d.ow}</strong><small>${c.own.evidence?(c.own.complete?'vollständig klassifiziert':'nur bekannte'):'Gegner: '+d.gw}</small></div></div>${notes.map(([label,txt,q])=>`<button class="v66-cockpit-row" onclick="v66OpenQuestion('${q}')"><span><b>${esc(label)}</b><span>${esc(txt)}</span></span><i aria-hidden="true">›</i></button>`).join('')}<div class="v66-note">${esc(v6633Note(c))}</div></section>`;}
+
+// V66.4 — subjective match context, not an absolute rating. Never infer strength from score.
+const V664_LEVELS=[[-2,'Deutlich schwächer'],[-1,'Etwas schwächer'],[0,'Auf Augenhöhe'],[1,'Etwas stärker'],[2,'Deutlich stärker']];
+function v664Known(x){return Number.isInteger(x)&&x>=-2&&x<=2;}
+function v664Level(m){const c=m?.matchContext;if(v664Known(c?.post))return c.post;if(v664Known(c?.pre))return c.pre;return null;}
+function v664Label(v){return V664_LEVELS.find(x=>x[0]===v)?.[1]||'Nicht eingeschätzt';}
+function v664Phase(m){return v664Known(m?.matchContext?.post)?'Nach dem Match':v664Known(m?.matchContext?.pre)?'Vor dem Match · vorläufig':'Keine Einschätzung';}
+function v664Choices(mid,phase,finish=false){const args=esc(JSON.stringify(mid));return `<div class="v664-choices">${V664_LEVELS.map(([v,l])=>`<button type="button" onclick="v664Set(${args},'${phase}',${v},${finish})">${esc(l)}</button>`).join('')}${phase==='pre'?`<button type="button" class="v664-muted" onclick="v664Set(${args},'pre',null,false)">Noch nicht einschätzbar</button>`:''}</div>`;}
+function v664Pre(m){trackingShell('Matchbeginn',`<div class="card v664-card"><div class="v66-kicker">VOR DEM MATCH</div><h2>Wie schätzt du das Spielniveau deines Gegners ein?</h2><p>${esc(m.opponent)} im Verhältnis zu ${esc(m.player)}. Nutze das Einspielen und deinen ersten Eindruck. Nicht den erwarteten Spielstand bewerten.</p>${v664Choices(m.id,'pre')}</div>`);}
+function v664Post(m,finish=false){shell(finish?'Match beendet':'Gegnerstärke ergänzen',`<div class="card v664-card"><div class="v66-kicker">NACH DEM MATCH</div><h2>Wie schätzt du das Spielniveau deines Gegners jetzt ein?</h2><p>${esc(m.opponent)} im Verhältnis zu ${esc(m.player)}. Beurteile das spielerische Niveau, nicht den Matchausgang.</p>${v664Choices(m.id,'post',finish)}${finish?'':`<button class="v66-open" onclick="analysis()">Zurück ohne Änderung</button>`}</div>`,'matches');window.scrollTo(0,0);}
+function v664Set(mid,phase,value,finish=false){const m=state.matches.find(x=>x.id===mid);if(!m||isScoutMatch(m)||!['pre','post'].includes(phase)||!(v664Known(value)||phase==='pre'&&value===null))return;if(phase==='pre'&&(m.finished||match()!==m||!m.matchContext?.prePending))return;if(phase==='post'&&!m.finished&&m.status!=='beendet'&&m.status!=='Aufgabe')return;const c=m.matchContext||(m.matchContext={pre:null,post:null});c[phase]=value;c[phase+'At']=Date.now();if(phase==='pre')c.prePending=false;save();if(phase==='pre')point();else if(finish)finishView(m);else openAnalysisForMatch(mid);}
+function v664Edit(mid){const m=visiblePlayerMatches().find(x=>x.id===mid);if(m&&(m.finished||m.status==='beendet'||m.status==='Aufgabe'))v664Post(m,false);}
+function v664MatchContextHtml(m){const c=m.matchContext||{},finished=m.finished||m.status==='beendet'||m.status==='Aufgabe';return `<div class="v664-meta"><b>Gegnerstärke: ${esc(v664Label(v664Level(m)))}</b><small>${esc(v664Phase(m))}${v664Known(c.post)&&v664Known(c.pre)?' · Vor dem Match: '+esc(v664Label(c.pre)):''}</small>${finished?`<button class="v66-open" onclick="v664Edit(${esc(JSON.stringify(m.id))})">${v664Known(c.post)?'Einschätzung ändern':'Gegnerstärke nachtragen'}</button>`:''}</div>`;}
+function v664MissingHtml(m){const n=(m.points||[]).filter(p=>!['winner','error'].includes(p.kind)).length;return n?`<p class="v66-note">${n} Punkt(e) nur mit Punktgewinner erfasst. Sie zählen zum Spielstand und Matchverlauf, nicht als Winner oder Fehler. Aussagen zu Fehlerraten sind dadurch eingeschränkt.</p>`:'';}
+function v664QuestionContext(m,id){if(!['why','loss','works','work','when'].includes(id))return '';const level=v664Level(m);return `<p class="v66-note v664-context-line">Gegnerkontext: ${esc(v664Label(level))} · ${esc(v664Phase(m))}. ${level===null?'Keine Aussage zur relativen Spielstärke möglich.':'Subjektive Einschätzung, kein objektives Rating.'}</p>`;}
+function v662Findings(m,id){const out=v662Findings664Base(m,id);if(id!=='why'||!out.length)return out;const d=v66Counts(m),missing=d.n-d.ow-d.oe-d.gw-d.ge;if(missing>0){const finding=v66Finding('Die Punktentscheidung ist nicht vollständig bekannt.',`${d.won} gewonnene und ${d.lost} verlorene Punkte; ${missing} davon ohne Winner-/Fehlerzuordnung. Eine vollständige Fehler- und Winnerbilanz ist nicht möglich.`,[], 'Erfasste Teilbefunde bleiben nutzbar.');return [finding,...out.filter(x=>!x.title.includes('Bilanz')).slice(0,2)];}const l=v664Level(m),o=matchOutcome(m);if(l===null||!['win','loss'].includes(o))return out;let t='Die Punktdaten erklären das Ergebnis; die Einschätzung ersetzt diese Erklärung nicht.';if(o==='loss'&&l>0)t='Die Niederlage ist vor dem Hintergrund des stärker eingeschätzten Gegenübers einzuordnen. Unforced Errors bleiben ein Trainingsansatz, wenn erfasst.';if(o==='loss'&&l<0)t='Die Niederlage gegen das schwächer eingeschätzte Gegenüber ist Anlass, die eigenen Punktverluste genauer zu prüfen.';if(o==='win'&&l>0)t='Der Sieg gelang gegen ein stärker eingeschätztes Gegenüber.';if(o==='win'&&l<0)t='Der Sieg entspricht der Einschätzung eines schwächeren Gegenübers; daraus folgt noch kein Entwicklungstrend.';return [{...out[0],body:out[0].body+' '+t},...out.slice(1)];}
+// A score-only point is not silently assigned a Winner or Error. Keep known serve details, if any.
+function v664UnknownButtons(m){return `<details class="v664-unseen"><summary>Punkt nicht gesehen</summary>${v65Grid('Nur Punktgewinner erfassen',v65Button(m.player,`v664Unknown('player',this)`,false,'v65-won')+v65Button(m.opponent,`v664Unknown('opponent',this)`,false,'v65-lost'),2)}</details>`;}
+function v664Unknown(w,el){if(!['player','opponent'].includes(w))return;v65Action(el,()=>{const m=match();if(!m||m.finished)return;m.pending=v65Fresh(w,'unknown');m.court=null;m.rally=null;if(!m.serveDraft?.complete)m.serveDraft=null;save();finishPoint();});}
+// Low-dependence serve rates can be observed independently, with contextual caveat.
+function v664ShiftHtml(ctx){const a=ctx.allComparable||[],mid=Math.floor(a.length/2),early=a.slice(0,mid).map(v664Level),late=a.slice(mid).map(v664Level);if(early.length<2||late.length<2||[...early,...late].some(x=>x===null))return '';const avg=x=>x.reduce((s,v)=>s+v,0)/x.length,d=avg(late)-avg(early);if(Math.abs(d)<1)return '';return `<div class="card v664-card"><div class="v66-kicker">MATCHKONTEXT</div><h3>Zuletzt ${d>0?'stärker':'schwächer'} eingeschätzte Gegner.</h3><p>Unterschiede in Fehler- und Punktgewinnzahlen können dadurch entstehen. MatchDNA wertet den Wechsel der Gegnerstufe nicht als Fortschritt oder Rückschritt.</p></div>`;}
+function v664LowMetric(k){return ['firstIn','secondFaults'].includes(k);}
+function v664LowGoal(k){return ['first','second'].includes(k);}
+function v664Sort(ms){return ms.slice().sort((a,b)=>focusMatchTime(a)-focusMatchTime(b)||matchTimestamp(a)-matchTimestamp(b));}
+function v663Context(matches){
+ const manual=!!developmentSelectionConfig()?.manual,selected=v664Sort(matches||[]),valid=selected.filter(v663ValidMatch),last=valid.at(-1),format=last?v663Format(last):null,level=v664Level(last);
+ const source=manual?selected:v664Sort([...new Map([...developmentSourceMatches(),...selected].map(m=>[m.id,m])).values()]);
+ const sameFormat=last?source.filter(m=>v663ValidMatch(m)&&v663Format(m)===format):[],allComparable=sameFormat.slice(-6);
+ const comparable=level===null?[]:sameFormat.filter(m=>v664Level(m)===level).slice(-6);
+ // No known level: hold back opponent-dependent trend, but preserve last match for individual suggestions.
+ return {selected,valid,comparable,allComparable,latest:last,level,manual,excluded:selected.filter(m=>!comparable.some(x=>x.id===m.id)).length,contextUnknown:level===null,unknownCount:allComparable.filter(m=>v664Level(m)===null).length};
+}
+function v663Trends(ctx){const a=v663Trends664Base(ctx).filter(x=>!v664LowMetric(x.key));const independent=V663_METRICS.filter(d=>v664LowMetric(d.key)).map(d=>v663Compare(ctx.allComparable||ctx.comparable,d)).filter(Boolean).map(x=>({...x,contextLow:true}));return [...a,...independent];}
+function v663ContextHtml(ctx){const a=ctx.comparable||[],all=ctx.allComparable||[],level=ctx.level;const old=hasProductAccess('errors')?a.map(v6633Stats).filter(Boolean):[],own=old.filter(x=>x.own.complete).length,opp=old.filter(x=>x.opp.complete).length;const unknown=ctx.contextUnknown,earlier=a.length?a[0]:null,later=a.at(-1);return `<section class="card v662-answer v663-context"><div class="v66-kicker">MATCHDNA · ENTWICKLUNG</div><h2>${esc(player()?.name||'Deine')} · Entwicklung</h2><h3>${unknown?'Gegnerstärke fehlt noch':esc(v664Label(level))}</h3><p>${unknown?'Gegnerabhängige Fortschritte lassen sich ohne Einschätzung nicht zuverlässig bewerten.':`${a.length} geeignete Matches derselben Gegnerstufe${earlier?' · '+esc(formatMatchDate(earlier))+' – '+esc(formatMatchDate(later)):''}.`}</p><p class="v66-note">${ctx.manual?'Manuelle Matchauswahl':'Automatisch: bis zu sechs passende Matches aus dem Bestand'} · ${all.length} Matches gleichen Formats für Aufschlagquoten, auch bei anderer Gegnerstärke. ${ctx.unknownCount?ctx.unknownCount+' jüngere Matches ohne Einschätzung. ':''}${a.length<4?'Mindestens vier geeignete Matches derselben Stufe für gegnerabhängige Trends. ':''}Die Stufe ist subjektiv und relativ, kein absolutes Leistungsrating.</p>${hasProductAccess('errors')?`<p class="v66-note">Stabilität: ${own}/${a.length} vollständig klassifizierte eigene Fehlerdatensätze · Offensive: ${opp}/${a.length} vollständige Gegnerklassifizierungen.</p>`:''}<button class="v66-open" onclick="showDevelopmentMatches()">Matches ansehen / ändern</button>${ctx.latest&&ctx.contextUnknown?`<button class="v66-open" onclick="v664Edit(${esc(JSON.stringify(ctx.latest.id))})">Gegnerstärke des letzten Matches ergänzen</button>`:''}</section>`;}
+// Improve goals retain their original metric. For new goals, pool up to 3 known same-level prior matches incl. source.
+function v6632MakeGoal(m,plan,now=Date.now()){
+ const f=v6632MakeGoal664Base(m,plan,now);if(!f)return null;const g=f.goal,level=v664Level(m);g.contextLevel=level;g.contextSource=v664Phase(m);g.contextBaselineIds=[m.id];
+ if(level===null&&!v664LowGoal(g.key))return f;
+ const ms=v664Sort(developmentSourceMatches().filter(x=>x.id!==m.id&&v663ValidMatch(x)&&focusMatchTime(x)<=focusMatchTime(m)&&v663Format(x)===g.format&&(v664LowGoal(g.key)||v664Level(x)===level)&&v6632GoalMetric(x,g.key)?.n>=5)).slice(-2).concat(m);
+ if(ms.length>=2){const b=v663Pool(ms.map(x=>v6632GoalMetric(x,g.key)));g.baseline=b;g.target=g.dir<0?Math.floor(b.value*.8*10)/10:Math.min(100,Math.ceil((b.value+(100-b.value)*.2)*10)/10);g.contextBaselineIds=ms.map(x=>x.id);const guards=ms.map(x=>v6632GuardMetric(x,g.guardKey));if(guards.every(Boolean)){const q=v663Pool(guards);g.guardBase=q.pos>=5?q:null;}else g.guardBase=null;}
+ return f;
+}
+function v664GoalLevel(g,all){const base=all.find(m=>m.id===g.matchId);return v664Known(g.contextLevel)?g.contextLevel:v664Level(base);}
+function v6632GoalEval(f,all=v6632GoalSource()){
+ if(!v6632IsGoal(f))return null;const g=f.goal,level=v664GoalLevel(g,all),low=v664LowGoal(g.key),after=all.filter(m=>matchTimestamp(m)>Number(f.createdAt)&&focusMatchTime(m)>Number(f.createdAt)&&m.id!==g.matchId),eligible=after.filter(m=>v663ValidMatch(m)&&v663Format(m)===g.format&&v6632GoalMetric(m,g.key));
+ const same=low?all:all.filter(m=>level!==null&&v664Level(m)===level);
+ const evalFocus=low?{...f,goal:{...g,guardBase:null}}:f;const ev=v6632GoalEval664Base(evalFocus,low||level===null?all:same);if(!ev||ev.locked)return ev;
+ ev.excluded=after.length-ev.series.length;const basis=`Ausgangsbasis: ${g.contextBaselineIds?.length||1} Match(es)${level===null?' ohne bekannte Gegnerstufe':' · '+v664Label(level)}.`;
+ if(!low&&level===null){ev.confirmed=false;ev.hits=0;ev.guardState='unknown';ev.tone='neutral';ev.title='Zielentwicklung noch nicht sicher einordbar.';ev.body='Die Grafik zeigt beobachtete Werte. Ohne Gegnerstärke der Ausgangsbasis kann das Ziel nicht automatisch bestätigt werden. Ergänze die Einschätzung im Ausgangsmatch. '+basis;return ev;}
+ if(low){ev.g=g;ev.body+=' Aufschlagquote ist weniger gegnerabhängig, nicht unabhängig. '+basis;if(g.guardBase){const baseIds=g.contextBaselineIds||[g.matchId],bases=all.filter(m=>baseIds.includes(m.id)),guardComparable=level!==null&&bases.length===baseIds.length&&bases.every(m=>v664Level(m)===level),r=ev.series.slice(-3);if(guardComparable&&r.length>=2&&r.every(x=>v664Level(x.match)===level&&x.guard)){const q=v663Pool(r.map(x=>x.guard));ev.guardNow=q;ev.guardState=g.guardBase.value-q.value>=Math.max(2,g.guardBase.value*.2)?'down':'ok';if(ev.guardState==='down'){ev.confirmed=false;ev.tone='neutral';ev.title='Aufschlagwert und Punktwirkung gemeinsam prüfen.';ev.body+=' Die Punktwirkung nach gültigem Aufschlag ist rückläufig.';}}else{ev.guardState='unknown';ev.body+=' Die Punktwirkung als Begleitwert ist wegen des Gegnerkontexts nicht sicher vergleichbar.';}}return ev;}
+ const baseIds=g.contextBaselineIds||[g.matchId],baseMatches=all.filter(m=>baseIds.includes(m.id));if(baseMatches.length&&baseMatches.some(m=>v664Level(m)!==level)){ev.confirmed=false;ev.hits=0;ev.guardState='unknown';ev.tone='neutral';ev.title='Die Ausgangsbasis muss überprüft werden.';ev.body='Die Gegnerstärke eines Ausgangsmatches wurde geändert oder fehlt. Das gespeicherte Ziel bleibt erhalten. Für eine neue Bestätigung bitte das Ziel mit passender Ausgangsbasis neu festlegen.';return ev;}
+ const harder=eligible.filter(m=>v664Level(m)!==null&&v664Level(m)>level),easier=eligible.filter(m=>v664Level(m)!==null&&v664Level(m)<level),unknown=eligible.filter(m=>v664Level(m)===null);
+ const hit=m=>(v6632GoalMetric(m,g.key).value-g.target)*g.dir>=-1e-8;
+ ev.body+=' '+basis+' Nur gleiche Gegnerstufe zählt zur Bestätigung.'+(harder.some(hit)?' Zielwert auch gegen stärker eingeschätzte Gegner erreicht – positiver Hinweis.':'')+(easier.some(hit)?' Zielwert gegen schwächere Gegner erreicht, aber noch keine Bestätigung.':'')+(harder.some(m=>!hit(m))?' Verfehlte Werte gegen stärkere Gegner sind kein automatischer Rückschritt.':'')+(unknown.length?' '+unknown.length+' Match(es) ohne Gegnerstärke.':'');return ev;
 }
 
 (function boot(){installTechnicalErrorCapture();applyAppearance();ensureOpponentDatabase();const m=match();if(m)point();else if(player())home();else settings();maybeShowAppSplash()})();
