@@ -3164,9 +3164,13 @@ body.us-open :is(.v66-match,.v66-cockpit,.v66-feature,.v66-detail,.v66-question-
 .v6632-goal h2{font-size:22px;line-height:1.25}.v6632-chart{width:100%;height:auto;display:block;margin:4px 0}.v6632-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 14px}.v6632-values>div{background:var(--v66-soft);border-radius:8px;padding:8px 6px;min-width:0}.v6632-values small{display:block;color:var(--v66-muted);font-size:11px;line-height:1.25}.v6632-values strong{font-size:19px;color:var(--v66-text);display:block;margin-top:3px}.v6632-values>div:last-child strong{color:var(--v66-accent)}button.v6632-adopt{background:var(--v66-accent);color:var(--v66-bg);font-weight:850;margin:10px 0 4px}.v6632-evidence{padding:12px;line-height:1.45;color:var(--v66-text)}.v6632-match{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--v66-line);font-size:12px}.v6632-match span{flex:1;min-width:0;overflow-wrap:anywhere}.v6632-match b{white-space:nowrap}.v6632-milestones h2{font-size:20px;margin:5px 0}.v6632-adopt+.v66-note{margin-top:8px}.v6632-goal .v66-note{font-size:12px}.v6632-milestones .v662-answer-item>div:last-child{min-width:0;overflow-wrap:anywhere}
 
 .v664-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0}.v664-choices button{min-height:48px;font-weight:700;font-size:15px;text-align:left;padding:12px 16px}.v664-choices .v664-muted{font-weight:500;opacity:.8}.v664-card h2{font-size:21px;line-height:1.28;margin:10px 0}.v664-card p{line-height:1.45}.v664-meta{border-top:1px solid var(--v66-line,#a6afa8);margin-top:10px;padding-top:10px;display:grid;gap:5px}.v664-meta small{color:var(--v66-muted,inherit)}.v664-context-line{margin:8px 0}.v664-unseen{margin:10px 0;font-size:13px}.v664-unseen summary{cursor:pointer;padding:9px 5px;text-align:center}.v664-unseen .v65-block{margin-top:6px}
-</style><script src="lab.js" defer></script></head><body><div id="app"></div><script>
+</style><script src="lab.js" defer></script>
+<style id="v665-css">
+.v665-card h2,.v665-card h3{margin:.5rem 0 .65rem;line-height:1.3}.v665-card p{line-height:1.5;margin:.5rem 0 .8rem}.v665-card .primary{width:100%;margin-top:.5rem}.v665-summary{border:1px solid var(--border,#85968a);border-radius:12px;padding:14px;margin-top:12px}.v665-question{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;text-align:left;width:100%;align-items:center;margin-top:8px;padding:12px;min-height:64px}.v665-question b,.v665-question small{display:block;white-space:normal;line-height:1.35}.v665-question small{font-weight:400;margin-top:5px;opacity:.82}.v665-no{font-size:13px;font-weight:800}.v665-question i{font-size:24px;font-style:normal}.v665-evidence{margin-top:12px;border-top:1px solid var(--border,#85968a);padding-top:10px;font-size:13px}.v665-evidence summary{cursor:pointer;font-weight:700;min-height:32px}.v665-switch{font-size:14px}.v665-court{margin:12px auto;text-align:center;max-width:290px}.v665-court svg{width:100%;height:auto;max-height:230px}.v665-court figcaption{font-size:12px;opacity:.85;line-height:1.4}.v665-feedback{display:grid;gap:6px;margin-top:8px}.v665-feedback button{min-height:44px;padding:8px;font-size:13px}.v665-review{border-top:1px solid var(--border,#85968a);padding-top:12px;margin-top:10px}.v665-card button{white-space:normal}.v665-quickplan{display:grid;gap:6px;margin:12px 0}.v665-quickplan button{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:44px;font-size:14px}.v665-quickplan b{font-size:17px}.v665-plan{scroll-margin-top:12px}.v665-summary .v66-note{margin:4px 0}.v665-card .v66-note{font-size:12px}.v665-card .scout-actions{display:grid;grid-template-columns:1fr 1fr}.v665-card .scout-actions button{margin:0;min-height:48px}
+</style>
+</head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V66.4';
+const APP_VERSION='Beta 1.0 · V66.5.2';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -4938,7 +4942,7 @@ function mod(k){
 }
 function askFirstServer(){
   const m=match();
-  trackingShell('Matchbeginn',`<div class="tracking-stage"><h2 style="text-align:center">Wer schlägt zuerst auf?</h2><p class="muted" style="text-align:center">Der Aufschläger wechselt nach jedem Spiel.</p><div class="tracking-choice-grid"><button class="${m.server==='player'?'selected':''}" onclick="chooseServer('player')">🎾 ${esc(m.player)}</button><button class="${m.server==='opponent'?'selected':''}" onclick="chooseServer('opponent')">🎾 ${esc(m.opponent)}</button></div><button class="primary" style="margin-top:12px" onclick="confirmFirstServer()">MATCH STARTEN</button></div>`)
+  trackingShell('Matchbeginn',`<div class="tracking-stage"><h2 style="text-align:center">Wer schlägt zuerst auf?</h2><p class="muted" style="text-align:center">Der Aufschläger wechselt nach jedem Spiel.</p>${hasProductAccess('opponent')&&Array.isArray(m.dnaMatchPlan?.plans)?`<details class="card v665-card"><summary>Dein gespeicherter Matchplan</summary>${m.dnaMatchPlan.plans.slice(0,3).map((a,i)=>`<p><b>Plan ${'ABC'[i]}:</b> ${esc(a.title)}<br>${esc(a.tactic)}</p>`).join('')}</details>`:''}<div class="tracking-choice-grid"><button class="${m.server==='player'?'selected':''}" onclick="chooseServer('player')">🎾 ${esc(m.player)}</button><button class="${m.server==='opponent'?'selected':''}" onclick="chooseServer('opponent')">🎾 ${esc(m.opponent)}</button></div><button class="primary" style="margin-top:12px" onclick="confirmFirstServer()">MATCH STARTEN</button></div>`)
 }
 function chooseServer(x){const m=match();m.server=x;m.firstServer=x;m.setFirstServers=m.setFirstServers||[];m.setFirstServers[0]=x;m.currentSet=1;save();askFirstServer()}
 function confirmFirstServer(){const m=match();if(!m?.server){toast('Bitte Aufschläger auswählen.');return}if(m.matchContext?.prePending&&!isScoutMatch(m))return v664Pre(m);point()}
@@ -4974,7 +4978,7 @@ function start(){
   const opponentBirthYear=oppProfile?.birthYear||(oby?Number(oby):null);
   const opponentMatchHand=oppHand||oppProfile?.hand||null;
   const m={id:id(),playerId:p.id,player:p.name,playerLK,playerClass,playerBirthYear:p.birthYear||null,playerHand:p.hand,opponentId:oppProfile?.id||null,opponent:opponentName,opponentBirthYear,opponentLK:document.getElementById('olk').value.trim().replace(',','.'),opponentHand:opponentMatchHand,type:document.getElementById('type').value,createdAt:Date.now(),mods:{...mods},sets:[0,0],startGames:[...g],rules,games:[...g],gamePoints:[0,0],points:[],finished:false,status:'nicht beendet',paused:false,pending:null,court:null,rally:null,server:null,currentSet:1,setGames:[[...g],[0,0],[0,0]],completedSets:[],firstServer:null,setFirstServers:[],tiebreak:false,tiebreakPoints:[0,0],matchTiebreak:false,serveDraft:null};
-  if(oppProfile)oppProfile.updatedAt=m.createdAt;
+  if(oppProfile){oppProfile.updatedAt=m.createdAt;v665Attach(m,oppProfile,p);}
   m.matchContext={pre:null,post:null,prePending:true};state.matches.push(m);state.currentMatchId=m.id;save();askFirstServer()
 }
 
@@ -5717,11 +5721,11 @@ function finishView(m){
   if(!v664Known(m.matchContext?.post))return v664Post(m,true);
   if(m.retirement){
     const by=m.retirement.by==='player'?m.player:m.opponent;
-    shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Gespielter Stand</div><div class="score-value" style="font-size:24px">${esc(retirementScoreText(m))}</div><div class="retirement-badge">Aufgabe · ${esc(by)}</div></div><button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button></div>`,'matches');return;
+    shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Gespielter Stand</div><div class="score-value" style="font-size:24px">${esc(retirementScoreText(m))}</div><div class="retirement-badge">Aufgabe · ${esc(by)}</div></div><button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v665ReviewLink(m)}</div>`,'matches');return;
   }
   const src=m.manualSets||m.completedSets||[];
   const rows=src.map((x,i)=>{if(!x)return'';const isMTB=(m.rules?.thirdSet||state.settings.thirdSet)==='match-tiebreak'&&i===2&&m.sets[0]+m.sets[1]===3;const v=m.manualSets?x:(isMTB?x:normalizedCompletedSet(m,i));return `<div class="row"><span>${isMTB?'Match-Tie-Break':'Satz '+(i+1)}</span><b>${v[0]} : ${v[1]}</b></div>`}).join('');
-  shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Sätze</div><div class="score-value point-value">${m.sets[0]} : ${m.sets[1]}</div></div>${rows||`<div class="row"><span>Spiele</span><b>${m.games[0]} : ${m.games[1]}</b></div>`}<button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button></div>`,'matches')
+  shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Sätze</div><div class="score-value point-value">${m.sets[0]} : ${m.sets[1]}</div></div>${rows||`<div class="row"><span>Spiele</span><b>${m.games[0]} : ${m.games[1]}</b></div>`}<button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v665ReviewLink(m)}</div>`,'matches')
 }
 
 function scoreSnapshot(m){
@@ -8763,7 +8767,7 @@ function v66DetailContext(m){return `<div class="v66-detail-context"><strong>${o
 function v66DetailStart(m,key,mode='all',expanded=false){const f=V66_FEATURES[key];return `<div class="v66-detail"><div class="v66-kicker">${esc(f.title)}</div><h2>${esc(f.question)}</h2>${v66FindingHtml(v66Summary(m,key,mode))}</div><details class="v66-details" ${expanded?'open':''}><summary>Statistiken & vollständige Detailanalyse <span>anzeigen</span></summary><div class="v66-details-content">`}
 function v66DetailEnd(){return '</div></details>'}
 function v66Back(){if(v66ActiveQuestion){const q=v66ActiveQuestion;v66OpenQuestion(q);return}analysis();window.scrollTo(0,0)}
-function v66MatchPicker(m,sorted){return `<div class="card v66-match"><label for="v66-match-select" class="v66-kicker">ANALYSIERTES MATCH</label><select id="v66-match-select" onchange="selectAnalysisMatch(this.value)">${analysisMatchOptions(sorted,m.id)}</select><div class="v66-match-line"><strong>${outcomeChip(m)} ${esc(analysisResultText(m))}</strong><span>${(m.points||[]).length} Punkte erfasst</span></div><p class="v66-note">${formatMatchDate(m)}${!m.finished?' · nicht beendet':''}${(m.captureGaps||[]).length?' · mit Erfassungslücken':''}</p>${v664MatchContextHtml(m)}${v664MissingHtml(m)}</div>`}
+function v66MatchPicker(m,sorted){return `<div class="card v66-match"><label for="v66-match-select" class="v66-kicker">ANALYSIERTES MATCH</label><select id="v66-match-select" onchange="selectAnalysisMatch(this.value)">${analysisMatchOptions(sorted,m.id)}</select><div class="v66-match-line"><strong>${outcomeChip(m)} ${esc(analysisResultText(m))}</strong><span>${(m.points||[]).length} Punkte erfasst</span></div><p class="v66-note">${formatMatchDate(m)}${!m.finished?' · nicht beendet':''}${(m.captureGaps||[]).length?' · mit Erfassungslücken':''}</p>${v664MatchContextHtml(m)}${v664MissingHtml(m)}${v665ReviewLink(m)}</div>`}
 function v66CockpitLegacy(m){const d=v66Counts(m),notes=[];
  const good=d.won?(d.ow>d.gw&&d.ow>0?`${d.ow} eigene Winner gegenüber ${d.gw} Gegner-Winnern.`:d.ow>d.ge?`${d.ow} gewonnene Punkte durch eigene Winner.`:d.ge>d.ow?`${d.ge} gewonnene Punkte endeten mit Gegnerfehlern.`:`${d.ow} eigene Winner und ${d.ge} Gegnerfehler trugen zu den Punktgewinnen bei.`):'Kein Punktgewinn erfasst.';
  const loss=d.lost?(d.oe>d.gw&&d.oe>d.lost/2?`${d.oe} von ${d.lost} verlorenen Punkten endeten durch eigene Fehler.`:d.gw>d.oe&&d.gw>d.lost/2?`${d.gw} von ${d.lost} verlorenen Punkten endeten durch Gegner-Winner.`:'Kein eindeutiger Schwerpunkt unter den verlorenen Punktenden.'):'Kein Punktverlust erfasst.';
@@ -11236,6 +11240,7 @@ function normalizeOpponentObject(o){
   o.aliases=Array.isArray(o.aliases)?o.aliases:[];
   o.observations=Array.isArray(o.observations)?o.observations:[];
   o.stamps=o.stamps&&typeof o.stamps==='object'?o.stamps:{};
+  if(o.dnaMatchPlans!==undefined)o.dnaMatchPlans=Array.isArray(o.dnaMatchPlans)?o.dnaMatchPlans.filter(x=>x&&typeof x.id==='string'&&typeof x.playerId==='string'&&Number.isFinite(x.savedAt)&&Array.isArray(x.plans)&&x.plans.length===3&&x.plans.every(a=>a&&typeof a.title==='string'&&typeof a.tactic==='string')):[];
   o.club=o.club||'';
   o.hand=o.hand||null;
   o.updatedAt=o.updatedAt||o.createdAt||Date.now();
@@ -11301,14 +11306,14 @@ function opponentListHtml(query=''){
   const list=opponentSort((state.opponents||[]).filter(o=>!q||opponentNamesForSearch(o).some(n=>n.includes(q))));
   if(!list.length)return `<div class="pressure-empty">${q?'Keine passende Gegnerin gefunden.':'Noch keine Gegnerprofile vorhanden.'}</div>`;
   return `<div class="scout-list">${list.map(o=>{
-    const c=opponentStampCounts(o),matches=opponentLinkedMatches(o).length,scoutMatches=opponentScoutMatches(o).length,obs=(o.observations||[]).length;
-    const stamps=Object.values(o.stamps||{}).filter(s=>s.status==='active').slice(0,3).map(s=>scoutTrait(s.traitId)).filter(Boolean);
+    const matches=opponentLinkedMatches(o).filter(m=>matchBelongsToPlayer(m)&&!m.hiddenFromUser).length,scoutMatches=opponentScoutMatches(o).length,obs=(o.observations||[]).length;
+    const current=Object.values(o.stamps||{}).filter(s=>s.status==='active'&&v665Recent(Number(s.lastSeen||s.firstSeen||0))),stamps=current.slice(0,3).map(s=>scoutTrait(s.traitId)).filter(Boolean);
     return `<button class="scout-person" onclick="opponentProfile('${o.id}')">
       <div class="scout-person-top">
         <div><div class="scout-person-name">${esc(o.name)}</div><div class="scout-person-meta">${esc(opponentDisplayMeta(o))}<br>${matches} eigene Match${matches===1?'':'es'} · ${scoutMatches} beobachtet · ${obs} Beobachtung${obs===1?'':'en'}</div></div>
-        <div class="scout-person-count">${c.active} aktiv</div>
+        <div class="scout-person-count">${current.length} aktuell</div>
       </div>
-      ${stamps.length?`<div class="scout-person-stamps">${stamps.map(t=>`<span class="scout-mini-stamp">${esc(t.label)}</span>`).join('')}${c.active>3?`<span class="scout-mini-stamp">+${c.active-3}</span>`:''}</div>`:''}
+      ${stamps.length?`<div class="scout-person-stamps">${stamps.map(t=>`<span class="scout-mini-stamp">${esc(t.label)}</span>`).join('')}${current.length>3?`<span class="scout-mini-stamp">+${current.length-3}</span>`:''}</div>`:''}
     </button>`;
   }).join('')}</div>`;
 }
@@ -11319,12 +11324,13 @@ function opponentSearchChanged(el){
 }
 
 function opponents(){
+  if(!v665Access())return;
   ensureOpponentDatabase();
   shell('Gegner',`
     <div class="card scout-hero">
       <div class="scout-hero-top">
         <div><div class="section" style="margin-top:0">Premium · Scouting</div><div class="scout-title">Gegnerdatenbank</div><div class="scout-sub">Beobachtungen bleiben am Gegnerprofil erhalten und können vor späteren Begegnungen wieder aufgerufen werden.</div></div>
-        <span class="v61-tier-pill">V62.7</span>
+        <span class="v61-tier-pill">V66.5.2</span>
       </div>
       <div class="scout-search"><input id="opponentSearch" class="input" placeholder="Gegnerin suchen …" oninput="opponentSearchChanged(this)"><button class="primary" onclick="newOpponentProfile()">＋ NEU</button></div>
     </div>
@@ -11425,6 +11431,7 @@ function newScoutMatch(oid){
         <button id="mc" onclick="mod('court')">Court</button>
         <button id="mr" onclick="mod('rally')">Ballwechsel</button>
         <button id="ms" onclick="mod('serve')">Aufschlag</button>
+        <button id="me" onclick="mod('errorPro')">Fehler Pro</button>
       </div>
       <div id="modhint" class="module-hint"><b>Empfehlung:</b> maximal 2 Zusatzmodule gleichzeitig. Die Erfassung funktioniert identisch zum normalen Matchtracking.</div>
 
@@ -11454,7 +11461,7 @@ function startScoutMatch(oid){
     type:document.getElementById('scoutType')?.value||'Fremdbeobachtung',
     scoutNote:document.getElementById('scoutMatchNote')?.value.trim()||'',
     createdAt:now,
-    mods:{court:!!mods.court,rally:!!mods.rally,serve:!!mods.serve,opponent:false},
+    mods:{court:!!mods.court,rally:!!mods.rally,serve:!!mods.serve,errorPro:!!mods.errorPro,opponent:false},
     sets:[0,0],
     startGames:[...g],
     rules,
@@ -11604,8 +11611,8 @@ function oppManualSignals(o){
   }).filter(Boolean);
 }
 
-function oppForeignStatSignals(o){
-  const ms=opponentFinishedScoutMatches(o),pts=ms.flatMap(m=>m.points||[]),signals=[];
+function oppForeignStatSignals(o,selectedMatches=null){
+  const ms=selectedMatches||opponentFinishedScoutMatches(o),pts=ms.flatMap(m=>m.points||[]),signals=[];
   const errors=pts.filter(p=>p.winner==='opponent'&&p.kind==='error');
   const wins=pts.filter(p=>p.winner==='player'&&p.kind==='winner');
   const strokeNames=['Vorhand','Rückhand','Return','Volley'];
@@ -11860,7 +11867,7 @@ function opponentFirstTests(o){
   for(const p of plans){if(tests.length===3)break;if(!tests.some(x=>x.topic===p.topic))tests.push(p)}
   return tests.slice(0,3);
 }
-function opponentMatchPlan(oid){
+function opponentMatchPlanLegacy(oid){
   const o=opponentById(oid);if(!o){opponents();return}
   const signals=opponentSignals(o),plans=opponentPlans(o),basis=opponentDataBasis(o),chances=signals.filter(s=>s.kind==='chance').slice(0,5),strengths=signals.filter(s=>s.kind==='strength').slice(0,4),tests=opponentFirstTests(o);
   shell('Matchplan',`
@@ -11883,7 +11890,7 @@ function opponentMatchPlan(oid){
     <div class="card"><div class="section">Quellenlogik</div><div class="scout-upcoming"><b>BEOBACHTET</b> = Steckbrief/Stempel aus allgemeinen Wahrnehmungen.<br><br><b>STATISTISCH ERFASST</b> = Muster aus getrackten Fremdmatches oder eigenen Begegnungen.<br><br><b>BEOBACHTET + STATISTISCH</b> = beide Quellen zeigen beim gleichen Themenfeld in dieselbe Richtung. Das erhöht die Sicherheit, ersetzt aber keine aktuelle Matchbeobachtung.</div></div>
   `,'opponents');
 }
-function opponentProfile(oid){
+function opponentProfileLegacy(oid){
   const o=opponentById(oid);if(!o){opponents();return}
   normalizeOpponentObject(o);
   const c=opponentStampCounts(o),matches=analysisSort(opponentLinkedMatches(o)),obs=[...(o.observations||[])].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -11903,7 +11910,7 @@ function opponentProfile(oid){
       </div>
     </div>
 
-    ${opponentPlanHeroHtml(o)}
+    <button class="analysis-back" onclick="opponentProfile('${o.id}')">↩ ZUR ERKENNTNISÜBERSICHT</button><div class="card"><p class="muted small">Rohdaten aller Spielerprofile und historischen Begegnungen. Die persönliche Übersicht verwendet nur geeignete Matches des aktiven Profils.</p></div>
 
     ${opponentOwnMatchStatsHtml(o)}
 
@@ -11917,7 +11924,7 @@ function opponentProfile(oid){
     </div>
 
     <div class="card">
-      <div class="scout-section-head"><div><div class="section" style="margin:0">Aktive Merkmale</div><div class="muted small">Bleiben aktiv, bis du sie änderst oder eine neue Beobachtung widerspricht.</div></div></div>
+      <div class="scout-section-head"><div><div class="section" style="margin:0">Aktive Merkmale</div><div class="muted small">Historische Merkmale bleiben gespeichert. Nach 90 Tagen werden sie als erneut zu prüfen eingeordnet.</div></div></div>
       ${opponentStampListHtml(o)}
     </div>
 
@@ -11956,7 +11963,7 @@ function opponentStampListHtml(o){
   if(!stamps.length)return `<div class="pressure-empty">Noch keine aktiven Merkmale. Ergänze nach einem Match eine kurze Beobachtung.</div>`;
   return `<div class="scout-stamp-list">${stamps.map(s=>{
     const t=scoutTrait(s.traitId);if(!t)return '';
-    const review=s.status==='review';
+    const review=s.status==='review'||!v665Recent(Number(s.lastSeen||s.firstSeen||0));
     return `<div class="scout-stamp ${review?'review':''}">
       <div class="scout-stamp-top">
         <div><div class="scout-stamp-cat">${esc(t.categoryLabel)}</div><div class="scout-stamp-title">${esc(t.label)}</div></div>
@@ -12128,8 +12135,9 @@ function mergeOpponentProfiles(targetId,sourceId,choices={}){
   t.observations=[...(t.observations||[]),...(s.observations||[])].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   Object.values(s.stamps||{}).forEach(ss=>{const ts=t.stamps[ss.traitId];if(!ts)t.stamps[ss.traitId]={...ss};else{ts.firstSeen=Math.min(ts.firstSeen||Infinity,ss.firstSeen||Infinity);if(!Number.isFinite(ts.firstSeen))ts.firstSeen=Date.now();if((ss.lastSeen||0)>(ts.lastSeen||0)){ts.lastSeen=ss.lastSeen;ts.status=ss.status}ts.confirmations=(ts.confirmations||0)+(ss.confirmations||0)}});
   const byQuestion={};Object.values(t.stamps).filter(x=>x.status==='active').forEach(st=>{const tr=scoutTrait(st.traitId);if(!tr)return;(byQuestion[tr.qid]||(byQuestion[tr.qid]=[])).push(st)});Object.values(byQuestion).forEach(arr=>{if(arr.length>1){arr.sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));arr.slice(1).forEach(x=>x.status='review')}});
-  [...(state.matches||[]),...(state.matchArchive||[])].forEach(m=>{if(m.opponentId===sourceId||m.opponentId===targetId){m.opponentId=targetId;m.opponent=t.name;m.opponentBirthYear=t.birthYear||null;if(t.hand)m.opponentHand=t.hand}});
+  [...(state.matches||[]),...(state.matchArchive||[])].forEach(m=>{if(m.opponentId===sourceId||m.opponentId===targetId){m.opponentId=targetId;if(m.dnaMatchPlan)m.dnaMatchPlan.opponentId=targetId;m.opponent=t.name;m.opponentBirthYear=t.birthYear||null;if(t.hand)m.opponentHand=t.hand}});
   (state.opponentMatches||[]).forEach(m=>{if(m.opponentProfileId===sourceId||m.opponentProfileId===targetId){m.opponentProfileId=targetId;m.player=t.name;m.playerBirthYear=t.birthYear||null;if(t.hand)m.playerHand=t.hand}});
+  t.dnaMatchPlans=[...(Array.isArray(t.dnaMatchPlans)?t.dnaMatchPlans:[]),...(Array.isArray(s.dnaMatchPlans)?s.dnaMatchPlans:[])].map(x=>({...x,opponentId:t.id}));
   t.updatedAt=Date.now();state.opponents=state.opponents.filter(o=>o.id!==sourceId);save();toast('Gegnerprofile zusammengeführt.');opponentProfile(targetId);
 }
 
@@ -12498,6 +12506,116 @@ function v6632GoalEval(f,all=v6632GoalSource()){
  const hit=m=>(v6632GoalMetric(m,g.key).value-g.target)*g.dir>=-1e-8;
  ev.body+=' '+basis+' Nur gleiche Gegnerstufe zählt zur Bestätigung.'+(harder.some(hit)?' Zielwert auch gegen stärker eingeschätzte Gegner erreicht – positiver Hinweis.':'')+(easier.some(hit)?' Zielwert gegen schwächere Gegner erreicht, aber noch keine Bestätigung.':'')+(harder.some(m=>!hit(m))?' Verfehlte Werte gegen stärkere Gegner sind kein automatischer Rückschritt.':'')+(unknown.length?' '+unknown.length+' Match(es) ohne Gegnerstärke.':'');return ev;
 }
+
+// V66.5.2 — DNA Matchup. Observations are descriptive, tactical plans are hypotheses.
+const V665_DAYS=90, V665_MS=86400000;
+const V665_QUESTIONS=[['plan','Wie sollte ich gegen diesen Gegner spielen?','Dein persönlicher Plan A, B und C.'],['chance','Wo liegen meine Chancen?','Mögliche taktische Angriffspunkte.'],['strength','Worauf muss ich aufpassen?','Beobachtete Stärken und Risiken.'],['own','Was hat bisher gegen ihn funktioniert?','Deine bisherigen Begegnungen.'],['check','Was sollte ich im Match überprüfen?','Unsichere, alte oder unterschiedliche Hinweise.']];
+function v665Arg(x){return esc(JSON.stringify(x));}
+function v665Access(){if(hasProductAccess('opponent'))return true;showPlans('premium','opponent');return false;}
+function v665Date(m){return Number(m?.completedAt||m?.createdAt||0);}
+function v665Recent(ts,now=Date.now()){return Number.isFinite(ts)&&ts>0&&ts<=now&&now-ts<=V665_DAYS*V665_MS;}
+function v665Usable(m){return !!m&&(m.finished||m.status==='beendet')&&!m.retirement&&m.status!=='Aufgabe'&&!(m.captureGaps||[]).length&&!(m.pauseSnapshots||[]).length&&Array.isArray(m.points)&&m.points.length>=5;}
+function v665Own(o,p){return p?opponentLinkedMatches(o).filter(m=>!m.hiddenFromUser&&!isScoutMatch(m)&&matchBelongsToPlayer(m,p)&&v665Usable(m)):[];}
+function v665Foreign(o){return opponentFinishedScoutMatches(o).filter(m=>!m.hiddenFromUser&&v665Usable(m));}
+function v665Points(ms){return ms.flatMap(m=>(m.points||[]).filter(p=>p&&['player','opponent'].includes(p.winner)));}
+function v665KnownCourt(p){return Number.isInteger(p.court)&&p.court>=0&&p.court<=8;}
+function v665Signal(topic,kind,title,evidence,tactic,n,baseScore,metric=null){return {topic,kind,title,evidence,tactic,n,baseScore,metric,sources:['stat']};}
+function v665OwnSignals(ms){
+ const p=v665Points(ms),out=[],add=(...args)=>out.push(v665Signal(...args));if(p.length<5)return out;
+ const losses=p.filter(x=>x.winner==='opponent'),wins=p.filter(x=>x.winner==='player'),oe=wins.filter(x=>x.kind==='error'),df=oe.filter(x=>x.shot==='Doppelfehler'),non=oe.filter(x=>x.shot!=='Doppelfehler');
+ const complete=non.every(x=>['forced','unforced'].includes(x.errorPressure)),of=complete?non.filter(x=>x.errorPressure==='forced'):[],ou=complete?non.filter(x=>x.errorPressure==='unforced'):[];
+ if(df.length>=5)add('serve2','chance','Gegnerische Doppelfehler brachten dir Punkte.',`${df.length} erfasste Doppelfehler; die Zahl gegnerischer zweiter Aufschläge ist nicht vollständig bekannt.`, 'Return bereit vorbereiten, den zweiten Aufschlag aber nicht überhastet angreifen.',df.length,60,'df');
+ if(ou.length>=5&&ou.length>=oe.length*.45)add('patience','chance','Du profitierst von gegnerischen Unforced Errors.',`${ou.length} als Unforced klassifizierte Gegnerfehler unter ${oe.length} erfassten Gegnerfehlern (ohne Doppelfehler im Zähler).`, 'Spiele mit großen Zielen und guter Länge. Verlange einen zusätzlichen Ball, statt unnötig zu riskieren.',oe.length,68,'oppUE');
+ const courtSignals=(r,forced)=>{const a=r.filter(v665KnownCourt);if(a.length<5)return;const deep=a.filter(x=>x.court>=6),wide=a.filter(x=>x.court%3!==1);if(deep.length>=5&&deep.length/a.length>=.6)add('depth','chance',forced?'Tiefe Bälle gingen häufig gegnerischen Forced Errors voraus.':'Tiefe eigene Bälle gingen häufig Gegnerfehlern voraus.',`${deep.length} von ${a.length} bekannten Platzierungen vor ${forced?'als Forced erfassten ':''}Gegnerfehlern lagen tief. Keine Erfolgsquote aller gespielten Bälle.`, 'Spiele mit guter Länge und öffne das Feld erst nach einer kürzeren Antwort.',a.length,forced?76:62,forced?'forcedDeep':'deep');if(wide.length>=5&&wide.length/a.length>=.7)add('width','chance',forced?'Breite Bälle gingen häufig gegnerischen Forced Errors voraus.':'Breite Bälle gingen häufig Gegnerfehlern voraus.',`${wide.length} von ${a.length} bekannten Platzierungen vor ${forced?'als Forced erfassten ':''}Gegnerfehlern lagen außen.`, 'Spiele kontrolliert breit und nutze erst anschließend den offenen Raum.',a.length,forced?72:57,forced?'forcedWide':'wide');};
+ courtSignals(of,true);courtSignals(non,false);
+ for(const shot of ['Vorhand','Rückhand','Return','Volley']){const a=non.filter(x=>x.shot===shot),f=of.filter(x=>x.shot===shot);if(f.length>=5&&f.length/of.length>=.4)add('own-'+shot,'chance',`Nach deiner ${shot} entstanden erfasste Forced Errors.`,`${f.length} von ${of.length} erfassten gegnerischen Forced Errors (ohne Doppelfehler) folgten auf diesen eigenen Schlag.`, `Nutze ${shot} aus guter Position als Aufbauwerkzeug.`,of.length,71,'forcedShot:'+shot);else if(a.length>=5&&a.length/non.length>=.4)add('own-'+shot,'chance',`Nach deinem Schlag (${shot}) traten häufig Gegnerfehler auf.`,`${a.length} von ${non.length} erfassten Gegnerfehlern (ohne Doppelfehler) folgten auf diesen eigenen Schlag; gegnerische Schlagseite unbekannt.`, 'Wiederhole dieses Aufbauwerkzeug, wenn die Spielsituation passt.',non.length,54,'trigger:'+shot);}
+ const gw=losses.filter(x=>x.kind==='winner'),ownErr=losses.filter(x=>x.kind==='error'),ownComplete=losses.every(x=>['winner','error'].includes(x.kind))&&ownErr.every(x=>['forced','unforced'].includes(x.errorPressure)),ownU=ownErr.filter(x=>x.errorPressure==='unforced').length,ownF=ownErr.filter(x=>x.errorPressure==='forced').length;
+ if(ownComplete&&ownU>=5&&ownU/losses.length>=.45)add('own-stability','strength','Eigene Unforced Errors waren ein wichtiges Risiko.',`${ownU} von ${losses.length} erfassten Punktverlusten waren eigene Unforced Errors.`, 'Mit großen Zielen aufbauen und klare Angriffsbälle entschlossen nutzen, ohne aus neutralen Situationen unnötig zu riskieren.',losses.length,74);
+ if(ownComplete&&ownF+gw.length>=5&&(ownF+gw.length)/losses.length>=.6)add('pressure','strength','Du hast häufig Punkte unter gegnerischem Druck verloren.',`${ownF} eigene Forced Errors und ${gw.length} Gegner-Winner bei ${losses.length} erfassten Punktverlusten.`, 'Druckvolle Bälle zunächst mit Höhe, Länge und ausreichend Sicherheitsmarge neutralisieren. Angreifen, wenn die Position wieder stimmt.',losses.length,69);
+ if(!ownComplete&&ownErr.length>=5&&ownErr.length/losses.length>=.7)add('own-errors','strength','Eigene Fehler kosteten dich häufig Punkte.',`${ownErr.length} von ${losses.length} erfassten Punktverlusten. Forced und Unforced nicht vollständig getrennt; die Ursache ist offen.`, 'Eigenes Risiko beobachten und kontrolliert aufbauen; nicht automatisch alle Fehler der eigenen Stabilität zuschreiben.',losses.length,48);
+ for(const [shot,topic] of [['Vorhand','fh'],['Rückhand','bh'],['Return','return'],['Aufschlag','serve'],['Volley','shortnet']]){const n=gw.filter(x=>x.shot===shot).length;if(n>=5&&n/gw.length>=.45)add(topic,'strength',`Gegnerische Winner häufig über ${shot}.`,`${n} von ${gw.length} direkten Gegner-Winnern in deinen Begegnungen.`,shot==='Vorhand'||shot==='Rückhand'?'Keine kurzen freien Bälle anbieten; diese Seite nur mit guter Länge und Sicherheitsmarge anspielen.':shot==='Return'?'Aufschläge variieren und den nächsten Ball vorbereiten.':shot==='Aufschlag'?'Beim Return zunächst neutralisieren.':'Kurze Bälle bewusst vorbereiten.',gw.length,65,'oppWinner:'+shot);}
+ const long=p.filter(x=>x.rally==='7+'),short=p.filter(x=>x.rally==='2–3');if(long.length>=5){const w=long.filter(x=>x.winner==='player').length,rate=w/long.length;if(rate>=.6)add('rally','chance','Längere Ballwechsel waren für dich erfolgreich.',`${w} von ${long.length} Punkten mit 7+ eigenen Schlägen gewonnen. Das ist keine Aufforderung, absichtlich auf diese Schlagzahl zu spielen.`, 'Baue geduldig auf und greife erst einen geeigneten Ball an.',long.length,65,'rally');else if(rate<=.4)add('rally','strength','Längere Ballwechsel waren bisher schwierig.',`${w} von ${long.length} Punkten mit 7+ eigenen Schlägen gewonnen.`, 'Nicht allein auf lange Rallyes setzen; früh gute Feldposition suchen.',long.length,65,'rally');}
+ if(short.length>=5&&short.filter(x=>x.winner==='player').length/short.length>=.65)add('rally-short','chance','Kurze Ballwechsel waren für dich erfolgreich.',`${short.filter(x=>x.winner==='player').length} von ${short.length} Punkten mit 2–3 eigenen Schlägen gewonnen.`, 'Return und erste Aufbauaktion bewusst vorbereiten, kurze Bälle gezielt nutzen.',short.length,59,'short');
+ return out;
+}
+function v665ForeignClassified(ms){
+ const p=v665Points(ms),err=p.filter(x=>x.winner==='opponent'&&x.kind==='error'),non=err.filter(x=>x.shot!=='Doppelfehler'),out=[];
+ for(const [shot,topic] of [['Vorhand','fh'],['Rückhand','bh'],['Return','return'],['Volley','shortnet']]){const e=non.filter(x=>x.shot===shot);if(e.length<5||e.some(x=>!['forced','unforced'].includes(x.errorPressure)))continue;const u=e.filter(x=>x.errorPressure==='unforced').length,f=e.length-u;if(u>=5&&u/e.length>=.65)out.push(v665Signal(topic,'chance',`${shot}: viele beobachtete Unforced Errors.`,`${u} von ${e.length} erfassten Fehlern der beobachteten Person über ${shot} waren Unforced. Keine Fehlerquote aller Schläge.`, `Diese Seite mit großen Zielen beschäftigen und zusätzliche kontrollierbare Bälle verlangen; zunächst im Match testen.`,e.length,70));if(f>=5&&f/e.length>=.65)out.push(v665Signal(topic,'chance',`${shot}: Fehler häufig unter Druck.`,`${f} von ${e.length} erfassten Fehlern über ${shot} waren Forced. Die genaue Drucksituation ist nicht vollständig erfasst.`, 'Mit kontrollierter Ballqualität Zeit und Raum begrenzen, nicht allein auf einfache Fehler warten.',e.length,64));}
+ return out;
+}
+function v665StatSignals(o,ms,origin,old=false){
+ if(!ms.length)return [];
+ const build=rows=>origin==='own'?v665OwnSignals(rows):[...oppForeignStatSignals(o,rows).filter(s=>s.n>=5),...v665ForeignClassified(rows)].map(s=>({...s,metric:s.metric||(s.topic==='serve2'&&s.title.includes('Doppelfehler')?'df':s.topic==='fh'&&s.kind==='strength'?'oppWinner:Vorhand':s.topic==='bh'&&s.kind==='strength'?'oppWinner:Rückhand':null)}));
+ const individual=ms.map(m=>build([m]));
+ return build(ms).filter(s=>s.n>=5).map(s=>{const hits=individual.filter(list=>list.some(a=>a.topic===s.topic&&a.kind===s.kind&&a.title===s.title)).length;return {...s,origin,old,confidence:old?'Erneut überprüfen':hits>=2?'Wiederholt beobachtet':'Erste Tendenz',matches:ms.length,hits,score:(s.baseScore||50)+Math.min(12,hits*4)+(origin==='own'?5:0)-(old?100:0),evidence:s.evidence+(origin==='foreign'&&['fh','bh','return','shortnet'].includes(s.topic)?' Punktenden sind keine Fehler- oder Erfolgsquote aller gespielten Schläge.':'')+` · ${origin==='own'?'Eigene Begegnungen':'Fremdmatches'}: ${ms.length}; ${hits} Einzelmatch(es) mit demselben Befund.`};});
+}
+function v665Manual(o){return Object.values(o.stamps||{}).filter(x=>['active','review'].includes(x.status)).flatMap(st=>{const t=scoutTrait(st.traitId);if(!t)return [];const topic=t.categoryId==='backhand'?'bh':t.categoryId==='forehand'?'fh':t.categoryId==='serve'?(t.qid==='serve_second'?'serve2':'serve'):t.categoryId==='return'?'return':t.categoryId==='rally'?'rally':t.categoryId;const old=st.status==='review'||!v665Recent(Number(st.lastSeen||st.firstSeen||0));return [{topic,kind:t.kind,title:`${t.categoryLabel}: ${t.label}`,traitId:t.id,categoryLabel:t.categoryLabel,observationLabel:t.label,tactic:t.tactic,origin:'manual',old,confidence:old?'Erneut überprüfen':(st.confirmations||1)>=2?'Mehrfach bestätigt':'Erste Beobachtung',score:55+Math.min(12,(st.confirmations||1)*4)-(old?100:0),n:st.confirmations||1,evidence:`Scouting · ${t.categoryLabel} · ${st.confirmations||1} Bestätigung(en), zuletzt ${formatScoutDate(st.lastSeen||st.firstSeen)}. Subjektive Beobachtung.`}];});}
+function v665Form(p,o){
+ if(!p)return {ms:[],rows:[],shot:{}};const all=[...(state.matches||[])].filter(m=>matchBelongsToPlayer(m,p)&&!isScoutMatch(m)&&v665Usable(m)&&v665Recent(v665Date(m))).sort((a,b)=>v665Date(b)-v665Date(a)),ref=all.find(m=>m.opponentId===o?.id&&v664Level(m)!==null),matched=ref?all.filter(m=>v664Level(m)===v664Level(ref)&&v663Format(m)===v663Format(ref)):[],comparable=matched.length>=2,ms=(comparable?matched:all).slice(0,6),rows=v665Points(ms),shot={};
+ for(const s of ['Vorhand','Rückhand','Return','Volley']){const w=rows.filter(x=>x.shot===s&&x.kind==='winner'&&x.winner==='player').length,g=rows.filter(x=>x.shot===s&&x.kind==='error'&&x.winner==='player'),f=g.filter(x=>x.errorPressure==='forced').length,e=rows.filter(x=>x.shot===s&&x.kind==='error'&&x.winner==='opponent').length;shot[s]={w,f,g:g.length,e,n:w+g.length+e,net:w+g.length-e,offComplete:g.every(x=>['forced','unforced'].includes(x.errorPressure))};}
+ const r=rows.filter(x=>x.rally==='7+'),rw=r.filter(x=>x.winner==='player').length,deep=rows.filter(x=>x.winner==='player'&&['winner','error'].includes(x.kind)&&v665KnownCourt(x)),deepN=deep.filter(x=>x.court>=6).length;
+ return {ms,rows,shot,comparable,long:{n:r.length,w:rw},deep:{n:deep.length,w:deepN}};
+}
+function v665CrossShot(o,p,topic){if(!['fh','bh'].includes(topic)||!['Rechts','Links'].includes(o.hand)||!['Rechts','Links'].includes(p?.hand))return null;const same=o.hand===p.hand;return (topic==='fh')===same?'Vorhand':'Rückhand';}
+function v665Fit(s,o,p,form){
+ let shot=v665CrossShot(o,p,s.topic);if(s.topic.startsWith('own-'))shot=s.topic.slice(4);if(s.topic==='serve2'||s.topic==='serve')shot='Return';
+ const q=shot&&form.shot[shot];if(q?.n>=5&&form.ms.length>=2){const label=`In ${form.ms.length} jüngeren eigenen Matches: ${q.w} ${shot}-Winner, ${q.g} Gegnerfehler nach diesem Schlag${q.offComplete?` (davon ${q.f} Forced)`:''} und ${q.e} eigene ${shot}-Fehler. Nur erfasste Punktenden${form.comparable?', gleiche eingeschätzte Gegnerstufe und Spielformat':', Gegnerkontext nicht vollständig vergleichbar'}.`;if(q.net>=3&&(q.w+(q.offComplete?q.f:0))>=5)return {value:12,text:label+' Dieses Werkzeug passt als Option, wenn die Spielsituation es zulässt.',shot};if(q.net<=-3&&q.e>=5)return {value:-22,text:label+' Dieses Muster nur kontrolliert testen; kein zusätzliches Risiko erzwingen.',shot};}
+ if(s.topic==='rally'&&form.long?.n>=10&&form.ms.length>=2){const q=form.long,r=q.w/q.n;return {value:r>=.6?12:r<=.4?-22:0,text:`Eigene jüngere Matches: ${q.w}/${q.n} Punkte mit 7+ eigenen Schlägen gewonnen. ${r<=.4?'Nicht gezielt verlängern, wenn du selbst zuerst Fehler machst.':'Geduld bleibt eine Option; nicht auf eine feste Schlagzahl spielen.'}`};}
+ if(s.topic==='depth'&&form.deep?.n>=10&&form.ms.length>=2&&form.deep.w/form.deep.n>=.65)return {value:10,text:`${form.deep.w}/${form.deep.n} deiner bekannten punktbringenden Platzierungen lagen tief. Häufiges Muster, keine allgemeine Erfolgsquote.`};
+ return {value:0,text:'Eigene Eignung für dieses Muster ist noch nicht ausreichend belegt. Im Match vorsichtig testen.'};
+}
+function v665TriggerFamily(s){return s.origin==='own'&&(['depth','width','patience'].includes(s.topic)||s.topic.startsWith('own-')&&s.kind==='chance');}
+function v665Overlap(a,b){return a.topic===b.topic||v665TriggerFamily(a)&&v665TriggerFamily(b);}
+function v665Distinct(xs){const out=[];for(const s of xs){const i=out.findIndex(a=>v665Overlap(a,s));if(i<0){out.push({...s});continue;}const a=out[i];if(a.evidence!==s.evidence&&!a.evidence.includes(s.evidence)){a.evidence+=(s.old&&!a.old?' Älterer Befund (erneut prüfen): ':' Weitere Beobachtung (kann dieselben Punkte betreffen): ')+s.evidence;}}return out;}
+function v665Model(o,p=player()){ 
+ const own=v665Own(o,p),foreign=v665Foreign(o),recent=ms=>ms.filter(m=>v665Recent(v665Date(m))),older=ms=>ms.filter(m=>!v665Recent(v665Date(m))),form=v665Form(p,o);
+ const all=[...v665Manual(o),...v665StatSignals(o,recent(foreign),'foreign'),...v665StatSignals(o,recent(own),'own'),...v665StatSignals(o,older(foreign),'foreign',true),...v665StatSignals(o,older(own),'own',true)];
+ const current=all.filter(s=>!s.old);for(const s of all){s.conflict=current.some(x=>x!==s&&x.topic===s.topic&&x.kind!==s.kind);s.fit=s.kind==='chance'?v665Fit(s,o,p,form):{value:0,text:''};s.rank=s.score+s.fit.value-(s.conflict?30:0);}
+ const unique=xs=>{const seen=new Set();return xs.filter(x=>{if(seen.has(x.topic))return false;seen.add(x.topic);return true;});};const sorted=xs=>xs.slice().sort((a,b)=>b.rank-a.rank);
+ const chances=v665Distinct(sorted(current.filter(s=>s.kind==='chance'))),strengths=unique(sorted(current.filter(s=>s.kind==='strength'))),tests=unique(sorted(all.filter(s=>s.old||s.conflict||s.confidence==='Erste Tendenz'||s.confidence==='Erste Beobachtung')));
+ const eligible=chances.filter(s=>!s.conflict&&s.fit.value>-20&&s.topic!=='mental');
+ const fallback=i=>({...opponentPlanFallback(i),origin:'generic',fit:{value:0,text:''},confidence:'Neutraler Testplan',rank:0});
+ const a=eligible[0]||fallback(0),b=eligible.find(s=>!v665Overlap(a,s)&&!(['depth','width','patience','rally','rally-short'].includes(s.topic)&&['depth','width','patience','rally','rally-short'].includes(a.topic)))||fallback(['probe-depth','depth','width','patience','rally','rally-short'].includes(a.topic)?1:0),c=fallback(2);
+ const ownFindings=v665Distinct(sorted(all.filter(s=>s.origin==='own'&&s.kind==='chance'))).slice(0,3);if(strengths.some(s=>s.topic==='own-stability')){c.tactic='Über Höhe und Tiefe durch die Mitte stabilisieren. Wenn du wieder sicher stehst, kurze Bälle gezielt angreifen. Die offensive Spielweise nicht aufgeben.';}
+ return {o,p,own,foreign,form,chances,strengths,tests,ownFindings,plans:[a,b,c],all};
+}
+function v665Status(s){return s.old?'Erneut überprüfen':s.conflict?'Unterschiedliche Hinweise – testen':s.confidence||'Testplan';}
+function v665Evidence(s){return `<details class="v665-evidence"><summary>Warum diese Empfehlung?</summary><p>${esc(s.evidence||'Allgemeiner taktischer Starttest, keine belegte Schwäche.')}</p>${s.fit?.text?`<p><b>Dein Spiel:</b> ${esc(s.fit.text)}</p>`:''}${s.conflict?'<p>Zum selben Bereich liegen auch positive Hinweise auf die Gegnerstärke vor. Keine feste Schwäche annehmen.</p>':''}</details>`;}
+function v665SignalHtml(s,mode){return `<section class="card v665-card"><div class="v66-kicker">${esc(v665Status(s))} · ${esc(s.categoryLabel||({'own-stability':'Eigene Stabilität','own-errors':'Eigenes Spiel','pressure':'Gegnerischer Druck',patience:'Geduld'}[s.topic])||opponentPlanCategory(s))}</div><h3>${esc(s.title)}</h3><p>${esc(s.tactic||'Im Match gezielt beobachten.')}</p>${v665Evidence(s)}${mode==='check'?'<p class="v66-note">Im aktuellen Match neu überprüfen. Nicht als gesichertes Merkmal behandeln.</p>':''}</section>`;}
+function v665Diagram(s,o){let topic=s.topic,side=null;if(topic==='fh'||topic==='bh'){if(!['Rechts','Links'].includes(o.hand))return '';side=(topic==='fh')===(o.hand==='Rechts')?'left':'right';}if(!side&&!['depth','width','patience','rally','probe-depth','probe-reset','probe-sides'].includes(topic))return '';const zones=side?[side==='left'?[94,18,37,35]:[149,18,37,35]]:topic==='width'||topic==='probe-sides'?[[94,18,26,70],[160,18,26,70]]:topic==='probe-reset'?[[122,18,36,35]]:[[94,18,92,35]];return `<figure class="v665-court"><svg viewBox="0 0 280 230" role="img" aria-label="Schematisches Zielfeld, Gegner oben, eigener Spieler unten"><rect x="80" y="12" width="120" height="200" rx="3" fill="#396f55" stroke="#e8f4ec" stroke-width="1.5"/><path d="M92 12V212 M188 12V212 M80 112H200 M92 60H188 M92 164H188 M140 60V164" fill="none" stroke="#edf5ef" stroke-width="1.3"/>${zones.map(z=>`<rect x="${z[0]}" y="${z[1]}" width="${z[2]}" height="${z[3]}" rx="3" fill="#f5d477" fill-opacity=".42" stroke="#f5d477" stroke-width="2" stroke-dasharray="5 3"/>`).join('')}<text x="140" y="8" text-anchor="middle" fill="currentColor" font-size="10">Gegner</text><text x="140" y="226" text-anchor="middle" fill="currentColor" font-size="11">Du</text></svg><figcaption>${side?`${topic==='fh'?'Vorhand':'Rückhand'} des ${o.hand==='Links'?'links':'rechts'}händigen Gegenübers`:'Mögliche sichere Zielzone'} · schematisch, keine erfasste Flugbahn.</figcaption></figure>`;}
+function v665PlanTitle(s,i){if(i===2)return 'Zurück zu Höhe, Tiefe und Sicherheit.';if(s.origin==='generic')return s.topic==='probe-sides'?'Beide Seiten mit sicheren Bällen testen.':'Mit Tiefe beginnen und beobachten.';const short={depth:'Spiele mit guter Länge.',width:'Öffne das Feld kontrolliert über die Breite.',patience:'Spiele einen sicheren Ball mehr.',rally:'Baue geduldig auf und nutze kurze Bälle.', 'rally-short':'Bereite Return und ersten Aufbau-Schlag vor.'};return short[s.topic]||opponentPlanTitle(s);}
+function v665PlanAction(s){let act=s.tactic||'';if(s.fit?.shot&&s.fit.value>0&&['fh','bh'].includes(s.topic))act+=` Wenn sich die passende Cross-Situation ergibt, kann deine ${s.fit.shot} dafür ein Werkzeug sein.`;return act;}
+function v665PlanHtml(s,i,o){const label=['Plan A · Grundmuster','Plan B · Alternative','Plan C · Stabilisieren'][i];const act=v665PlanAction(s);return `<section id="v665-plan-${i}" class="card v665-card v665-plan"><div class="v66-kicker">${label} · ${esc(v665Status(s))}</div><h3>${esc(v665PlanTitle(s,i))}</h3><p>${esc(act)}</p>${v665Diagram(s,o)}<p class="v665-switch"><b>${i===2?'Zurück zu A/B':'Wechseln, wenn'}:</b> ${esc(i===2?'Sobald du wieder sicher aufbauen kannst.':(s.switchWhen||'Wenn das Muster wiederholt keine gute Antwort bringt oder du selbst unnötige Fehler machst.'))}</p>${v665Evidence(s)}</section>`;}
+function v665Saved(o,p){const a=Array.isArray(o.dnaMatchPlans)?o.dnaMatchPlans:[];return p?a.filter(x=>x.playerId===p.id).sort((a,b)=>b.savedAt-a.savedAt)[0]||null:null;}
+function v665Used(s){return [...(state.matches||[]),...(state.matchArchive||[])].some(m=>m.dnaMatchPlan?.id===s.id);}
+function v665Pending(o,p){const s=v665Saved(o,p);return s&&v665Recent(s.savedAt)&&!v665Used(s)?s:null;}
+function v665Snapshot(model){const {o,p}=model;return {id:'plan_'+id(),playerId:p.id,opponentId:o.id,savedAt:Date.now(),plans:model.plans.map((s,i)=>({topic:s.topic,title:v665PlanTitle(s,i),tactic:v665PlanAction(s),metric:s.metric||null,origin:s.origin,confidence:v665Status(s),evidence:s.evidence||'',fit:s.fit?.text||''})),version:1};}
+function v665Discard(oid){if(!v665Access())return;const o=opponentById(oid),p=player();if(!o||!p)return;o.dnaMatchPlans=(Array.isArray(o.dnaMatchPlans)?o.dnaMatchPlans:[]).filter(a=>a.playerId!==p.id);save();opponentMatchPlan(oid);}
+function v665SavePlan(oid){if(!v665Access())return;const o=opponentById(oid),p=player();if(!o||!p)return;const x=v665Snapshot(v665Model(o,p));o.dnaMatchPlans=[...(Array.isArray(o.dnaMatchPlans)?o.dnaMatchPlans:[]).filter(a=>a.playerId!==p.id),x];save();toast('Matchplan für die nächste Begegnung gespeichert.');opponentMatchPlan(oid);}
+function v665Attach(m,o,p){if(!hasProductAccess('opponent')||!m||isScoutMatch(m)||!o||!p||m.playerId!==p.id||m.opponentId!==o.id)return;const x=v665Pending(o,p);if(x&&x.savedAt<=m.createdAt)m.dnaMatchPlan=JSON.parse(JSON.stringify(x));}
+function v665VerifyMetric(m,s){
+ const p=(m.points||[]).filter(x=>['player','opponent'].includes(x.winner)),w=p.filter(x=>x.winner==='player'),err=w.filter(x=>x.kind==='error'),non=err.filter(x=>x.shot!=='Doppelfehler'),f=non.filter(x=>x.errorPressure==='forced'),k=s.metric;let a=[],n=0,label='',threshold=0,min=5,coverage=true;if(!k)return null;
+ if(k==='df'){if(p.length<5)return null;const n=err.filter(x=>x.shot==='Doppelfehler').length;return `${n} erfasste gegnerische Doppelfehler bei ${p.length} erfassten Matchpunkten (keine Aufschlagfehlerquote). ${n?'Das Ereignis trat auf.':'In den erfassten Punkten nicht beobachtet.'}`;}
+ if(k==='oppUE'){a=err;if(a.length<5||a.some(x=>!['forced','unforced'].includes(x.errorPressure)))return null;n=non.filter(x=>x.errorPressure==='unforced').length;label='als Unforced erfasste Gegnerfehler ohne Doppelfehler';threshold=.45;}
+ else if(['deep','wide','forcedDeep','forcedWide'].includes(k)){if(k.startsWith('forced')&&non.some(x=>!['forced','unforced'].includes(x.errorPressure)))return null;const eligible=(k.startsWith('forced')?f:non);a=eligible.filter(v665KnownCourt);coverage=a.length>=eligible.length*.8;const deep=k.toLowerCase().endsWith('deep');n=a.filter(x=>deep?x.court>=6:x.court%3!==1).length;label=deep?'tiefe Platzierungen vor den ausgewerteten Gegnerfehlern':'äußere Platzierungen vor den ausgewerteten Gegnerfehlern';threshold=deep?.6:.7;}
+ else if(k.startsWith('trigger:')||k.startsWith('forcedShot:')){if(k.startsWith('forcedShot:')&&non.some(x=>!['forced','unforced'].includes(x.errorPressure)))return null;a=k.startsWith('forcedShot:')?f:non;coverage=a.every(x=>x.shot&&x.shot!=='ns'&&x.shot!=='Sonstiges');n=a.filter(x=>x.shot===k.split(':')[1]).length;label=`Gegnerfehler nach eigenem Schlag (${k.split(':')[1]})`;threshold=.4;}
+ else if(k==='rally'||k==='short'){a=p.filter(x=>x.rally===(k==='rally'?'7+':'2–3'));coverage=p.filter(x=>['1','2–3','4–6','7+'].includes(x.rally)).length>=p.filter(x=>x.shot!=='Doppelfehler').length*.8;n=a.filter(x=>x.winner==='player').length;label='Punktgewinne in dieser Ballwechsellänge';threshold=k==='rally'?.6:.65;min=0;}
+ else if(k.startsWith('oppWinner:')){a=p.filter(x=>x.kind==='winner'&&x.winner==='opponent');n=a.filter(x=>x.shot===k.split(':')[1]).length;label=`direkte Gegner-Winner über ${k.split(':')[1]}`;threshold=.45;}
+ else return null;if(a.length<5)return null;const enough=coverage&&v665Usable(m)&&a.length>=10&&p.every(x=>['winner','error'].includes(x.kind)),hit=n>=min&&n/a.length>=threshold;return `${n} von ${a.length} · ${label}. ${enough?(hit?'Das erwartete Punktmuster trat erneut auf.':'Das erwartete Muster zeigte sich nicht in gleicher Ausprägung.'):'Nur eine Teilbeobachtung; keine belastbare Bestätigung.'} Kein Nachweis der Planumsetzung.`;
+}
+const V665_FEEDBACK=[['worked','Hat funktioniert'],['failed','Hat nicht funktioniert'],['untested','Nicht getestet']];
+function v665Feedback(mid,index,value){if(!v665Access())return;const m=visiblePlayerMatches().find(x=>x.id===mid);if(!m?.finished||!m.dnaMatchPlan||!Number.isInteger(index)||index<0||index>=3||!V665_FEEDBACK.some(x=>x[0]===value))return;const f=m.dnaMatchPlan.feedback||(m.dnaMatchPlan.feedback={});if(f[index]===value)delete f[index];else f[index]=value;save();v665Review(mid);}
+function v665FeedbackHtml(m,i){const value=m.dnaMatchPlan?.feedback?.[i];return `<details class="v665-evidence" ${value?'open':''}><summary>Dein Eindruck · freiwillig</summary><div class="v665-feedback">${V665_FEEDBACK.map(([k,label])=>`<button class="${value===k?'selected':''}" aria-pressed="${value===k}" onclick="v665Feedback(${v665Arg(m.id)},${i},'${k}')">${label}</button>`).join('')}</div><p class="v66-note">Persönliche Einschätzung, kein statistischer Beleg. Erneut antippen zum Entfernen.</p></details>`;}
+function v665ReviewHtml(m){const snap=m.dnaMatchPlan;if(!snap||!Array.isArray(snap.plans))return '';return `<div class="card v665-card"><div class="v66-kicker">MATCHPLAN · RÜCKBLICK</div><h3>Was zeigte sich im Match?</h3><p class="v66-note">Gespeichert am ${esc(formatScoutDate(snap.savedAt))}. ${esc(analysisResultText(m))} · ${m.points?.length||0} erfasste Punkte. Punktdaten belegen nicht, ob du den Plan umgesetzt hast.</p>${snap.plans.slice(0,3).map((s,i)=>`<div class="v665-review"><b>Plan ${'ABC'[i]} · ${esc(s.title)}</b><p>${esc(v665VerifyMetric(m,s)||'Mit den vorhandenen Punktdaten nicht ausreichend überprüfbar. Im Gespräch oder durch Scouting überprüfen.')}</p>${s.evidence?`<details class="v665-evidence"><summary>Ursprünglicher Befund</summary><p>${esc(s.evidence)}</p></details>`:''}${v665FeedbackHtml(m,i)}</div>`).join('')}${!v665Usable(m)?'<p class="v66-note">Match unvollständig oder mit Erfassungslücken. Nur Teilbefunde.</p>':''}</div>`;}
+function v665Review(mid){if(!v665Access())return;const m=visiblePlayerMatches().find(x=>x.id===mid);if(!m?.dnaMatchPlan||!m.finished)return;const o=opponentById(m.opponentId);shell('Matchplan überprüfen',`<button class="analysis-back" onclick="openAnalysisForMatch(${v665Arg(mid)})">↩ ZUR MATCHANALYSE</button>${v665ReviewHtml(m)}${o?`<button class="primary" onclick="opponentProfile(${v665Arg(o.id)})">GEGNERPROFIL ÖFFNEN</button>`:''}`,'opponents');window.scrollTo(0,0);}
+function v665ReviewLink(m){return hasProductAccess('opponent')&&m?.finished&&m.dnaMatchPlan?`<button class="v66-open" onclick="v665Review(${v665Arg(m.id)})">Gespeicherten Matchplan überprüfen ›</button>`:'';}
+function opponentMatchPlan(oid){return v665Question(oid,'plan');}
+function v665Question(oid,key){if(!v665Access())return;const o=opponentById(oid);if(!o)return opponents();const model=v665Model(o),arg=v665Arg(oid),q=V665_QUESTIONS.find(x=>x[0]===key);if(!q)return opponentProfile(oid);let html='';if(key==='plan'){const saved=v665Pending(o,model.p);html=`<div class="card v665-card"><div class="v66-kicker">DNA MATCHUP</div><h2>So spielst du gegen ${esc(o.name)}</h2><p>${model.p?'Für '+esc(model.p.name):'Kein Spielerprofil gewählt'} · Taktische Vorschläge, keine Garantie. ${model.form.ms.length} jüngere eigene Matches als Zusatzinformation.</p><div class="v665-quickplan">${model.plans.map((a,i)=>`<button onclick="document.getElementById('v665-plan-${i}').scrollIntoView({block:'start'})"><b>${'ABC'[i]}</b><span>${esc(v665PlanTitle(a,i))}</span></button>`).join('')}</div>${model.p?`<button class="primary" onclick="v665SavePlan(${arg})">${saved?'MATCHPLAN AKTUALISIEREN':'FÜR DIE NÄCHSTE BEGEGNUNG SPEICHERN'}</button>${saved?`<p class="v66-note">Gespeichert: ${esc(formatScoutDate(saved.savedAt))}. Wird dem nächsten neu angelegten Match zugeordnet.</p><details class="v665-evidence"><summary>Gespeicherten Plan ansehen</summary>${saved.plans.map((a,i)=>`<p><b>Plan ${'ABC'[i]}:</b> ${esc(a.title)}<br>${esc(a.tactic)}</p>`).join('')}<button onclick="v665Discard(${arg})">Vormerkung entfernen</button></details>`:''}`:''}</div>${model.plans.map((s,i)=>v665PlanHtml(s,i,o)).join('')}`;}
+ else{const rows=key==='chance'?model.chances:key==='strength'?model.strengths:key==='own'?model.ownFindings:model.tests;html=rows.slice(0,3).map(s=>v665SignalHtml(s,key)).join('')||'<div class="card v665-card"><h3>Noch kein ausreichend belegter Befund.</h3><p>Beobachte das Spiel oder erfasse weitere Matches. Ohne geeignete Daten schlägt MatchDNA nur neutrale Testpläne vor.</p></div>';if(key==='check'&&rows.length>3)html+=`<details class="card v665-card"><summary>Weitere Hinweise überprüfen (${rows.length-3})</summary>${rows.slice(3).map(s=>v665SignalHtml(s,key)).join('')}</details>`;if(key==='own'){const last=model.own.slice().sort((a,b)=>v665Date(b)-v665Date(a)).find(m=>m.dnaMatchPlan);if(last)html+=`<button class="v66-open" onclick="v665Review(${v665Arg(last.id)})">Letzten Matchplan überprüfen ›</button>`;}}
+ shell(q[1],`<button class="analysis-back" onclick="opponentProfile(${arg})">↩ ZUM GEGNERPROFIL</button>${html}<button class="v66-open" onclick="v665Expert(${arg})">Alle Gegnerdaten & Beobachtungen ›</button>`,'opponents');window.scrollTo(0,0);
+}
+function opponentProfile(oid){if(!v665Access())return;const o=opponentById(oid);if(!o)return opponents();normalizeOpponentObject(o);const m=v665Model(o),arg=v665Arg(oid),saved=v665Pending(o,m.p),s=m.plans[0],last=m.own.slice().sort((a,b)=>v665Date(b)-v665Date(a)).find(x=>x.dnaMatchPlan),old=v665Saved(o,m.p);shell(o.name,`<button class="analysis-back" onclick="opponents()">↩ ZUR GEGNERLISTE</button><div class="card v665-card"><div class="v66-kicker">MATCHDNA · GEGNERPROFIL</div><h2>${esc(o.name)}</h2><p>${esc(opponentDisplayMeta(o))} · Matchplan für ${esc(m.p?.name||'kein aktives Profil')}</p><p class="v66-note">${m.own.length} eigene geeignete Begegnung(en) · ${m.foreign.length} geeignete Fremdmatches · ${(o.observations||[]).length} Beobachtung(en). Aktuelle Hinweise: letzte ${V665_DAYS} Tage.</p><div class="v665-summary"><div class="v66-kicker">TAKTISCHE AUSGANGSLAGE</div><h3>${esc(v665PlanTitle(s,0))}</h3><p class="v66-note">${esc(v665Status(s))}</p>${saved?'<p class="v66-note">Matchplan für die nächste Begegnung gespeichert.</p>':old&&!v665Used(old)?'<p class="v66-note">Gespeicherter Plan ist älter. Bitte vor dem Match neu prüfen.</p>':''}<button class="primary" onclick="opponentMatchPlan(${arg})">MEIN MATCHPLAN</button></div>${m.chances[0]&&m.chances[0].topic!==s.topic?`<p><b>Deine Chance:</b> ${esc(m.chances[0].title)}</p>`:''}${m.strengths[0]?`<p><b>Darauf achten:</b> ${esc(m.strengths[0].title)}</p>`:''}</div><div class="card v665-card"><h2>Was möchtest du wissen?</h2>${V665_QUESTIONS.map(([key,title,desc],i)=>`<button class="v665-question" onclick="v665Question(${arg},'${key}')"><span class="v665-no">0${i+1}</span><span><b>${esc(title)}</b><small>${esc(desc)}</small></span><i>›</i></button>`).join('')}</div>${last?`<div class="card v665-card"><button class="v66-open" onclick="v665Review(${v665Arg(last.id)})">Letzten gespeicherten Matchplan überprüfen ›</button></div>`:''}<div class="card v665-card"><div class="v66-kicker">SCOUTING</div><div class="scout-actions"><button class="primary" onclick="newScoutObservation(${arg})">＋ BEOBACHTUNG</button><button class="primary" onclick="newScoutMatch(${arg})">MATCH BEOBACHTEN</button></div><button class="v66-open" onclick="v665Expert(${arg})">Alle Gegnerdaten & Beobachtungen · Expertenansicht ›</button></div>`,'opponents');window.scrollTo(0,0);}
+function v665Expert(oid){if(!v665Access())return;opponentProfileLegacy(oid);}
 
 (function boot(){installTechnicalErrorCapture();applyAppearance();ensureOpponentDatabase();const m=match();if(m)point();else if(player())home();else settings();maybeShowAppSplash()})();
 </script></body></html>
