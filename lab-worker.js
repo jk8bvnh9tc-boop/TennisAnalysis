@@ -1,6 +1,6 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}66.6`;
+const cacheName = `${cachePrefix}67.0`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'matchdna.html', 'reactiondna.html',
   'athletik/', 'athletik/index.html',
@@ -35,7 +35,12 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request, {cache: 'no-cache'});
-        if (response.ok) return response;
+        if (response.ok) {
+          // Refresh the installed page after a successful online navigation.
+          // A storage failure must never block the online response.
+          try { const cache = await caches.open(cacheName); await cache.put(url.href, response.clone()); } catch {}
+          return response;
+        }
       } catch {
         // Fall back to the installed copy when offline.
       }
