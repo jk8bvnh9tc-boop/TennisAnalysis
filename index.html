@@ -14,11 +14,34 @@
   <link rel="manifest" href="manifest.webmanifest?v=64">
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
+
+  <style>
+    /* V68.2.1: home-only settings dialog; shared theme remains unchanged. */
+    html[data-lab-module=home] .lab-intro-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;min-height:44px}
+    html[data-lab-module=home] .lab-intro-top .sport{margin:0}
+    html[data-lab-module=home] .lab-gear,html[data-lab-module=home] .lab-dialog-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--lab-line);border-radius:13px;background:var(--lab-card);color:var(--lab-accenttext);cursor:pointer;touch-action:manipulation;box-shadow:none}
+    html[data-lab-module=home] .lab-gear svg,html[data-lab-module=home] .lab-dialog-close svg{width:24px;height:24px;display:block}
+    html[data-lab-module=home] #appearance-settings{position:fixed;inset:0;width:calc(100% - 24px);max-width:480px;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--lab-line);border-radius:20px;background:var(--lab-card);color:var(--lab-ink);box-shadow:0 18px 70px #0005;text-align:left}
+    html[data-lab-module=home] #appearance-settings:not([open]){display:none}
+    html[data-lab-module=home] #appearance-settings::backdrop{background:rgba(0,0,0,.52)}
+    html[data-lab-module=home] .lab-dialog-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--lab-card);border-bottom:1px solid var(--lab-line)}
+    html[data-lab-module=home] .lab-dialog-header h2{margin:0;color:var(--lab-ink);font-size:22px;letter-spacing:-.03em}
+    html[data-lab-module=home] .lab-dialog-content{padding:0 16px 16px}
+    html[data-lab-module=home] .lab-dialog-content h3{margin:16px 0 0;color:var(--lab-ink);font-size:17px}
+    html[data-lab-module=home] .lab-appearance-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    html[data-lab-module=home] .lab-legal{margin-top:16px;padding-top:1px;border-top:1px solid var(--lab-line)}
+    html[data-lab-module=home] .lab-legal details{margin:0;padding:0}
+    html[data-lab-module=home] .lab-legal details:first-of-type{margin-top:8px}
+    html[data-lab-module=home] .lab-legal details > summary::after{content:'⌄'}
+    html[data-lab-module=home] .lab-legal details[open] > summary::after{content:'⌃'}
+    html[data-lab-module=home] .lab-dialog-version{margin:14px 0 0;color:var(--lab-muted);font-size:11px;text-align:center}
+    html[data-lab-module=home] body:has(#appearance-settings[open]){overflow:hidden}
+  </style>
 </head>
 <body>
   <main class="lab">
     <header class="intro">
-      <p class="sport">Tennis</p>
+      <div class="lab-intro-top"><p class="sport">Tennis</p><button class="lab-gear" id="lab-open-settings" type="button" aria-label="Einstellungen" title="Einstellungen" aria-haspopup="dialog" aria-controls="appearance-settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <h1>MBS Sports Lab</h1>
       <p>Matches auswerten, Reaktion trainieren und Fortschritte in der Athletik messen.</p>
     </header>
@@ -39,9 +62,27 @@
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </nav>
-    <details class="lab-settings" id="appearance-settings"><summary>⚙ Einstellungen <span id="lab-theme-current">System</span></summary><h2 style="font-size:18px;margin:12px 0 0">Erscheinungsbild</h2><p class="lab-setting-copy">Eine Auswahl für MBS Sports Lab, MatchDNA, ReactionDNA und AthletikDNA.</p><div class="lab-theme-grid" role="group" aria-label="Design auswählen"><button type="button" class="lab-theme-choice" data-lab-choice="system" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#eef5f0"></i><i style="background:#315b43"></i><i style="background:#141d19"></i></span><span class="lab-choice-label">System</span><span class="lab-choice-note">Geräteeinstellung</span></button><button type="button" class="lab-theme-choice" data-lab-choice="dark" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#111613"></i><i style="background:#26382d"></i><i style="background:#cff477"></i></span><span class="lab-choice-label">Dark Mode</span><span class="lab-choice-note">Dunkel & kontrastreich</span></button><button type="button" class="lab-theme-choice" data-lab-choice="australianopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#00365c"></i><i style="background:#0091d2"></i><i style="background:#55d6f5"></i></span><span class="lab-choice-label">Australian Open</span><span class="lab-choice-note">Ozeanblau & Cyan</span></button><button type="button" class="lab-theme-choice" data-lab-choice="rolandgarros" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#733a23"></i><i style="background:#bc6039"></i><i style="background:#f3bf8f"></i></span><span class="lab-choice-label">Roland Garros</span><span class="lab-choice-note">Sandplatz & Terrakotta</span></button><button type="button" class="lab-theme-choice" data-lab-choice="wimbledon" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#174f38"></i><i style="background:#593a78"></i><i style="background:#e3d6f3"></i></span><span class="lab-choice-label">Wimbledon</span><span class="lab-choice-note">Rasengrün & Violett</span></button><button type="button" class="lab-theme-choice" data-lab-choice="usopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#063866"></i><i style="background:#1676b9"></i><i style="background:#ffd400"></i></span><span class="lab-choice-label">US Open</span><span class="lab-choice-note">Blau & Gelb</span></button></div><p id="lab-theme-notice" role="status" aria-live="polite"></p></details>
-    <details class="lab-settings lab-legal"><summary>App &amp; Rechtliches</summary><details><summary>Datenschutz</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Impressum</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Support &amp; Kontakt</summary><p>Die Support- und Kontaktdaten werden vor der externen Veröffentlichung ergänzt.</p></details></details>
-    <p class="lab-footer">MBS Sports Lab · V68.2 · Grand Slam Edition</p>
+    <dialog class="lab-settings" id="appearance-settings" aria-labelledby="lab-settings-title"><div class="lab-dialog-header"><h2 id="lab-settings-title">Einstellungen</h2><button class="lab-dialog-close" id="lab-close-settings" type="button" aria-label="Einstellungen schließen" title="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="lab-dialog-content"><div class="lab-appearance-heading"><h3>Erscheinungsbild</h3><span id="lab-theme-current">System</span></div><p class="lab-setting-copy">Eine Auswahl für MBS Sports Lab, MatchDNA, ReactionDNA und AthletikDNA.</p><div class="lab-theme-grid" role="group" aria-label="Design auswählen"><button type="button" class="lab-theme-choice" data-lab-choice="system" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#eef5f0"></i><i style="background:#315b43"></i><i style="background:#141d19"></i></span><span class="lab-choice-label">System</span><span class="lab-choice-note">Geräteeinstellung</span></button><button type="button" class="lab-theme-choice" data-lab-choice="dark" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#111613"></i><i style="background:#26382d"></i><i style="background:#cff477"></i></span><span class="lab-choice-label">Dark Mode</span><span class="lab-choice-note">Dunkel & kontrastreich</span></button><button type="button" class="lab-theme-choice" data-lab-choice="australianopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#00365c"></i><i style="background:#0091d2"></i><i style="background:#55d6f5"></i></span><span class="lab-choice-label">Australian Open</span><span class="lab-choice-note">Ozeanblau & Cyan</span></button><button type="button" class="lab-theme-choice" data-lab-choice="rolandgarros" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#733a23"></i><i style="background:#bc6039"></i><i style="background:#f3bf8f"></i></span><span class="lab-choice-label">Roland Garros</span><span class="lab-choice-note">Sandplatz & Terrakotta</span></button><button type="button" class="lab-theme-choice" data-lab-choice="wimbledon" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#174f38"></i><i style="background:#593a78"></i><i style="background:#e3d6f3"></i></span><span class="lab-choice-label">Wimbledon</span><span class="lab-choice-note">Rasengrün & Violett</span></button><button type="button" class="lab-theme-choice" data-lab-choice="usopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#063866"></i><i style="background:#1676b9"></i><i style="background:#ffd400"></i></span><span class="lab-choice-label">US Open</span><span class="lab-choice-note">Blau & Gelb</span></button></div><p id="lab-theme-notice" role="status" aria-live="polite"></p>
+    <section class="lab-legal" aria-labelledby="lab-legal-title"><h3 id="lab-legal-title">App &amp; Rechtliches</h3><details><summary>Datenschutz</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Impressum</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Support &amp; Kontakt</summary><p>Die Support- und Kontaktdaten werden vor der externen Veröffentlichung ergänzt.</p></details></section><p class="lab-dialog-version">MBS Sports Lab · V68.2.1 · Grand Slam Edition</p></div></dialog>
+    <p class="lab-footer">MBS Sports Lab · V68.2.1 · Grand Slam Edition</p>
   </main>
+  <script>
+    (() => {
+      const dialog = document.getElementById('appearance-settings');
+      const opener = document.getElementById('lab-open-settings');
+      const closer = document.getElementById('lab-close-settings');
+      opener.addEventListener('click', () => {
+        if (dialog.open) return;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        opener.setAttribute('aria-expanded', 'true');
+      });
+      closer.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => {
+        opener.setAttribute('aria-expanded', 'false');
+        opener.focus({preventScroll:true});
+      });
+    })();
+  </script>
 </body>
 </html>
