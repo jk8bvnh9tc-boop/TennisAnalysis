@@ -3334,10 +3334,10 @@ body.dark .v74-panel{--v74-up:#9ce3b3;--v74-down:#ffb58c}
 .v74-panel h2{color:var(--v74-text)!important;font-size:20px;line-height:1.2;font-weight:850;margin:0 0 12px;letter-spacing:-.025em;overflow-wrap:anywhere}
 .v74-panel h3{color:var(--v74-text)!important;font-size:17px;font-weight:800;line-height:1.25;margin:4px 0 7px;overflow-wrap:anywhere}
 .v74-panel p{font-size:13.5px;line-height:1.45;margin:6px 0;color:var(--v74-muted);overflow-wrap:anywhere}
-.v74-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
-.v74-context>div:first-child{flex:1;min-width:0}
-.v74-context h2{font-size:24px;margin:0 0 3px}
-.v74-context p{font-size:12px;margin:3px 0}
+.v741-context-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
+.v741-context-head>div:first-child{flex:1;min-width:0}
+.v741-context-head h2{font-size:24px;margin:0 0 3px}
+.v741-context-head p{font-size:12px;margin:3px 0}
 button.v74-filter{min-height:40px;width:auto;flex-shrink:0;max-width:45%;padding:8px 10px;margin:0;background:var(--v74-soft)!important;color:var(--v74-text)!important;border:1px solid var(--v74-line)!important;border-radius:8px;font-size:11.5px;font-weight:750;text-transform:none;letter-spacing:normal;box-shadow:none}
 .v74-meta{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 .v74-meta span{background:var(--v74-soft);border-radius:7px;padding:5px 8px;font-size:11.5px;font-weight:650;line-height:1.25;color:var(--v74-text)}
@@ -3390,7 +3390,30 @@ button.v74-area:last-child{border-bottom:0!important}
 .v74-measurements>div{background:var(--v74-soft);border-radius:6px;padding:6px 7px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .v74-measurements>div span,.v74-measurements>div small{font-size:10.5px;line-height:1.25;color:var(--v74-muted);overflow-wrap:anywhere}
 .v74-measurements>div strong{font-size:15px;color:var(--v74-text);font-variant-numeric:tabular-nums}
-@media(max-width:370px){.v74-panel{padding:11px}.v74-area-mark{flex-basis:27px;height:29px;font-size:18px}.v74-area-main strong{font-size:14px}.v74-area-right{gap:4px}.v74-area-right b{font-size:12px}.v74-h-value{font-size:25px}.v74-context h2{font-size:22px}}
+@media(max-width:370px){.v74-panel{padding:11px}.v74-area-mark{flex-basis:27px;height:29px;font-size:18px}.v74-area-main strong{font-size:14px}.v74-area-right{gap:4px}.v74-area-right b{font-size:12px}.v74-h-value{font-size:25px}.v741-context-head h2{font-size:22px}}
+
+/* V74.1 — transparent match populations, raw values and opponent context */
+.v74-context{--v74-tone:var(--v74-neutral)}
+.v741-level-summary{flex-basis:100%;font-size:11.5px!important;line-height:1.35;color:var(--v74-muted)!important;margin:0!important}
+.v741-match-list{display:flex;flex-direction:column;margin-top:3px}
+.v741-match-row{display:flex;align-items:center;gap:7px;border-top:1px solid var(--v74-line);padding:7px 0;font-size:12px}
+.v741-match-index{font-weight:850;font-size:10px;color:var(--v74-muted);flex:0 0 23px}
+.v741-match-row>div:nth-child(2){min-width:0;flex:1}
+.v741-match-row b,.v741-measure-row b{display:block;color:var(--v74-text);overflow-wrap:anywhere}
+.v741-match-row small,.v741-measure-row small,.v741-subgroup small{display:block;color:var(--v74-muted);font-size:10.5px;line-height:1.3;overflow-wrap:anywhere}
+.v741-match-level{flex:0 0 39%;text-align:right;font-size:11px}
+.v741-context-copy{font-size:12.5px!important;line-height:1.4;color:var(--v74-text)!important}
+.v741-subgroups{border-top:1px solid var(--v74-line);padding:8px 0;margin-top:6px;color:var(--v74-muted);font-size:12px}
+.v741-subgroups summary{cursor:pointer;font-weight:750;color:var(--v74-text);padding:3px 0}
+.v741-measurements{display:flex;flex-direction:column;gap:4px;margin:9px 0}
+.v741-measure-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:var(--v74-soft);border-radius:7px;font-size:12px}
+.v741-measure-row>span:first-child{min-width:0;flex:1}
+.v741-measure-row>span:last-child{text-align:right;flex-shrink:0}
+.v741-measure-row strong{display:block;font-size:16px;color:var(--v74-text);font-variant-numeric:tabular-nums}
+.v741-subgroup{background:var(--v74-soft);padding:8px;margin:5px 0;border-radius:7px}
+.v741-subgroup strong{font-size:16px;color:var(--v74-text);display:block;margin:4px 0}
+.v741-subgroup b{color:var(--v74-text)}
+.v741-subgroup p{font-size:11px;margin:3px 0}
 
 /* V71: one tap records shot and valid own stroke count. */
 .v71-rally-matrix{display:grid;grid-template-columns:minmax(39px,1.08fr) repeat(var(--rally-cols),minmax(0,1fr));gap:4px;align-items:stretch}
@@ -3410,7 +3433,7 @@ button.v74-area:last-child{border-bottom:0!important}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V74.0';
+const APP_VERSION='Beta 1.0 · V74.1';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -4908,10 +4931,10 @@ function developmentFocusSetup(){
 }
 
 function showDevelopmentMatches(){
-  const visible=analysisSort(visiblePlayerMatches().filter(m=>m.finished&&(m.points||[]).length)),ctx=v663Context(devRecentMatches()),selected=new Set(developmentSelectionConfig()?.manual?effectiveDevelopmentIds():(ctx.comparable.length?ctx.comparable:ctx.allComparable).map(m=>m.id));
+  const visible=analysisSort(visiblePlayerMatches().filter(m=>m.finished&&(m.points||[]).length)),ctx=v741Context(),selected=new Set(developmentSelectionConfig()?.manual?effectiveDevelopmentIds():ctx.selected.map(m=>m.id));
   const archivedSelected=[...selected].filter(id=>!visible.some(m=>m.id===id)&&archivedPlayerMatches().some(m=>m.id===id));
   const e=document.createElement('div');e.className='modal';
-  e.innerHTML=`<div class="modalbox"><div class="plan-head"><div><div class="plan-title">Analysierte Matches</div><div class="plan-copy">Wähle bis zu 6 Matches. Automatisch sucht MatchDNA bis zu 6 passende Matches derselben Gegnerstufe. Aufschlagquoten können separat verglichen werden.</div></div><button style="min-width:42px;min-height:42px;padding:8px" onclick="this.closest('.modal').remove()">×</button></div>
+  e.innerHTML=`<div class="modalbox"><div class="plan-head"><div><div class="plan-title">Analysierte Matches</div><div class="plan-copy">Wähle bis zu 6 Matches. Automatisch werden die letzten sechs Matches gewählt. Unterschiedliche Gegnerstufen bleiben sichtbar; die Bewertung berücksichtigt den Kontext.</div></div><button style="min-width:42px;min-height:42px;padding:8px" onclick="this.closest('.modal').remove()">×</button></div>
     <div style="margin-top:10px">${visible.length?visible.map(m=>`<label class="dev-select-row"><input type="checkbox" class="dev-match-check" value="${m.id}" ${selected.has(m.id)?'checked':''} onchange="limitDevelopmentChecks(this)"><div><div class="dev-select-name">${outcomeChip(m)}${esc(m.opponent)} · ${esc(analysisResultText(m))}</div><div class="dev-select-meta">${formatMatchDate(m)} · ${esc(m.type||'Spielart nicht angegeben')}${m.playerClass?' · '+esc(m.playerClass):''}${m.retirement?' · Aufgabe':''} · ${esc(v664Label(v664Level(m)))}</div></div></label>`).join(''):'<div class="pressure-empty">Keine sichtbaren Matches vorhanden.</div>'}</div>
     ${archivedSelected.length?`<div class="archive-note">${archivedSelected.length} zuvor ausgewählte${archivedSelected.length===1?'s':''} und aus der Matchliste gelöschte${archivedSelected.length===1?'s':''} Match${archivedSelected.length===1?'':'es'} wird aktuell intern weiter berücksichtigt. Wenn du jetzt eine neue Auswahl speicherst, fällt es aus der Entwicklungs-Auswahl.</div>`:''}
     <div class="dev-select-actions"><button onclick="resetDevelopmentSelection()">AUTOMATISCH</button><button class="primary" onclick="saveDevelopmentSelection()">AUSWAHL SPEICHERN</button></div></div>`;
@@ -11601,9 +11624,83 @@ function v74MetricValue(m,key){
  }
  return v663Metric(key,m);
 }
+// V74.1 — all selected matches remain visible; context qualifies the interpretation, not the sample.
+function v741Context(matches=devRecentMatches()){
+ const selected=v664Sort(matches||[]),valid=selected.filter(v663ValidMatch);
+ return {selected,valid,latest:valid.at(-1),manual:!!developmentSelectionConfig()?.manual,
+   comparable:valid,allComparable:valid,excluded:selected.length-valid.length,unknownCount:valid.filter(m=>v664Level(m)===null).length,levels:new Set(valid.map(v664Level)).size,formats:new Set(valid.map(v663Format)).size};
+}
+function v741Exclusion(m){
+ if(!m.finished&&m.status!=='beendet')return 'Nicht regulär beendet';
+ if(m.retirement||m.status==='Aufgabe')return 'Aufgabe';
+ if(m.captureGaps?.length||m.pauseSnapshots?.length)return 'Erfassungslücke';
+ if(!matchTimestamp(m))return 'Datum fehlt';
+ const d=v66Counts(m);
+ if(d.invalid)return 'Ungültige Punktdaten';
+ if(d.n<5)return 'Weniger als fünf erfasste Punkte';
+ return '';
+}
+function v741LevelSummary(rows){
+ const levels=rows.map(x=>v664Level(x.m||x));
+ return [...V664_LEVELS.map(([n,label])=>({n,label})),{n:null,label:'Nicht eingeschätzt'}].map(({n,label})=>({n,label,count:levels.filter(x=>x===n).length})).filter(x=>x.count).map(x=>x.count+'× '+x.label).join(' · ');
+}
+// Compare ordinal distributions only. No numerical correction or assumption about equal distances.
+function v741Shift(a,b){
+ if(!a.length||!b.length)return 'none';
+ const x=a.map(z=>v664Level(z.m||z)),y=b.map(z=>v664Level(z.m||z));
+ if([...x,...y].some(z=>z===null))return 'unknown';
+ const deltas=[-1,0,1,2].map(k=>y.filter(v=>v>=k).length/y.length-x.filter(v=>v>=k).length/x.length);
+ const positive=deltas.some(d=>d>1e-8),negative=deltas.some(d=>d< -1e-8);
+ return positive&&negative?'mixed':positive?'stronger':negative?'weaker':'same';
+}
+function v741ShiftLabel(shift){return {none:'Noch kein Gegnervergleich',unknown:'Gegnerstärke teilweise unbekannt',mixed:'Gegnermix verändert sich nicht eindeutig',stronger:'Neuere Gegner tendenziell stärker eingeschätzt',weaker:'Neuere Gegner tendenziell schwächer eingeschätzt',same:'Gegnerstufen ähnlich verteilt'}[shift];}
+function v741CompareGroups(a,b,d){
+ if(!a.length||!b.length)return null;
+ const early=v663Pool(a.map(x=>x.v)),late=v663Pool(b.map(x=>x.v)),delta=(late.value-early.value)*d.dir;
+ const confirm=b.filter(x=>(x.v.value-early.value)*d.dir*Math.sign(delta)>=d.min/2).length;
+ const trend=a.length>=2&&b.length>=2&&Math.abs(delta)>=d.min&&confirm>=Math.max(2,Math.ceil(b.length*2/3))?(delta>0?'up':'down'):'unclear';
+ return {...d,early,late,delta,trend,confirm,population:JSON.stringify([...a,...b].map(x=>x.m.id))};
+}
+function v741FormatLabel(m){const [start,ad,third,ball]=JSON.parse(v663Format(m));return [start?'Start '+start:'Start unbekannt',ad===true?'Mit Ad':ad===false?'No-Ad':'Punktregel unbekannt',third==='match-tiebreak'?'MTB':third==='full-set'?'3. Satz':third||'Satzformat unbekannt',ball||'Ballstufe unbekannt'].join(' · ');}
+function v741Subgroups(a,b,d,low){
+ const key=x=>JSON.stringify([v663Format(x.m),low?null:v664Level(x.m)]),groups=new Map();
+ for(const x of [...a,...b]){
+   if(!low&&v664Level(x.m)===null)continue;
+   const k=key(x);if(!groups.has(k))groups.set(k,{key:k,label:low?'Gleiches Spielformat':v664Label(v664Level(x.m)),formatLabel:v741FormatLabel(x.m),a:[],b:[]});
+   groups.get(k)[a.includes(x)?'a':'b'].push(x);
+ }
+ return [...groups.values()].filter(g=>g.a.length&&g.b.length).map(g=>({...g,t:v741CompareGroups(g.a,g.b,d)}));
+}
+function v741Interpret(d,entries,low){
+ const split=Math.floor(entries.length/2),a=entries.slice(0,split),b=entries.slice(split),raw=v741CompareGroups(a,b,d),shift=v741Shift(a,b),formats=new Set(entries.map(x=>v663Format(x.m))).size,levels=new Set(entries.map(x=>v664Level(x.m))),groups=v741Subgroups(a,b,d,low);
+ if(!raw)return {raw:null,t:null,groups,shift,formats,quality:'open',text:'Noch nicht genügend Messwerte für einen Vergleich.'};
+ const n=entries.length,known=entries.every(x=>v664Level(x.m)!==null),stable=!(d.legacy)&&formats===1&&(low||known&&levels.size===1);
+ const t={...raw,rawTrend:raw.trend,trend:stable?raw.trend:'unclear'},possible=raw.trend==='up'||raw.trend==='down',direction=(raw.late.value-raw.early.value)>0?'steigt':(raw.late.value-raw.early.value)<0?'sinkt':'bleibt gleich';
+ const rawText=d.label+' '+direction+'.';
+ let quality='unclear',message='',signal=null;
+ if(n<4)message='Nur '+n+' geeignete Matches; Rohwerte sichtbar, noch keine belastbare Trendaussage.';
+ else if(d.legacy){quality=possible?'context':'unclear';message=rawText+' Diese Gesamtfehler-/Winnerkennzahl ist ergänzend; klassifizierte Unforced Errors bzw. offensive Punktwirkung getrennt betrachten.';}
+ else if(formats>1){quality='context';message=rawText+' Unterschiedliche Spielformate: keine gemeinsame sportliche Trendbewertung. Vergleiche innerhalb gleichen Formats stehen unten.';}
+ else if(low){quality=t.trend;message=possible?(raw.trend==='up'?d.up:d.down)+' Aufschlagquoten sind weniger direkt vom Gegner abhängig; Risiko und Kontext bleiben relevant.':'Keine ausreichend eindeutige oder bestätigte Veränderung.';}
+ else if(!known){quality='context';message=rawText+' Mindestens eine Gegnereinschätzung fehlt. Keine sichere sportliche Bewertung des gemeinsamen Rohverlaufs.';}
+ else if(levels.size===1){quality=t.trend;message=possible?(raw.trend==='up'?d.up:d.down):'Keine ausreichend eindeutige oder bestätigte Veränderung.';}
+ else {
+   quality='context';
+   if(!possible){if(shift==='stronger'&&Math.abs(raw.delta)<d.min&&d.key!=='deep'){signal='favorable';message='Ähnlicher Rohwert trotz tendenziell stärker eingeschätzter Gegner: günstige Beobachtung, aber kein gesicherter Fortschritt.';}else message='Keine ausreichend eindeutige Veränderung im Rohvergleich. Unterschiedliche Gegnerstufen zusätzlich beachten.';}
+   else if(raw.trend==='up'&&shift==='stronger'){signal='favorable';message=rawText+' Trotz stärker eingeschätzter Gegner ein günstiges Signal – kein gesicherter Fortschritt.';}
+   else if(raw.trend==='down'&&shift==='weaker'){signal='watch';message=rawText+' Trotz schwächer eingeschätzter Gegner ein Prüfhinweis – kein gesicherter Rückschritt.';}
+   else if(raw.trend==='up'&&shift==='weaker'||raw.trend==='down'&&shift==='stronger')message=rawText+' Die veränderte Gegnerstärke kann diese Entwicklung mit erklären. Kein gesicherter Fortschritt oder Rückschritt.';
+   else message=rawText+' Unterschiedliche Gegnerstufen; die Verteilung allein macht die gepoolten Werte nicht direkt vergleichbar.';
+   // Only evidence from a genuinely same-format, same-level subset may be called a confirmed trend.
+   const confirmed=groups.filter(g=>g.t.trend==='up'||g.t.trend==='down');
+   if(confirmed.length)message+=' Innerhalb '+(confirmed.length===1?'einer Gegnerstufe':'einzelner Gegnerstufen')+' gibt es einen gekennzeichneten Vergleich; siehe Belege.';
+ }
+ return {raw,t,groups,shift,formats,quality,signal,text:message};
+}
+
 function v74MetricDefs(ctx){
- const own=ctx.comparable.some(m=>v6633Stats(m)?.own.evidence),opp=ctx.comparable.some(m=>v6633Stats(m)?.opp.evidence);
- return [...V663_METRICS,...V6632_CROSS,...V6633_METRICS,...V74_EXTRA].filter(d=>v74AreaFor(d.key)&&!(own&&['ownErrors','fhErrors','rhErrors','returnErrors','fhEarly','rhEarly'].includes(d.key))&&!(opp&&d.key==='winners'));
+ const own=ctx.valid.some(m=>v6633Stats(m)?.own.evidence),opp=ctx.valid.some(m=>v6633Stats(m)?.opp.evidence);
+ return [...V663_METRICS,...V6632_CROSS,...V6633_METRICS,...V74_EXTRA].filter(d=>v74AreaFor(d.key)).map(d=>({...d,legacy:!!(own&&['ownErrors','fhErrors','rhErrors','returnErrors','fhEarly','rhEarly'].includes(d.key)||opp&&d.key==='winners')}));
 }
 function v74MetricNote(key){
  if(['fhImpact','rhImpact'].includes(key))return 'Nur dokumentierte Punktenden: Winner + Gegnerfehler gegenüber eigenen Fehlern; keine Quote aller Schläge.';
@@ -11620,21 +11717,20 @@ function v74MetricNote(key){
  return 'Beobachtete Matchleistung im Vergleich, kein Nachweis einer Trainingsursache.';
 }
 function v74Series(ctx,d){
- const low=v664LowMetric(d.key),source=low?ctx.allComparable:ctx.comparable;
+ const low=v664LowMetric(d.key),source=ctx.valid;
  const entries=source.map(m=>({m,v:v74MetricValue(m,d.key)})).filter(x=>x.v&&x.v.n>=5&&Number.isFinite(x.v.value));
- const t=v663Compare(entries.map(x=>x.m),d,(_key,m)=>entries.find(x=>x.m===m)?.v||null);
- // Use the proven pooled comparison and confirmation rule, not a visual line slope.
+ const interpretation=v741Interpret(d,entries,low),t=interpretation.t;
  const recent=entries.slice(-4),threshold=d.key==='deep'?65:60;
  const good=x=>x.v.pos>=5&&x.v.value>=threshold;
  const positive=V74_STRENGTH_KEYS.has(d.key)&&recent.length>=3&&recent.filter(good).length>=Math.ceil(recent.length*.75)&&good(recent.at(-1))?{count:recent.filter(good).length,total:recent.length,threshold,matches:recent}:null;
  const score=t?Math.abs(t.delta)/d.min*Math.min(1,Math.sqrt(Math.min(t.early.n,t.late.n)/40))*(['uf100','ufFH','ufRH','ufReturn'].includes(d.key)?1.2:1):0;
- return {...d,area:v74AreaFor(d.key).id,entries,sourceN:source.length,low,t,positive,score};
+ return {...d,area:v74AreaFor(d.key).id,entries,sourceN:source.length,low,t,interpretation,positive,score};
 }
 function v74Value(d,n,full=false){return v663Num(n)+(d.unit.includes('(%)')||['firstIn','secondFaults'].includes(d.key)?' %':full?'':'');}
 function v74Brief(d){return d.t?v74Value(d,d.t.early.value)+' → '+v74Value(d,d.t.late.value):d.entries.length?v74Value(d,d.entries.at(-1).v.value):'–';}
 function v74Rank(a,b){return b.score-a.score||b.entries.length-a.entries.length||a.key.localeCompare(b.key);}
-function v74TrendState(d){if(d.key==='deep'&&d.t)return 'pattern';return d.t?.trend==='up'?'up':d.t?.trend==='down'?'down':d.t?'unclear':'open';}
-function v74AreaLabel(status){return {up:'Günstiger Trend',down:'Handlungsbedarf prüfen',mixed:'Gemischte Entwicklung',unclear:'Keine klare Veränderung',open:'Zu wenig Daten',pattern:'Platzierungsmuster'}[status];}
+function v74TrendState(d){if(d.key==='deep'&&d.t)return 'pattern';if(d.interpretation.quality==='context')return 'context';if(d.entries.length<4)return 'open';return d.t?.trend==='up'?'up':d.t?.trend==='down'?'down':d.t?'unclear':'open';}
+function v74AreaLabel(status){return {up:'Günstiger Trend',down:'Handlungsbedarf prüfen',mixed:'Gemischte Entwicklung',unclear:'Keine klare Veränderung',open:'Zu wenig Daten',pattern:'Platzierungsmuster',context:'Gegnerkontext / Format beachten'}[status];}
 function v74SameIssue(a,b){
  if(a.area===b.area)return true;
  const specific=['ufFH','ufRH','ufReturn','fhErrors','rhErrors','returnErrors','fhEarly','rhEarly','ufEarly'];
@@ -11649,25 +11745,27 @@ function v74BuildModel(ctx){
  const metrics=v74MetricDefs(ctx).map(d=>v74Series(ctx,d)),get=k=>metrics.find(d=>d.key===k);
  const areas=V74_AREAS.map(a=>{
    const all=metrics.filter(d=>d.area===a.id),up=all.filter(d=>d.key!=='deep'&&d.t?.trend==='up').sort(v74Rank),down=all.filter(d=>d.key!=='deep'&&d.t?.trend==='down').sort(v74Rank);
-   const status=up.length&&down.length?'mixed':down.length?'down':up.length?'up':all.some(d=>d.t&&d.key!=='deep')?'unclear':all.some(d=>d.t&&d.key==='deep')?'pattern':'open';
+   const status=up.length&&down.length?'mixed':down.length?'down':up.length?'up':all.some(d=>v74TrendState(d)==='context'&&!d.legacy)?'context':all.some(d=>d.entries.length>=4&&d.key!=='deep')?'unclear':all.some(d=>d.t&&d.key==='deep')?'pattern':'open';
    const strengths=all.filter(d=>d.positive&&(d.key==='deep'||d.t?.trend!=='down')).sort((x,y)=>y.positive.count-x.positive.count||v74Rank(x,y));
-   const lead=down[0]||up[0]||strengths[0]||all.filter(d=>d.entries.length).sort((x,y)=>y.entries.length-x.entries.length)[0];
+   const lead=down[0]||up[0]||all.filter(d=>v74TrendState(d)==='context'&&!d.legacy&&(d.t?.rawTrend!=='unclear'||d.interpretation.signal)).sort(v74Rank)[0]||strengths[0]||all.filter(d=>d.entries.length).sort((x,y)=>y.entries.length-x.entries.length||Number(x.legacy)-Number(y.legacy))[0];
    return {...a,all,up,down,status,lead,strengths};
  });
  const ups=metrics.filter(d=>d.key!=='deep'&&d.t?.trend==='up').sort(v74Rank),downs=metrics.filter(d=>d.key!=='deep'&&d.t?.trend==='down').sort(v74Rank),strengths=areas.flatMap(a=>a.strengths).sort((a,b)=>b.positive.count-a.positive.count||v74Rank(a,b));
- const uf=get('uf100')||get('ownErrors'),off=get('offensive100')||get('winners');
+ const uf=get('uf100')?.entries.length?get('uf100'):get('ownErrors'),off=get('offensive100')?.entries.length?get('offensive100'):get('winners');
  const trade=uf?.t?.trend==='up'&&off?.t?.trend==='down'&&v6633SamePopulation(uf.t,off.t)?{uf,off}:null;
+ const contexts=metrics.filter(d=>!d.legacy&&d.key!=='deep'&&v74TrendState(d)==='context'&&d.entries.length>=4&&(d.t?.rawTrend!=='unclear'||d.interpretation.signal)).sort(v74Rank);
  const highlights=[];
  const add=(d,kind)=>{if(!d||highlights.some(x=>x.d&&(x.d.key===d.key||v74SameIssue(x.d,d)))||highlights.length>=3)return;highlights.push({d,kind});};
  if(trade)highlights.push({kind:'trade',d:uf,other:off});
  add(ups.find(d=>!trade||!['uf100','ownErrors'].includes(d.key)),'progress');
  add(downs.find(d=>!trade||d.key!==off.key),'work');
+ add(contexts.find(d=>!highlights.some(x=>x.d&&v74SameIssue(x.d,d))),'context');
  add(strengths.find(d=>!highlights.some(x=>x.d&&v74SameIssue(x.d,d))&&!(trade&&d.area==='offense')),'strength');
- for(const d of [...downs,...ups]){if(highlights.length===3)break;if(d.key==='points'||trade&&d.key===off.key)continue;add(d,d.t.trend==='up'?'progress':'work');}
+ for(const d of [...downs,...ups,...contexts]){if(highlights.length===3)break;if(d.key==='points'||trade&&d.key===off.key)continue;add(d,v74TrendState(d)==='context'?'context':d.t.trend==='up'?'progress':'work');}
  // Only repeated recommendations on the same eligible metric population, never a lone match.
  const plansByMatch=new Map();
  const recurring=metrics.flatMap(d=>{
-   if(d.entries.length<3||d.t?.trend==='up'||['points','deep'].includes(d.key))return [];
+   if(d.legacy||d.entries.length<3||d.t?.trend==='up'||['points','deep'].includes(d.key))return [];
    const recent=d.entries.slice(-3),hits=[];
    for(const {m} of recent){
      if(!plansByMatch.has(m.id))plansByMatch.set(m.id,v662TrainingPlan(m));
@@ -11687,32 +11785,43 @@ function v74BuildModel(ctx){
    if(priorities.some(x=>v74SameIssue(x.d,p.d)||x.type==='trade'&&v74SameIssue(x.uf,p.d)))continue;
    priorities.push(p);
  }
- const headline=trade?'Stabilität und offensive Wirkung gemeinsam prüfen.':ups.length&&downs.length?'Fortschritte und Handlungsbedarf sind sichtbar.':ups.length?'Günstige Trends sind erkennbar.':downs.length?'Einige Bereiche verdienen Aufmerksamkeit.':strengths.length?'Wiederkehrende positive Muster sind erkennbar.':'Noch kein eindeutiger Entwicklungstrend.';
+ const headline=trade?'Stabilität und offensive Wirkung gemeinsam prüfen.':ups.length&&downs.length?'Fortschritte und Handlungsbedarf sind sichtbar.':ups.length?'Günstige Trends sind erkennbar.':downs.length?'Einige Bereiche verdienen Aufmerksamkeit.':contexts.length?'Rohwerte verändern sich – der Gegnerkontext zählt.':strengths.length?'Wiederkehrende positive Muster sind erkennbar.':'Noch kein eindeutiger Entwicklungstrend.';
  return {ctx,areas,metrics,highlights,priorities,headline,trade};
 }
 function v74Spark(d,kind='up',wide=false){
  const a=d.entries;if(a.length<2)return '';
- const W=wide?360:300,H=wide?150:55,L=wide?30:4,R=wide?20:4,T=wide?22:6,B=wide?26:6,span=W-L-R,height=H-T-B,
+ const W=wide?360:300,H=wide?167:55,L=wide?30:4,R=wide?20:4,T=wide?22:6,B=wide?43:6,span=W-L-R,height=H-T-B,
  top=['uf100','ufFH','ufRH','ufReturn','ufEarly','ownErrors','fhErrors','rhErrors','fhEarly','rhEarly','returnErrors','secondFaults'].includes(d.key)?Math.min(100,Math.max(20,Math.ceil(Math.max(...a.map(x=>x.v.value))/10)*10+10)):100,
  X=i=>L+i*span/(a.length-1),Y=v=>T+(top-v)*height/top,fmt=v=>Number(v.toFixed(2)),points=a.map((x,i)=>fmt(X(i))+','+fmt(Y(x.v.value))).join(' ');
  // The line deliberately covers only known comparable measurements, with dates shown below in detail.
  const rolling=a.map((x,i)=>i<2?null:{i,v:v663Pool(a.slice(i-2,i+1).map(z=>z.v)).value}).filter(Boolean);
  const roll=rolling.length>=2?'<polyline points="'+rolling.map(x=>fmt(X(x.i))+','+fmt(Y(x.v))).join(' ')+'" fill="none" stroke="var(--v74-muted)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>':'';
  const axes=wide?[0,top/2,top].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--v74-line)" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="var(--v74-muted)">${v}</text>`).join(''):'';
- const date=(m)=>new Date(focusMatchTime(m)).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
- const dots=a.map((x,i)=>wide?`<circle cx="${X(i)}" cy="${Y(x.v.value)}" r="4" fill="currentColor"/><text x="${X(i)}" y="${Y(x.v.value)-9<T-5?Y(x.v.value)+17:Y(x.v.value)-9}" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">${esc(v663Num(x.v.value))}</text><text x="${X(i)}" y="${H-9}" text-anchor="middle" fill="var(--v74-muted)" font-size="10">${esc(date(x.m))}</text>`:`<circle cx="${X(i)}" cy="${Y(x.v.value)}" r="2.7" fill="currentColor"/>`).join('');
+ const date=(m)=>new Date(focusMatchTime(m)).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}),level=m=>{const x=v664Level(m);return x===null?'?':x>0?'+'+x:x<0?'−'+Math.abs(x):'0';};
+ const dots=a.map((x,i)=>wide?`<circle cx="${X(i)}" cy="${Y(x.v.value)}" r="4" fill="currentColor"/><text x="${X(i)}" y="${Y(x.v.value)-9<T-5?Y(x.v.value)+17:Y(x.v.value)-9}" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="800">${esc(v663Num(x.v.value))}</text><text x="${X(i)}" y="${H-23}" text-anchor="middle" fill="var(--v74-muted)" font-size="10">${esc(date(x.m))}</text><text x="${X(i)}" y="${H-8}" text-anchor="middle" fill="var(--v74-muted)" font-size="10" font-weight="750">${esc(level(x.m))}</text>`:`<circle cx="${X(i)}" cy="${Y(x.v.value)}" r="2.7" fill="currentColor"/>`).join('');
  return `<svg class="v74-spark v74-${kind}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d.label)}: ${esc(a.map(x=>v663Num(x.v.value)).join(', '))}" preserveAspectRatio="xMidYMid meet">${axes}<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="${wide?3:2.5}" stroke-linejoin="round" stroke-linecap="round"/>${wide?roll:''}${dots}</svg>`;
 }
+function v741ContextMiniRows(ctx){
+ return ctx.selected.map((m,i)=>{
+   const reason=v741Exclusion(m),known=v664Level(m);
+   return `<div class="v741-match-row"><span class="v741-match-index">M${i+1}</span><div><b>${esc(m.opponent||'Gegner/in')}</b><small>${esc(formatMatchDate(m))} · ${esc(analysisResultText(m))}</small></div><div class="v741-match-level"><b>${esc(v664Label(known))}</b><small>${reason?esc(reason):'In Analyse'}</small></div></div>`;
+ }).join('');
+}
 function v74ContextMini(ctx){
- const all=ctx.allComparable,comp=ctx.comparable,periodRows=comp.length?comp:all,period=periodRows.length?formatMatchDate(periodRows[0])+(periodRows.length>1?' – '+formatMatchDate(periodRows.at(-1)):''):'Noch keine geeigneten Matches',coverage=comp.map(v6633Stats).filter(Boolean);
- return `<div class="v74-context"><div><h2>${esc(player()?.name||'Spielerprofil')}</h2><p>${esc(period)}</p></div><button onclick="showDevelopmentMatches()" class="v74-filter">Matches wählen ›</button><div class="v74-meta"><span><strong>${comp.length}</strong> vergleichbare Matches</span><span>${ctx.contextUnknown?'Gegnerstärke fehlt':esc(v664Label(ctx.level))}</span>${all.length!==comp.length||all.some(m=>!comp.some(x=>x.id===m.id))?`<span>${all.length} gleichformatige Matches für Aufschlagquoten</span>`:''}</div><details class="v74-context-details"><summary>Vergleichsgrundlage</summary><p>${ctx.manual?'Manuelle Matchauswahl':'Automatisch: bis zu sechs passende Matches aus dem Bestand'}. ${all.length} Matches gleichen erfassten Spielformats für Aufschlagquoten; dafür sind auch andere oder unbekannte Gegnerstufen zugelassen.</p><p>Mindestens vier geeignete Matches je Kennzahl für einen bestätigten Trend. Gegnerstufe ist subjektiv. Fehlende Angaben werden nicht als null gewertet.</p>${hasProductAccess('errors')?`<p>Vollständige Fehlerklassifizierung: eigene Fehler ${coverage.filter(c=>c.own.complete).length}/${comp.length}, Gegnerfehler ${coverage.filter(c=>c.opp.complete).length}/${comp.length} geeignete Matches.</p>`:''}${ctx.latest&&ctx.contextUnknown?`<button class="v66-open" onclick="v664Edit(${esc(JSON.stringify(ctx.latest.id))})">Gegnerstärke ergänzen ›</button>`:''}</details></div>`;
+ const all=ctx.selected,valid=ctx.valid,period=all.length?formatMatchDate(all[0])+(all.length>1?' – '+formatMatchDate(all.at(-1)):''):'Noch keine ausgewählten Matches',coverage=valid.map(v6633Stats).filter(Boolean);
+ const groups=v741LevelSummary(valid);
+ return `<div class="v741-context-head"><div><h2>${esc(player()?.name||'Spielerprofil')}</h2><p>${esc(period)}</p></div><button onclick="showDevelopmentMatches()" class="v74-filter">Matches wählen ›</button><div class="v74-meta"><span><strong>${all.length}</strong> ausgewählte Matches</span><span><strong>${valid.length}</strong> in Analyse</span>${ctx.excluded?`<span>${ctx.excluded} nicht ausreichend erfasst</span>`:''}</div>${groups?`<p class="v741-level-summary">${esc(groups)}</p>`:''}<details class="v74-context-details"><summary>Matches & Vergleichsgrundlage (${all.length})</summary><div class="v741-match-list">${v741ContextMiniRows(ctx)}</div><p>${ctx.manual?'Manuelle Matchauswahl':'Automatisch: die letzten bis zu sechs Matches'}. Alle geeigneten Matches unabhängig von der Gegnerstärke. Rohwerte werden nicht rechnerisch an die Gegnerstärke angepasst.</p><p>Frühere und neuere Matches je Kennzahl werden verglichen. Mindestens vier ausreichend erfasste Matches für einen bestätigten Trend. Bei unterschiedlichen Gegnerstufen bzw. Spielformaten bleibt der gemeinsame Verlauf sichtbar; die sportliche Bewertung wird eingeschränkt.</p>${ctx.formats>1?`<p>Es liegen ${ctx.formats} verschiedene Spielformate vor. Teilvergleiche innerhalb desselben Formats werden separat angezeigt.</p>`:''}${hasProductAccess('errors')?`<p>Vollständige Fehlerklassifizierung: eigene Fehler ${coverage.filter(c=>c.own.complete).length}/${valid.length}, Gegnerfehler ${coverage.filter(c=>c.opp.complete).length}/${valid.length} Matches.</p>`:''}</details></div>`;
 }
 function v74Highlight(h){
  const d=h.d,area=v74AreaFor(d.key);
  if(h.kind==='trade')return `<button class="v74-highlight v74-mixed" onclick="v74OpenArea('offense')"><span class="v74-tag">Wechselwirkung</span><strong>Weniger Fehler, aber auch weniger offensive Punktwirkung.</strong><div class="v74-two-values"><span><b>${esc(v74Brief(d))}</b><small>${esc(d.label)}</small></span><span><b>${esc(v74Brief(h.other))}</b><small>${esc(h.other.label)}</small></span></div><small>Gleiche Vergleichsmatches · nicht pauschal als Fortschritt werten.</small></button>`;
+ if(h.kind==='context'){
+   const signal=d.interpretation.signal,tag=signal==='favorable'?'Günstiges Signal':signal==='watch'?'Prüfhinweis':'Rohverlauf · Kontext beachten';
+   return `<button class="v74-highlight v74-context" onclick="v74OpenArea('${area.id}')"><span class="v74-tag">${tag}</span><strong>${esc(d.label)}</strong><div class="v74-h-value">${esc(v74Brief(d))}<i aria-hidden="true">›</i></div><small>${esc(d.unit)} · ${d.entries.length} Matches</small><span class="v741-context-copy">${esc(d.interpretation.text)}</span>${v74Spark(d,'context')}</button>`;
+ }
  const strength=h.kind==='strength',kind=strength?(d.key==='deep'?'neutral':'strength'):h.kind==='progress'?'up':'down',title=strength?(d.key==='deep'?'Tiefe Platzierung ist ein wiederkehrendes Muster.':d.label+': wiederkehrendes positives Muster.'):d[h.kind==='progress'?'up':'down'];
  const tag=strength?(d.key==='deep'?'Platzierungsmuster':'Wiederkehrende Stärke'):h.kind==='progress'?'Fortschritt':'Handlungsbedarf';
- return `<button class="v74-highlight v74-${kind}" onclick="v74OpenArea('${area.id}')"><span class="v74-tag">${tag}</span><strong>${esc(title)}</strong><div class="v74-h-value">${strength?`${d.positive.count} von ${d.positive.total}`:esc(v74Brief(d))}<i aria-hidden="true">›</i></div><small>${strength?'Geeigneten Matches mit '+(d.key==='deep'?'mind. 65 % tiefen punktbringenden Bällen':'mind. 60 % und 5 positiven Punktenden/Punktgewinnen'):esc(d.unit)+' · '+d.entries.length+' geeignete Matches'}</small>${v74Spark(d,kind)}</button>`;
+ return `<button class="v74-highlight v74-${kind}" onclick="v74OpenArea('${area.id}')"><span class="v74-tag">${tag}</span><strong>${esc(title)}</strong><div class="v74-h-value">${strength?`${d.positive.count} von ${d.positive.total}`:esc(v74Brief(d))}<i aria-hidden="true">›</i></div><small>${strength?'Geeigneten Matches mit '+(d.key==='deep'?'mind. 65 % tiefen punktbringenden Bällen':'mind. 60 % und 5 positiven Punktenden/Punktgewinnen'):esc(d.unit)+' · '+d.entries.length+' geeignete Matches'}</small>${strength&&d.interpretation.quality==='context'?'<small>Beobachtetes Muster bei unterschiedlichem oder unbekanntem Matchkontext, kein Entwicklungsnachweis.</small>':''}${v74Spark(d,kind)}</button>`;
 }
 function v74AreaCard(a){
  const strength=a.strengths[0],d=a.lead,shown=d&&d.t?esc(v74Brief(d)):d&&d.entries.length?`${d.entries.length} geeignete Match${d.entries.length===1?'':'es'}`:'Noch keine geeigneten Daten';
@@ -11724,24 +11833,30 @@ function v74PriorityHtml(p,i){
  const title=trade?'Offensive Wirkung bei besserer Stabilität erhalten':repeat?p.plan.title:a.name+' gezielt überprüfen';
  const body=trade?'Gleichzeitig sinkende Fehler- und offensive Punktendrate in den gleichen Matches. Offensivaufbau im Training prüfen.':repeat?`In ${p.hits.length} von ${p.total} geeigneten Matches erschien derselbe Prüfauftrag. ${a.check}`:`${d.down} ${a.check}`;
  const baseline=trade?'Offensive Punktwirkung: '+v74Brief(d)+' · '+d.unit:repeat?d.label+': '+v74Value(d,d.entries.at(-1).v.value)+' · '+d.unit:d.label+': '+v74Brief(d)+' · '+d.unit;
- return `<article class="v74-priority"><span class="v74-tag">Priorität ${i+1} · ${trade?'Wechselwirkung':repeat?'Wiederkehrendes Muster':'Bestätigter Trend'}</span><h3>${esc(title)}</h3><p>${esc(body)}</p><div class="v74-priority-evidence"><b>${esc(baseline)}</b><small>${repeat?'Ausgangswert aus letztem geeigneten Match.':trade?'Gleiche geeignete Matches.':t.early.matches+' frühere und '+t.late.matches+' neuere Matches.'} ${d.dir===1?'Kennzahl soll steigen.':'Kennzahl soll sinken.'} ${trade?'Fehlerquote parallel beobachten.':'Spielweise und Gegnerkontext beachten.'}</small></div><button class="v66-open" onclick="v74OpenArea('${a.id}')">Verlauf & Belege ›</button></article>`;
+ return `<article class="v74-priority"><span class="v74-tag">Priorität ${i+1} · ${trade?'Wechselwirkung':repeat?'Wiederkehrender Prüfauftrag':'Bestätigter Trend'}</span><h3>${esc(title)}</h3><p>${esc(body)}</p><div class="v74-priority-evidence"><b>${esc(baseline)}</b><small>${repeat?'Ausgangswert aus letztem geeigneten Match.':trade?'Gleiche geeignete Matches.':t.early.matches+' frühere und '+t.late.matches+' neuere Matches.'} ${d.dir===1?'Kennzahl soll steigen.':'Kennzahl soll sinken.'} ${trade?'Fehlerquote parallel beobachten.':'Spielweise und Gegnerkontext beachten.'}</small></div><button class="v66-open" onclick="v74OpenArea('${a.id}')">Verlauf & Belege ›</button></article>`;
+}
+function v741GroupHtml(d){
+ const g=d.interpretation.groups;
+ if(d.entries.length<2||d.interpretation.formats===1&&(d.low||d.entries.every(x=>v664Level(x.m)!==null)&&new Set(d.entries.map(x=>v664Level(x.m))).size===1))return '';
+ if(!g.length)return '<p class="v741-context-copy">Keine ausreichende Überschneidung zwischen früherem und neuerem Gegnerkontext bei gleichem Spielformat.</p>';
+ return `<details class="v741-subgroups"><summary>Teilvergleiche im gleichen Kontext (${g.length})</summary>${g.map(x=>`<div class="v741-subgroup"><b>${esc(x.label)}</b><small>${esc(x.formatLabel)}</small><div><strong>${esc(v74Value(d,x.t.early.value))} → ${esc(v74Value(d,x.t.late.value))}</strong><small>${x.a.length} frühere / ${x.b.length} neuere Matches</small></div><p>${x.a.length<2||x.b.length<2?'Einzelbeobachtung; keine bestätigte Entwicklung.':x.t.trend==='up'?'Günstiger Trend in diesem Teilvergleich.':x.t.trend==='down'?'Ungünstiger Trend in diesem Teilvergleich.':'Keine eindeutige Veränderung in diesem Teilvergleich.'}</p></div>`).join('')}</details>`;
 }
 function v74MetricDetail(d){
- const t=d.t,status=v74TrendState(d),a=d.entries,unit=d.unit;
- const known=a.length?`<div class="v74-measurements">${a.map(({m,v})=>`<div><span>${esc(formatMatchDate(m))}</span><strong>${esc(v74Value(d,v.value))}</strong><small>${v.pos} / ${v.n}</small></div>`).join('')}</div>`:'';
- return `<section class="card v662-answer v74-panel v74-metric v74-${status}"><div class="v74-metric-head"><h3>${esc(d.label)}</h3><span class="v74-tag">${v74AreaLabel(status)}</span></div>${t?`<div class="v74-compare"><span><small>Frühere ${t.early.matches} Matches</small><strong>${esc(v74Value(d,t.early.value))}</strong><small>${t.early.pos} / ${t.early.n}</small></span><span aria-hidden="true">→</span><span><small>Neuere ${t.late.matches} Matches</small><strong>${esc(v74Value(d,t.late.value))}</strong><small>${t.late.pos} / ${t.late.n}</small></span></div><p class="v74-metric-unit">${esc(unit)}</p><p>${esc(t.trend==='up'?d.up:t.trend==='down'?d.down:'Keine ausreichend eindeutige oder bestätigte Veränderung.')}</p>`:`<p>${a.length} von mindestens vier geeigneten Matches für einen Trend.</p>`}${v74Spark(d,status,true)}${a.length>=2?`<p class="v74-chart-caption">Einzelmatches ${a.length>=4?'· gestrichelt: gewichteter Verlauf über jeweils drei geeignete Matches.':'· noch keine bestätigte Trendaussage.'}</p>`:''}${known}<p class="v74-note">${a.length} / ${d.sourceN} passende Matches mit genügend Angaben. ${esc(unit)}. ${esc(v74MetricNote(d.key))}${d.positive?' Wiederkehrendes Muster: '+d.positive.count+' von '+d.positive.total+' jüngsten geeigneten Matches (mind. '+d.positive.threshold+' % und 5 positive Beobachtungen je Match); kein Altersbenchmark.':''}</p></section>`;
+ const t=d.t,status=v74TrendState(d),a=d.entries,unit=d.unit,i=d.interpretation,split=Math.floor(a.length/2),early=a.slice(0,split),late=a.slice(split);
+ const known=a.length?`<div class="v741-measurements">${a.map(({m,v})=>`<div class="v741-measure-row"><span><b>${esc(m.opponent||'Gegner/in')}</b><small>${esc(formatMatchDate(m))}</small><small>${esc(v664Label(v664Level(m)))}</small></span><span><strong>${esc(v74Value(d,v.value))}</strong><small>${v.pos} / ${v.n}</small></span></div>`).join('')}</div>`:'';
+ return `<section class="card v662-answer v74-panel v74-metric v74-${status}"><div class="v74-metric-head"><h3>${esc(d.label)}</h3><span class="v74-tag">${v74AreaLabel(status)}</span></div>${t?`<p class="v74-chart-caption">Rohvergleich · alle dafür ausreichend erfassten ausgewählten Matches</p><div class="v74-compare"><span><small>Frühere ${t.early.matches} Matches</small><strong>${esc(v74Value(d,t.early.value))}</strong><small>${t.early.pos} / ${t.early.n}</small></span><span aria-hidden="true">→</span><span><small>Neuere ${t.late.matches} Matches</small><strong>${esc(v74Value(d,t.late.value))}</strong><small>${t.late.pos} / ${t.late.n}</small></span></div><p class="v74-metric-unit">${esc(unit)}</p><p class="v741-context-copy">${esc(d.key==='deep'?'Verteilung punktbringender Platzierungen, keine automatische Qualitätsbewertung.':i.text)}</p><details class="v741-subgroups"><summary>${esc(v741ShiftLabel(i.shift))}</summary><p>Früher: ${esc(v741LevelSummary(early))}</p><p>Neuer: ${esc(v741LevelSummary(late))}</p></details>`:`<p>${a.length} von mindestens vier geeigneten Matches für einen Trend.</p>`}${v74Spark(d,status,true)}${a.length>=2?`<p class="v74-chart-caption">Rohwerte je Match ${a.length>=4?'· gestrichelt: gewichteter Rohverlauf über drei erfasste Matches.':''} Gegnerstufe: −2 deutlich schwächer, 0 auf Augenhöhe, +2 deutlich stärker, ? nicht eingeschätzt.</p>`:''}${known}${v741GroupHtml(d)}<p class="v74-note">${a.length} / ${d.sourceN} regulär erfasste ausgewählte Matches mit genügend Angaben. ${esc(unit)}. ${esc(v74MetricNote(d.key))}${d.positive?' Wiederkehrendes Muster: '+d.positive.count+' von '+d.positive.total+' jüngsten geeigneten Matches (mind. '+d.positive.threshold+' % und 5 positive Beobachtungen je Match); kein Altersbenchmark.':''}</p></section>`;
 }
 function v74OpenArea(id){
  if(!hasProductAccess('development'))return openProductFeature('development');
- const ctx=v663Context(devRecentMatches()),model=v74BuildModel(ctx),a=model.areas.find(x=>x.id===id);if(!a)return development();
+ const ctx=v741Context(),model=v74BuildModel(ctx),a=model.areas.find(x=>x.id===id);if(!a)return development();
  const rows=a.all.slice().sort((x,y)=>Number(!!y.t)-Number(!!x.t)||Number(y.entries.length>0)-Number(x.entries.length>0)||v74Rank(x,y));
  const known=rows.filter(d=>d.entries.length),unknown=rows.filter(d=>!d.entries.length);
  shell('Entwicklung',`<button class="analysis-back" onclick="development()">↩ ZUR ENTWICKLUNG</button><section class="card v662-answer v74-panel"><h2>${esc(a.name)}</h2><p class="v74-status-text v74-${a.status}">${v74AreaLabel(a.status)}</p><p>${a.status==='mixed'?'Einige Kennzahlen verändern sich günstig, andere ungünstig. Nicht zu einem Gesamturteil zusammenfassen.':'Geeignete Matchdaten, getrennt nach Kennzahl.'}</p>${v74ContextMini(ctx)}</section>${known.length?known.map(v74MetricDetail).join(''):'<section class="card v662-answer v74-panel"><h3>Noch keine geeigneten Daten</h3><p>Weitere geeignete Matches oder vollständigere Angaben sind nötig.</p></section>'}${unknown.length?`<details class="v66-details"><summary>Kennzahlen ohne geeignete Daten (${unknown.length})</summary><div class="v66-details-content">${unknown.map(d=>`<p><b>${esc(d.label)}</b><br><span class="v74-note">${esc(v74MetricNote(d.key))}</span></p>`).join('')}</div></details>`:''}<section class="card v662-answer v74-panel"><button class="v66-open" onclick="${a.action}()">Vertiefende Statistik ›</button></section>`,'development');window.scrollTo(0,0);
 }
 function development(){
  if(!hasProductAccess('development'))return openProductFeature('development');
- const ctx=v663Context(devRecentMatches()),model=v74BuildModel(ctx),f=currentDevelopmentFocus(),fs=v663FocusStatus(ctx),focus=f?`<section class="card v662-answer v74-panel v74-focus"><h2>Dein bisheriges Entwicklungsziel</h2><h3>${esc(fs.name||f.title||'Aktiver Schwerpunkt')}</h3><p class="v74-status-text v74-${fs.tone||'neutral'}">${esc(fs.title)}</p><button class="v66-open" onclick="v663OpenQuestion('training')">Ziel & Verlauf ansehen ›</button></section>`:ctx.latest?`<section class="card v662-answer v74-panel v74-focus"><h2>Entwicklungsziel</h2><p>Verfolge ein konkretes statistisches Trainingsziel.</p><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen ›</button></section>`:'';
- const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Weitere geeignete Matches oder vollständigere Angaben sind nötig. Ein einzelnes Match begründet noch keine Entwicklung.</div>'}</section>${v664ShiftHtml(ctx)}<section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF ›</button><button class="v66-open" onclick="v663OpenQuestion('better')">Was ist besser geworden? ›</button><button class="v66-open" onclick="v663OpenQuestion('stuck')">Wo komme ich nicht weiter? ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
+ const ctx=v741Context(),model=v74BuildModel(ctx),f=currentDevelopmentFocus(),fs=v663FocusStatus(v663Context(devRecentMatches())),focus=f?`<section class="card v662-answer v74-panel v74-focus"><h2>Dein bisheriges Entwicklungsziel</h2><h3>${esc(fs.name||f.title||'Aktiver Schwerpunkt')}</h3><p class="v74-status-text v74-${fs.tone||'neutral'}">${esc(fs.title)}</p><button class="v66-open" onclick="v663OpenQuestion('training')">Ziel & Verlauf ansehen ›</button></section>`:ctx.latest?`<section class="card v662-answer v74-panel v74-focus"><h2>Entwicklungsziel</h2><p>Verfolge ein konkretes statistisches Trainingsziel.</p><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen ›</button></section>`:'';
+ const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Die erfassten Rohwerte sind in den Spielbereichen sichtbar. Noch keine ausreichend eindeutige Entwicklungsaussage.</div>'}</section><section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
  shell('Entwicklung',body,'development');window.scrollTo(0,0);
 }
 
