@@ -3206,7 +3206,7 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V69.0';
+const APP_VERSION='Beta 1.0 · V69.1';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -12286,7 +12286,9 @@ function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
 function v65RallyOptions(m,p){
   if(!m.mods.rally||p.shot==='Doppelfehler')return null;
   if(p.shot==='Return'||(p.kind==='winner'&&p.shot==='Aufschlag'&&!trackingNeutralServeRally(m))||(p.winner==='player'&&p.kind==='error'&&p.shot==='Aufschlag'&&serverForCurrentState(m)==='player'))return ['1'];
-  const minTwo=trackingNeutralServeRally(m)||(serverForCurrentState(m)==='opponent'&&['Vorhand','Rückhand','Volley'].includes(p.shot)&&(p.kind==='error'||p.winner==='player'));
+  // V69.1: A non-serve winner in an own service point cannot end after only one own shot.
+  const server=serverForCurrentState(m),rallyShot=['Vorhand','Rückhand','Volley'].includes(p.shot);
+  const minTwo=trackingNeutralServeRally(m)||(rallyShot&&((server==='opponent'&&(p.kind==='error'||p.winner==='player'))||(server==='player'&&p.kind==='winner')));
   // Only an already stored coarse value may remain coarse, e.g. when editing a V68 point.
   const early=['2','3',...(m.rally==='2–3'&&!v69ExactRally(p,m.rally)?['2–3']:[])];
   return minTwo?[...early,'4–6','7+','ns']:['1',...early,'4–6','7+','ns'];
