@@ -3222,6 +3222,16 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 .v701-remaining{font-size:11px;line-height:1.25;margin:1px 0 8px;opacity:.88}
 .v70-direct-zone h3{border-left-color:#388a4c}
 .v65-tracking .v70-direct-zone button{font-weight:850}
+/* V71: one tap records shot and valid own stroke count. */
+.v71-rally-matrix{display:grid;grid-template-columns:minmax(39px,1.08fr) repeat(var(--rally-cols),minmax(0,1fr));gap:4px;align-items:stretch}
+.v71-rally-label,.v71-rally-head{display:flex;align-items:center;font-size:12px;line-height:1.15;font-weight:800;min-width:0}
+.v71-rally-head{justify-content:center;text-align:center;min-height:20px}
+.v71-rally-label{padding:1px 2px}
+.v65-tracking .v65-main .v71-rally-matrix button{min-width:0;width:100%;min-height:45px;padding:4px 1px;font-size:13px;font-weight:800;overflow-wrap:normal}
+.v71-rally-impossible{display:flex;align-items:center;justify-content:center;opacity:.35;font-size:13px}
+.v71-rally-note{font-size:11px;line-height:1.2;margin:5px 0 2px;opacity:.85}
+.v71-direct-shots{margin-bottom:8px}
+@media(max-width:360px){.v71-rally-matrix{gap:3px;grid-template-columns:minmax(33px,1fr) repeat(var(--rally-cols),minmax(0,1fr))}.v71-rally-label,.v71-rally-head{font-size:10px}.v65-tracking .v65-main .v71-rally-matrix button{font-size:11px}}
 @media(max-width:360px){.v70-matrix{gap:3px;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr))}.v70-matrix-heading,.v70-matrix-row{font-size:10px}.v65-tracking .v65-main .v70-matrix-cell{font-size:10px}}
 
 </style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
@@ -3230,7 +3240,7 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V70.1';
+const APP_VERSION='Beta 1.0 · V71.0';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -12290,13 +12300,19 @@ function v65Decision(){
     own.push(v65Button('Forced Error',"v701OwnErrorPick('forced',this)",selected('opponent','error','forced'),'v65-lost'));
     if(!v70CanShortcut(m))own.push(v65Button('Unforced Error',"v701OwnErrorPick('unforced',this)",selected('opponent','error','unforced'),'v65-lost'));
   }else own.push(v65Button('Fehler',"v65DecisionPick('opponent','error',this)",selected('opponent','error'),'v65-lost'));
-  const opp=[v65Button('Winner',"v65DecisionPick('opponent','winner',this)",selected('opponent','winner'),'v65-lost'),v65Button('Fehler',"v65DecisionPick('player','error',this)",selected('player','error'),'v65-won')];
+  const opp=[v65Button('Winner',"v65DecisionPick('opponent','winner',this)",selected('opponent','winner'),'v65-lost')];
+  if(m.mods.errorPro){
+    opp.push(v65Button('Forced Error',"v71OpponentErrorPick('forced',this)",selected('player','error','forced'),'v65-won'));
+    opp.push(v65Button('Unforced Error',"v71OpponentErrorPick('unforced',this)",selected('player','error','unforced'),'v65-won'));
+  }else opp.push(v65Button('Fehler',"v65DecisionPick('player','error',this)",selected('player','error'),'v65-won'));
   if(server==='opponent')opp.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-won'));
   else if(!m.mods.serve)own.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-lost'));
   v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2>${v70PointShortcuts(m)}<div class="v701-decision-cols"><section class="v701-decision-col"><h3>${esc(pn)}</h3>${own.join('')}</section><section class="v701-decision-col"><h3>${esc(op)}</h3>${opp.join('')}</section></div>${v70ErrorToggleHtml(m)}${v664UnknownButtons(m)}</div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
 }
 function v701OwnErrorPick(pressure,el){v65Action(el,()=>{const m=match();if(!m.mods.errorPro||!['forced','unforced'].includes(pressure))return;m.pending={...v65Fresh('opponent','error'),errorPressure:pressure};m.court=null;m.rally=null;save();v65Details(false)})}
-function v701OwnClassified(m,p){return v65PressureNeeded(m,p)&&p.winner==='opponent'&&['forced','unforced'].includes(p.errorPressure)}
+function v71OpponentErrorPick(pressure,el){v65Action(el,()=>{const m=match();if(!m.mods.errorPro||!['forced','unforced'].includes(pressure))return;m.pending={...v65Fresh('player','error'),errorPressure:pressure};m.court=null;m.rally=null;save();v65Details(false)})}
+function v71Classified(m,p){return v65PressureNeeded(m,p)&&['forced','unforced'].includes(p.errorPressure)}
+function v701OwnClassified(m,p){return p.winner==='opponent'&&v71Classified(m,p)}
 function v65DecisionPick(w,k,el){v65Action(el,()=>{const m=match();m.pending=v65Fresh(w,k);m.court=null;m.rally=null;save();v65Details(false)})}
 function v65DoubleFault(el){v65Action(el,()=>{const m=match(),w=serverForCurrentState(m)==='player'?'opponent':'player';m.pending={...v65Fresh(w,'error'),shot:'Doppelfehler',serve:'second',errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();v65Details(true)})}
 function v65BackDecision(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;save();v65Decision()}
@@ -12305,7 +12321,7 @@ function v65ShotOptions(m,p){
   const server=serverForCurrentState(m),own=server==='player',cont=trackingServeContinuation(m),base=['Vorhand','Rückhand','Volley'];
   if(p.kind==='error'){
     // As in V64, for an opponent error the recorded shot is the preceding own shot.
-    return [...(p.winner==='player'?(own&&!cont?['Aufschlag']:!own?['Return']:[]):(!own?['Return']:[])),...base,...((p.winner==='player'&&!own)||(p.winner==='opponent'&&own&&!m.mods.serve&&!v701OwnClassified(m,p))?['Doppelfehler']:[])];
+    return [...(p.winner==='player'?(own&&!cont?['Aufschlag']:!own?['Return']:[]):(!own?['Return']:[])),...base,...(!v71Classified(m,p)&&((p.winner==='player'&&!own)||(p.winner==='opponent'&&own&&!m.mods.serve))?['Doppelfehler']:[])];
   }
   return [...(p.winner===server?((own&&cont)?[]:['Aufschlag']):['Return']),...base];
 }
@@ -12318,7 +12334,8 @@ function v65ErrorShotMatrix(m,p){
   return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid v65-matrix" style="--cols:2">${pressures.map(([key,label])=>`<div class="v65-matrix-head ${p.errorPressure===key?'v65-col-active':''}">${esc(label)}</div>`).join('')}${cells}</div>${df}<p class="muted">Ein Klick erfasst Fehlerdruck und Schlagart.</p></section>`;
 }
 function v65SetShot(m,p,value){
-  p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;delete p.v65ReasonOpen;delete p.rallyExact;delete p.unforcedSituation;delete p.v70SituationOpen;m.court=null;m.rally=null;
+  const reasonRequested=!p.shot&&!!p.v65ReasonOpen;
+  p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;if(!reasonRequested)delete p.v65ReasonOpen;delete p.rallyExact;delete p.unforcedSituation;delete p.v70SituationOpen;m.court=null;m.rally=null;
 }
 function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
   const m=match(),p=m.pending;if(!v65PressureNeeded(m,p||{})||!['forced','unforced'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
@@ -12380,14 +12397,18 @@ function v65Details(auto=false){
   if(auto&&v65Ready(m,p)&&!v65Editing(m)){save();v65Commit(m);return}
   const actor=p.kind==='error'?(p.winner==='player'?m.opponent:m.player):(p.winner==='player'?m.player:m.opponent);
   const pressureLabels=[['forced','Forced'],['unforced','Unforced']];
-  const ownClassified=v701OwnClassified(m,p);
-  let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?(ownClassified?(p.errorPressure==='forced'?'Forced Error':'Unforced Error'):'Fehler'):'Winner'}</div>`;
-  if(v65PressureNeeded(m,p)&&!p.shot&&!ownClassified)body+=v65ErrorShotMatrix(m,p);
+  const classified=v71Classified(m,p);
+  let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?(classified?(p.errorPressure==='forced'?'Forced Error':'Unforced Error'):'Fehler'):'Winner'}</div>`;
+  if(v65PressureNeeded(m,p)&&!p.shot&&!classified)body+=v65ErrorShotMatrix(m,p);
   else {
     const shots=v65ShotOptions(m,p);
     const title=p.kind==='error'&&p.winner==='player'?'Eigener Schlag vor Gegnerfehler':'Schlagart';
-    const chosen=p.shot+(p.shot==='Return'&&p.returnSide?' · '+p.returnSide:'')+(!ownClassified&&v65PressureNeeded(m,p)&&p.errorPressure?' · '+(p.errorPressure==='forced'?'Forced':'Unforced'):'');
-    body+=p.shot?`<div class="v65-chosen"><span>${esc(title)}: <b>${esc(chosen)}</b></span>${v65Button('Ändern',"v65ChangeShot()")}</div>`:v70ShotField(m,p,title,shots);
+    const chosen=p.shot+(p.shot==='Return'&&p.returnSide?' · '+p.returnSide:'')+(!classified&&v65PressureNeeded(m,p)&&p.errorPressure?' · '+(p.errorPressure==='forced'?'Forced':'Unforced'):'');
+    body+=p.shot?`<div class="v65-chosen"><span>${esc(title)}: <b>${esc(chosen)}</b></span>${v65Button('Ändern',"v65ChangeShot()")}</div>`:v71ShotField(m,p,title,shots);
+  }
+  if(!p.shot&&p.kind==='error'&&v65Mode(m)==='quick'){
+    if(v65ErrorReasonNeeded(m,p))body+=`<div class="v65-optional v70-option">${v65Button(p.v65ReasonOpen?'Ursache aktiv · abwählen':'+ Ursache ergänzen',"v71TogglePreReason()",!!p.v65ReasonOpen)}</div>`;
+    body+=v70ErrorToggleHtml(m);
   }
   if(p.shot){
     if(v65Mode(m)==='full'){
@@ -12416,7 +12437,11 @@ function v65Details(auto=false){
       if(v70WantErrorType(m)||p.errorType)body+=v65Field('Fehlerart','errorType',['Netz','Seitenaus','Längenaus','Sonstiger Fehler','ns'].map(x=>[x,x==='ns'?'Nicht gesehen':x]),p.errorType,3);
       if(v65Mode(m)==='quick'&&!p.errorType)body+=v70ErrorToggleHtml(m);
     }
-    if(rallyOpts?.length>1)body+=v65Field('Ballwechsel · eigene Schläge','rally',rallyOpts.map(x=>[x,x==='ns'?'Nicht gesehen':x==='2–3'?'2–3 (alt)':x]),v69RallyChoice(m,p),3);
+    if(rallyOpts?.length>1){
+      const choice=v69RallyChoice(m,p);
+      if(rallyOpts.includes(choice)&&choice!=='2–3')body+=`<div class="v65-chosen"><span>Eigene Schläge: <b>${esc(choice==='ns'?'Nicht gesehen':choice==='2–3'?'2–3 (alt)':choice)}</b></span>${v65Button('Ändern',"v71ChangeRally()")}</div>`;
+      else body+=v65Field('Ballwechsel · eigene Schläge','rally',rallyOpts.map(x=>[x,x==='ns'?'Nicht gesehen':x==='2–3'?'2–3 (alt)':x]),choice,3);
+    }
     if(v65CourtNeeded(m,p))body+=v65CourtHtml(m,p);
   }
   if(v65Ready(m,p))body+=v65Button('Punkt übernehmen',"v65Commit(match())",false,'primary');
@@ -12894,6 +12919,45 @@ function v70ToggleErrorDetail(){if(trackingTransitionLocked)return;const m=match
 function v70OwnReturn(m,p){return serverForCurrentState(m)==='opponent'&&((p.kind==='winner'&&p.winner==='player')||(p.kind==='error'&&p.winner==='opponent'));}
 function v70ShotField(m,p,title,shots){
   return v65Grid(title,shots.flatMap(shot=>shot==='Return'&&v70OwnReturn(m,p)?['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`)): [v65Button(shot,`v65Pick('shot','${shot}',this)`)]).join(''),3);
+}
+// V71: only admissible shot/rally combinations are displayed; 2/3 are stored in the unchanged legacy bucket plus exact detail.
+function v71RallyCandidate(m,p,shot){
+  return v65RallyOptions({...m,rally:null},{...p,shot,rallyExact:null});
+}
+function v71ShotField(m,p,title,shots){
+  if(!m.mods.rally)return v70ShotField(m,p,title,shots);
+  const items=shots.map(shot=>({shot,opts:v71RallyCandidate(m,p,shot)}));
+  const multi=items.filter(x=>x.opts?.length>1);
+  if(!multi.length)return v70ShotField(m,p,title,shots);
+  const direct=items.filter(x=>!x.opts||x.opts.length===1).map(x=>x.shot);
+  const cols=['1','2','3','4–6','7+','ns'].filter(n=>multi.some(x=>x.opts.includes(n)));
+  const label={Vorhand:'VH',Rückhand:'RH',Volley:'Volley',Aufschlag:'Serve',Return:'Return'};
+  const display=n=>n==='ns'?'?':n;
+  const titleDetail=p.kind==='error'&&p.winner==='player'?'Eigener Schlag davor + eigene Schlagzahl':'Schlagart + eigene Schlagzahl';
+  return (direct.length?v70ShotField(m,p,'Direktes Punktende',direct):'')+
+    `<section class="v65-block v71-rally-block"><h3>${esc(titleDetail)}</h3><div class="v71-rally-matrix" style="--rally-cols:${cols.length}"><div></div>${cols.map(n=>`<div class="v71-rally-head">${esc(display(n))}</div>`).join('')}${multi.map(({shot,opts})=>`<div class="v71-rally-label">${esc(label[shot]||shot)}</div>`+cols.map(n=>opts.includes(n)?v70MatrixCell(display(n),`v71ShotRallyPick('${shot}','${n}',this)`,shot+' · '+(n==='ns'?'Schlagzahl nicht gesehen':n+' eigene Schläge')):'<span class="v71-rally-impossible" aria-hidden="true">–</span>').join('')).join('')}</div><p class="v71-rally-note">? = Schlagzahl nicht gesehen · Aufschlag / Return zählt mit.</p></section>`;
+}
+function v71ShotRallyPick(shot,count,el){v65Action(el,()=>{
+  const m=match(),p=m.pending;
+  if(!p||p.shot||!m.mods.rally||!v65ShotOptions(m,p).includes(shot)||!v71RallyCandidate(m,p,shot)?.includes(count))return;
+  if(v65PressureNeeded(m,p)&&!v71Classified(m,p))return;
+  if(shot==='Return'||shot==='Aufschlag'||shot==='Doppelfehler')return;
+  v65SetShot(m,p,shot);if(!m.mods.errorPro)p.errorPressure=null;
+  if(count==='2'||count==='3'){m.rally='2–3';p.rallyExact=Number(count)}else{m.rally=count;delete p.rallyExact}
+  save();v65Details(true);
+})}
+function v71ChangeRally(){
+  if(trackingTransitionLocked)return;const m=match(),p=m?.pending;
+  if(!p||!(v65RallyOptions(m,p)?.length>1))return;
+  // Retain a historical 2–3 bucket until a new explicit value is chosen.
+  if(m.rally==='2–3'&&!v69ExactRally(p,m.rally)){v65Details(false);return}
+  m.rally=null;delete p.rallyExact;save();v65Details(false);
+}
+function v71TogglePreReason(){
+  if(trackingTransitionLocked)return;const m=match(),p=m?.pending;
+  if(!p||p.shot||v65Mode(m)!=='quick'||!v65ErrorReasonNeeded(m,p))return;
+  if(p.v65ReasonOpen)delete p.v65ReasonOpen;else p.v65ReasonOpen=true;
+  save();v65Details(false);
 }
 function v70ReturnPick(side,pressure,el){v65Action(el,()=>{
   const m=match(),p=m.pending;if(!p||!v70OwnReturn(m,p)||!v65ShotOptions(m,p).includes('Return')||!['Vorhand','Rückhand'].includes(side))return;
