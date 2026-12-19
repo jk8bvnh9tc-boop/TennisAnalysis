@@ -3193,13 +3193,20 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 .v67-data-note{border:1px solid var(--v66-line);background:var(--v66-soft);color:var(--v66-muted);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.45;overflow-wrap:anywhere;}.v67-data-note b{color:var(--v66-accent);font-size:12px}.v67-data-note p{margin:4px 0 0}.v67-focus-link{margin:10px 0;padding:12px;border:1px solid var(--v66-line);border-radius:12px;background:var(--v66-soft);font-size:13px;line-height:1.45;overflow-wrap:anywhere}.v67-focus-link button{margin-top:8px;}
 #v67-storage-alert{position:fixed;z-index:90;top:max(5px,env(safe-area-inset-top));left:8px;right:8px;max-width:680px;margin:auto;background:#fff2df;color:#512c14;border:2px solid #a85824;border-radius:12px;padding:12px;font-size:13px;box-shadow:0 3px 20px #0004;}#v67-storage-alert button{min-height:44px;padding:7px 10px;margin:7px 5px 0 0;color:#512c14;background:#fff;border:1px solid #a85824;font-size:12px;}#v67-storage-alert p{margin:4px 0;line-height:1.4;}
 
+
+/* V69 – compact mobile detail tables; reuse the current theme's text and border palette. */
+.v69-table-wrap{max-width:100%;overflow-x:auto;margin:6px 0}
+.v69-table-wrap .rally-matrix{table-layout:fixed;width:100%;word-break:normal;overflow-wrap:anywhere}
+.v69-table-wrap .rally-matrix th{font-size:10px;line-height:1.2}
+.v69-table-wrap .rally-matrix td{font-variant-numeric:tabular-nums;line-height:1.3}
+.v69-hint{margin:0 0 7px;font-size:11px}
 </style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
 <style id="v665-css">
 .v665-card h2,.v665-card h3{margin:.5rem 0 .65rem;line-height:1.3}.v665-card p{line-height:1.5;margin:.5rem 0 .8rem}.v665-card .primary{width:100%;margin-top:.5rem}.v665-summary{border:1px solid var(--border,#85968a);border-radius:12px;padding:14px;margin-top:12px}.v665-question{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;text-align:left;width:100%;align-items:center;margin-top:8px;padding:12px;min-height:64px}.v665-question b,.v665-question small{display:block;white-space:normal;line-height:1.35}.v665-question small{font-weight:400;margin-top:5px;opacity:.82}.v665-no{font-size:13px;font-weight:800}.v665-question i{font-size:24px;font-style:normal}.v665-evidence{margin-top:12px;border-top:1px solid var(--border,#85968a);padding-top:10px;font-size:13px}.v665-evidence summary{cursor:pointer;font-weight:700;min-height:32px}.v665-switch{font-size:14px}.v665-court{margin:12px auto;text-align:center;max-width:290px}.v665-court svg{width:100%;height:auto;max-height:230px}.v665-court figcaption{font-size:12px;opacity:.85;line-height:1.4}.v665-feedback{display:grid;gap:6px;margin-top:8px}.v665-feedback button{min-height:44px;padding:8px;font-size:13px}.v665-review{border-top:1px solid var(--border,#85968a);padding-top:12px;margin-top:10px}.v665-card button{white-space:normal}.v665-quickplan{display:grid;gap:6px;margin:12px 0}.v665-quickplan button{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:44px;font-size:14px}.v665-quickplan b{font-size:17px}.v665-plan{scroll-margin-top:12px}.v665-summary .v66-note{margin:4px 0}.v665-card .v66-note{font-size:12px}.v665-card .scout-actions{display:grid;grid-template-columns:1fr 1fr}.v665-card .scout-actions button{margin:0;min-height:48px}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V67.0 (Design V68.2)';
+const APP_VERSION='Beta 1.0 · V69.0';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -6845,7 +6852,9 @@ function reportRallyPage(m){
   ${courtPatterns.length?`<div class="report-section"><div class="report-section-head"><div class="report-section-title">Court-Muster nach Ballwechsellänge</div><div class="report-section-note">nur n≥6</div></div><div class="report-two">${courtPatterns.map(x=>`<div class="report-mini-card"><div class="report-mini-title">${esc(x.label)} eigene Schläge · n=${x.n}</div><div class="report-mini-sub" style="font-size:7px;color:#294638">${esc(x.text)}</div></div>`).join('')}</div></div>`:''}
 
   <div class="report-data-note">Ballwechsellänge = eigene Schlagzahl gemäß MatchDNA-Erfassung. Court-Muster enthalten nur punkterzeugende Bälle mit Court-Daten und werden erst ab n=6 dargestellt.</div>`;
-  return reportFrame(m,'Matchanalyse · Einzelanalyse','Ballwechsel',body);
+  const exact=v69RallyDetail(m);
+  if(!exact.known)return reportFrame(m,'Matchanalyse · Einzelanalyse','Ballwechsel',body);
+  return reportFrame(m,'Matchanalyse · Einzelanalyse','Ballwechsel',body,'Seite 1/2')+reportContinuationFrame(m,'Ballwechsel · Detail 2 / 3',v69RallyReportBody(exact),2,2);
 }
 
 function openRallyReport(matchId){
@@ -6984,7 +6993,9 @@ function reportErrorPage(m){
   </div>
 
   <div class="report-data-note">Der Report enthält sowohl das ausgewählte Match als auch das kumulierte Fehlerbild der aktuell verwendeten Entwicklungsmatches. Ältere Returnfehler können ohne gespeicherte VH/RH-Seite enthalten sein. Fehleranalyse-Pro-Werte werden nur für Punkte ausgewiesen, die mit V63 oder neuer entsprechend klassifiziert wurden.</div>`;
-  return reportFrame(m,'Matchanalyse · Einzelanalyse','Fehleranalyse',body);
+  const situ=v69SituationStats([m]),cumSitu=v69SituationStats(cumulativeMatches);
+  if(!situ.known&&!cumSitu.known)return reportFrame(m,'Matchanalyse · Einzelanalyse','Fehleranalyse',body);
+  return reportFrame(m,'Matchanalyse · Einzelanalyse','Fehleranalyse',body,'Seite 1/2')+reportContinuationFrame(m,'Fehleranalyse · Spielsituation',v69SituationReportBody(situ,cumSitu),2,2);
 }
 
 function openErrorReport(matchId){
@@ -7672,6 +7683,7 @@ function errorProPanel(matches){
       <div><span>Klassifiziert</span><b>${s.classified}/${s.eligible} · ${s.coverage}%</b></div>
     </div>
     ${s.unforced?`<div class="section" style="margin-top:12px">Unforced · Hauptgrund</div><div class="error-pro-reasons">${reasonRows}</div>`:''}
+    ${v69SituationPanel(matches)}
     <div class="muted" style="margin-top:10px">Diese Ursachenübersicht betrachtet eigene Fehler ohne Doppelfehler. Die neue Stabilitätskennzahl berücksichtigt auch ausdrücklich als Unforced erfasste Doppelfehler. Forced/Unforced beschreibt situativen Druck, nicht die technische Qualität des Schlags.</div>
   </div>`;
 }
@@ -7699,7 +7711,7 @@ function dev60OverallErrorInsight(matches){
 }
 
 function errorAnalysis(matchId){
-  const eligible=analysisSort(state.matches.filter(m=>dev60OwnErrorRows([m]).some(p=>DEV60_ERROR_TYPES.includes(p.errorType))));
+  const eligible=analysisSort(state.matches.filter(m=>dev60OwnErrorRows([m]).some(p=>DEV60_ERROR_TYPES.includes(p.errorType)||v69SituationEligible(p)&&v69SituationKnown(p))));
   if(!eligible.length){
     shell('Fehleranalyse',`<div class="card"><p class="muted">Noch keine passenden eigenen Fehler mit konkreter Fehlerart vorhanden.</p><button class="primary" onclick="backToAnalysis()">ZURÜCK ZUR ANALYSE</button></div>`,'analysis');
     return;
@@ -8175,6 +8187,7 @@ function rallyAnalysis(matchId){
     ${v51ModuleHero('rally')}
     ${developmentFocusBanner('rally')}
         <div class="card serve-section-card"><div class="serve-section-head"><div class="serve-section-title">Verteilung der Ballwechsellängen</div><div class="serve-pill">n=${total}</div></div>${(()=>{const x=rallyDistributionInsight(m);return chartInsight(x.fact,x.interp)})()}${rallyDistribution(m)}<div class="serve-side"><div class="stroke-note">Anteil jeder Ballwechsellänge an allen erfassten Ballwechseln. Die vier Anteile ergeben zusammen 100%.</div></div></div>
+    ${v69RallyPanel(m)}
     <div class="card serve-section-card"><div class="serve-section-head"><div class="serve-section-title">Erfolg je Ballwechsellänge</div></div>${(()=>{const x=rallySuccessInsight(m);return chartInsight(x.fact,x.interp)})()}${rallySuccessCards(m)}<div class="serve-side"><div class="stroke-note">Die Kacheln zeigen die Punktgewinnquote sowie gewonnen/verloren und n. Automatische Vergleiche erfolgen erst, wenn mindestens drei Ballwechsellängen jeweils n≥5 erreichen.</div></div></div>
     <div class="card serve-section-card"><div class="serve-section-head"><div class="serve-section-title">Wie enden die Punkte?</div></div>${(()=>{const x=rallyDecisionInsight(m);return chartInsight(x.fact,x.interp)})()}${rallyDecisionStacks(m)}</div>
     <div class="card serve-section-card"><div class="serve-section-head"><div class="serve-section-title">VH / RH nach Ballwechsellänge</div></div>${(()=>{const x=rallyStrokeInsight(m);return chartInsight(x.fact,x.interp)})()}${rallyStrokeMatrix(m)}</div>
@@ -12264,7 +12277,7 @@ function v65ErrorShotMatrix(m,p){
   return `<section class="v65-block"><h3>${esc(title)}</h3><div class="v65-grid v65-matrix" style="--cols:2">${pressures.map(([key,label])=>`<div class="v65-matrix-head ${p.errorPressure===key?'v65-col-active':''}">${esc(label)}</div>`).join('')}${cells}</div>${df}<p class="muted">Ein Klick erfasst Fehlerdruck und Schlagart.</p></section>`;
 }
 function v65SetShot(m,p,value){
-  p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;delete p.v65ReasonOpen;m.court=null;m.rally=null;
+  p.shot=value;p.errorType=null;p.returnSide=null;p.unforcedReason=null;p.serve=null;delete p.opponentServeDetail;delete p.v65ReasonOpen;delete p.rallyExact;delete p.unforcedSituation;m.court=null;m.rally=null;
 }
 function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
   const m=match(),p=m.pending;if(!v65PressureNeeded(m,p||{})||!['forced','unforced'].includes(pressure)||!v65ShotOptions(m,p).includes(shot))return;
@@ -12274,7 +12287,9 @@ function v65RallyOptions(m,p){
   if(!m.mods.rally||p.shot==='Doppelfehler')return null;
   if(p.shot==='Return'||(p.kind==='winner'&&p.shot==='Aufschlag'&&!trackingNeutralServeRally(m))||(p.winner==='player'&&p.kind==='error'&&p.shot==='Aufschlag'&&serverForCurrentState(m)==='player'))return ['1'];
   const minTwo=trackingNeutralServeRally(m)||(serverForCurrentState(m)==='opponent'&&['Vorhand','Rückhand','Volley'].includes(p.shot)&&(p.kind==='error'||p.winner==='player'));
-  return minTwo?['2–3','4–6','7+','ns']:['1','2–3','4–6','7+','ns'];
+  // Only an already stored coarse value may remain coarse, e.g. when editing a V68 point.
+  const early=['2','3',...(m.rally==='2–3'&&!v69ExactRally(p,m.rally)?['2–3']:[])];
+  return minTwo?[...early,'4–6','7+','ns']:['1',...early,'4–6','7+','ns'];
 }
 function v65CourtNeeded(m,p){return !!(m.mods.court&&p.shot&&p.shot!=='Doppelfehler'&&!(m.mods.serve&&serverForCurrentState(m)==='player'&&p.shot==='Aufschlag'&&m.serveDraft?.complete)&&(p.kind==='winner'||p.winner==='player'))}
 function v65CourtHtml(m,p){
@@ -12292,8 +12307,9 @@ function v65Ready(m,p){
   if(p.kind==='error'&&!p.errorType)return false;
   if((isOwnReturnError(m,p)||isOwnReturnWinner(m,p))&&!p.returnSide)return false;
   if(v65ErrorReasonNeeded(m,p)&&(v65Mode(m)==='full'||p.v65ReasonOpen)&&!p.unforcedReason)return false;
+  if(v69SituationNeeded(m,p)&&v65Mode(m)==='full'&&!v65Editing(m)&&!v69SituationKnown(p))return false;
   if(v65CourtNeeded(m,p)&&(m.court===null||m.court===undefined))return false;
-  if(v65RallyOptions(m,p)&&!m.rally)return false;
+  const rallyOpts=v65RallyOptions(m,p);if(rallyOpts&&!rallyOpts.includes(v69RallyChoice(m,p)))return false;
   return true;
 }
 function v65Commit(m){if(!m||m.paused||m.finished||trackingTransitionLocked||!v65Ready(m,m.pending))return;delete m.pending.v65ReasonOpen;finishPoint()}
@@ -12309,7 +12325,10 @@ function v65Details(auto=false){
     }
   }
   const rallyOpts=p.shot?v65RallyOptions(m,p):null;
-  if(rallyOpts?.length===1)m.rally=rallyOpts[0];else if(!rallyOpts||!rallyOpts.includes(m.rally))m.rally=null;
+  if(rallyOpts?.length===1){m.rally=rallyOpts[0];delete p.rallyExact;}
+  else if(!rallyOpts||!rallyOpts.includes(v69RallyChoice(m,p))){m.rally=null;delete p.rallyExact;}
+  if(m.rally!=='2–3')delete p.rallyExact;
+  if(!v69SituationNeeded(m,p))delete p.unforcedSituation;
   if(!v65CourtNeeded(m,p))m.court=null;
   if(auto&&v65Ready(m,p)&&!v65Editing(m)){save();v65Commit(m);return}
   const actor=p.kind==='error'?(p.winner==='player'?m.opponent:m.player):(p.winner==='player'?m.player:m.opponent);
@@ -12328,22 +12347,31 @@ function v65Details(auto=false){
       if(v65Mode(m)==='full'||p.v65ReasonOpen||p.unforcedReason)body+=v65Field('Hauptgrund'+(v65Mode(m)==='quick'?' · optional':''),'unforcedReason',[...Object.entries(ERROR_PRO_REASON_LABELS),['ns','Nicht eindeutig']],p.unforcedReason,3);
       else body+=`<div class="v65-optional">${v65Button('+ Ursache ergänzen (optional)',"v65OpenReason()")}</div>`;
     }
+    if(v69SituationNeeded(m,p)&&(v65Mode(m)==='full'||v69SituationKnown(p)))body+=v65Field('Spielsituation vor dem Fehler','unforcedSituation',Object.entries(V69_SITUATIONS),p.unforcedSituation,3)+'<p class="muted v69-hint">Angriff = klare Gelegenheit · neutral = ausgeglichen · Defensive = unter Druck, Ball noch kontrollierbar.</p>';
     if(p.kind==='error')body+=v65Field('Fehlerart','errorType',['Netz','Seitenaus','Längenaus','Sonstiger Fehler','ns'].map(x=>[x,x==='ns'?'Nicht gesehen':x]),p.errorType,3);
-    if(rallyOpts?.length>1)body+=v65Field('Ballwechsel · eigene Schläge','rally',rallyOpts.map(x=>[x,x==='ns'?'Nicht gesehen':x]),m.rally,3);
+    if(rallyOpts?.length>1)body+=v65Field('Ballwechsel · eigene Schläge','rally',rallyOpts.map(x=>[x,x==='ns'?'Nicht gesehen':x==='2–3'?'2–3 (alt)':x]),v69RallyChoice(m,p),3);
     if(v65CourtNeeded(m,p))body+=v65CourtHtml(m,p);
   }
   if(v65Ready(m,p))body+=v65Button('Punkt übernehmen',"v65Commit(match())",false,'primary');
   save();v65Shell(m,body+v664UnknownButtons(m),'v65BackDecision()');
 }
-function v65ChangeShot(){if(trackingTransitionLocked)return;const m=match(),p=m.pending;p.shot=null;p.returnSide=null;p.errorType=null;p.serve=null;p.unforcedReason=null;delete p.v65ReasonOpen;delete p.opponentServeDetail;m.court=null;m.rally=null;save();v65Details(false)}
+function v65ChangeShot(){if(trackingTransitionLocked)return;const m=match(),p=m.pending;p.shot=null;p.returnSide=null;p.errorType=null;p.serve=null;p.unforcedReason=null;delete p.v65ReasonOpen;delete p.opponentServeDetail;delete p.rallyExact;delete p.unforcedSituation;m.court=null;m.rally=null;save();v65Details(false)}
 function v65OpenReason(){if(trackingTransitionLocked)return;match().pending.v65ReasonOpen=true;save();v65Details(false)}
 function v65Pick(key,value,el){v65Action(el,()=>{
   const m=match(),p=m.pending;if(!p)return;
-  if(key==='court'||key==='rally')m[key]=value;
+  if(key==='court')m.court=value;
+  else if(key==='rally'){
+    if(!v65RallyOptions(m,p)?.includes(value))return;
+    if(value==='2'||value==='3'){m.rally='2–3';p.rallyExact=Number(value);}
+    else{m.rally=value;delete p.rallyExact;}
+  }else if(key==='unforcedSituation'){
+    if(!v69SituationNeeded(m,p)||!Object.hasOwn(V69_SITUATIONS,value))return;
+    p.unforcedSituation=value;
+  }
   else if(key==='shot'){
     if(!v65ShotOptions(m,p).includes(value))return;
     v65SetShot(m,p,value);if(!m.mods.errorPro)p.errorPressure=null;
-  }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p)||!['forced','unforced'].includes(value))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen}}
+  }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p)||!['forced','unforced'].includes(value))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen;delete p.unforcedSituation}}
   else if(key==='oppFirst'||key==='oppSecond'){const d=opponentDoubleFaultDetail(m);d[key==='oppFirst'?'first':'second']={in:false,errorType:value}}
   else p[key]=value;
   save();v65Details(true);
@@ -12684,7 +12712,7 @@ function v666GameModel(m){const pts=m.points||[],gaps=v666Gaps(m),rows=[],start=
  const eligible=rows.filter(r=>r.type==='game'&&r.complete&&!r.partial&&!r.tb&&r.server);return {rows,uncertain,breaks:eligible.filter(r=>r.server==='opponent'&&r.won).length,losses:eligible.filter(r=>r.server==='player'&&!r.won).length,love:eligible.filter(r=>r.won&&r.points.length===4&&r.points.every(p=>p.winner==='player')).length,eligible:eligible.length,seenPoints};
 }
 function v666PointTitle(m,p){if(!p||!v666Side(p.winner))return 'Punktgewinner nicht erfasst';const won=p.winner==='player',name=won?m.player:m.opponent,loser=won?m.opponent:m.player;if(p.kind==='winner')return `${name} · ${p.shot&&p.shot!=='ns'?p.shot+'-':''}Winner`;if(p.kind==='error'){if(p.shot==='Doppelfehler')return `${loser} · Doppelfehler`;return `${loser} · Fehler${hasProductAccess('errors')&&['forced','unforced'].includes(p.errorPressure)?' · '+(p.errorPressure==='forced'?'Forced':'Unforced'):''}${!won&&p.shot&&p.shot!=='ns'?' · '+p.shot:''}`;}return `${name} · Punktgewinn (Art nicht erfasst)`;}
-function v666PointDetails(m,pe){const p=m.points[pe.idx]||{},a=[];if(pe.server)a.push(['Aufschlag',pe.server==='player'?m.player:m.opponent]);if(pe.before)a.push(['Punktestand',pe.before+' → '+pe.after]);if(p.kind==='error'&&p.winner==='player'&&p.shot&&p.shot!=='Doppelfehler'&&p.shot!=='ns'){const direct=p.serveDetail&&serveUsed(p.serveDetail)?.data?.effect==='direct';a.push(direct?['Punktentscheidung','Gegnerischer Returnfehler']:['Eigener Schlag davor',p.shot]);}if(p.errorType&&p.errorType!=='ns'&&hasProductAccess('errors'))a.push(['Fehlerart',p.errorType]);if(p.returnSide&&p.returnSide!=='ns'&&hasProductAccess('errors'))a.push(['Returnseite',p.returnSide]);if(p.unforcedReason&&hasProductAccess('errors')&&ERROR_PRO_REASON_LABELS[p.unforcedReason])a.push(['Dokumentierter Grund',ERROR_PRO_REASON_LABELS[p.unforcedReason]]);if(p.rally&&p.rally!=='ns'&&hasProductAccess('rally'))a.push(['Eigene Schläge',p.rally]);if(Number.isInteger(p.court)&&p.court>=0&&p.court<=8&&hasProductAccess('court'))a.push(['Platzierung',`${['kurz','mittlere Länge','tief'][Math.floor(p.court/3)]} · ${['links','Mitte','rechts'][p.court%3]}`]);if(hasProductAccess('serve')){const u=serveUsed(p.serveDetail);if(u)a.push(['Eigener Aufschlag',u.no+'. Aufschlag im Feld'+(['T','Mitte','Außen'].includes(u.data.placement)?' · '+u.data.placement:'')]);if(p.shot==='Doppelfehler'&&p.winner==='opponent'&&p.serveDetail?.first?.in===false&&p.serveDetail?.second?.in===false)a.push(['Aufschlagfehler',[p.serveDetail.first.errorType,p.serveDetail.second.errorType].filter(Boolean).join(' / ')||'Beide Aufschläge verfehlt']);}return `<div class="v666-point-detail"><div class="v666-kicker">ERFASSTER PUNKT ${pe.idx+1}</div><b>${esc(v666PointTitle(m,p))}</b>${a.map(([k,v])=>`<div class="v666-point-line"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;}
+function v666PointDetails(m,pe){const p=m.points[pe.idx]||{},a=[];if(pe.server)a.push(['Aufschlag',pe.server==='player'?m.player:m.opponent]);if(pe.before)a.push(['Punktestand',pe.before+' → '+pe.after]);if(p.kind==='error'&&p.winner==='player'&&p.shot&&p.shot!=='Doppelfehler'&&p.shot!=='ns'){const direct=p.serveDetail&&serveUsed(p.serveDetail)?.data?.effect==='direct';a.push(direct?['Punktentscheidung','Gegnerischer Returnfehler']:['Eigener Schlag davor',p.shot]);}if(p.errorType&&p.errorType!=='ns'&&hasProductAccess('errors'))a.push(['Fehlerart',p.errorType]);if(p.returnSide&&p.returnSide!=='ns'&&hasProductAccess('errors'))a.push(['Returnseite',p.returnSide]);if(p.unforcedReason&&hasProductAccess('errors')&&ERROR_PRO_REASON_LABELS[p.unforcedReason])a.push(['Dokumentierter Grund',ERROR_PRO_REASON_LABELS[p.unforcedReason]]);if(v69SituationEligible(p)&&v69SituationKnown(p)&&hasProductAccess('errors'))a.push(['Spielsituation',V69_SITUATIONS[p.unforcedSituation]]);if(p.rally&&p.rally!=='ns'&&hasProductAccess('rally'))a.push(['Eigene Schläge',v69ExactRally(p,p.rally)||p.rally]);if(Number.isInteger(p.court)&&p.court>=0&&p.court<=8&&hasProductAccess('court'))a.push(['Platzierung',`${['kurz','mittlere Länge','tief'][Math.floor(p.court/3)]} · ${['links','Mitte','rechts'][p.court%3]}`]);if(hasProductAccess('serve')){const u=serveUsed(p.serveDetail);if(u)a.push(['Eigener Aufschlag',u.no+'. Aufschlag im Feld'+(['T','Mitte','Außen'].includes(u.data.placement)?' · '+u.data.placement:'')]);if(p.shot==='Doppelfehler'&&p.winner==='opponent'&&p.serveDetail?.first?.in===false&&p.serveDetail?.second?.in===false)a.push(['Aufschlagfehler',[p.serveDetail.first.errorType,p.serveDetail.second.errorType].filter(Boolean).join(' / ')||'Beide Aufschläge verfehlt']);}return `<div class="v666-point-detail"><div class="v666-kicker">ERFASSTER PUNKT ${pe.idx+1}</div><b>${esc(v666PointTitle(m,p))}</b>${a.map(([k,v])=>`<div class="v666-point-line"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;}
 function v666GamesHtml(m,model=v666GameModel(m)){let lastSet=null;const body=model.rows.map((r,j)=>{if(r.type==='gap')return `<div class="v666-gap"><b>Erfassungslücke</b><span>${esc(r.label)}${r.score?' · '+esc(r.score):''}</span></div>`;let head='';if(r.set&&r.set!==lastSet){lastSet=r.set;const last=model.rows.find(x=>x.type==='game'&&x.set===r.set&&x.setResult),final=last?.setResult;head=`<h3 class="v666-set">${r.set}. Satz${r.mtb?' · Match-Tiebreak':''}${final?`<span>${esc(final)}</span>`:''}</h3>`;}const raw=r.type==='raw',regular=!raw&&!r.tb,known=regular&&r.complete&&!r.partial&&r.server,br=known&&r.server==='opponent'&&r.won,loss=known&&r.server==='player'&&!r.won;const label=raw?'Erfasste Punkte':r.mtb?'Match-Tiebreak':r.tb?'Tiebreak':`Spiel ${r.number}`;const sub=raw?'Spielzuordnung nicht sicher':r.tb?'Wechselnder Aufschlag':r.server==='player'?'Eigener Aufschlag':r.server==='opponent'?'Returnspiel':'Aufschläger nicht bekannt';const score=raw?'':r.complete?r.score:(r.pointScore||'');return `${head}<div class="v666-game" data-v666-row="${j}"><div class="v666-game-head"><div><b>${label}</b><small>${sub}${!raw&&r.partial?' · teilweise erfasst / offen':''}</small></div><div class="v666-game-result">${br?'<span class="v666-positive">BREAK</span>':loss?'<span class="v666-negative">BREAKVERLUST</span>':''}${score?`<strong class="${r.complete?(r.won?'win':'loss'):''}">${esc(score)}</strong>`:''}</div></div>${!raw&&r.tb&&r.complete&&!r.mtb?`<small class="v666-note">Tiebreak ${esc(r.pointScore)} · Satz ${esc(r.score)}</small>`:''}<div class="v666-points">${r.points.map((p,i)=>`<button type="button" class="v666-dot ${p.winner==='player'?'win':p.winner==='opponent'?'loss':'unknown'}" aria-label="Erfasster Punkt ${p.idx+1}: ${p.winner==='player'?'gewonnen':p.winner==='opponent'?'verloren':'unbekannt'}" aria-expanded="false" data-v666-point="${p.idx}" onclick="v666ShowPoint(this,${j},${p.idx})">${i+1}</button>`).join('')}</div><div class="v666-point-slot"></div></div>`;}).join('');
  const stat=(l,n,c)=>`<div><small>${l}</small><strong class="${c}">${model.eligible?n:'—'}</strong></div>`;return `<section class="v666-new"><h3>Dein Match – Spiel für Spiel</h3><div class="v666-game-key"><span><i class="win"></i> Punktgewinn</span><span><i class="loss"></i> Punktverlust</span></div><p class="v666-note">Punkt antippen für die erfassten Details.${normalSetStartGames(m).some(Boolean)?' Vorgegebene Startspiele enthalten keine erfassten Punkte.':''}</p>${model.uncertain?'<div class="v666-gap"><b>Spielzuordnung eingeschränkt</b><span>Die gespeicherten Angaben reichen nicht für eine sichere vollständige Rekonstruktion.</span></div>':''}${body||'<p class="v666-note">Noch keine erfassten Punkte.</p>'}${m.manualSets?.length?'<div class="v666-gap"><b>Endergebnis manuell ergänzt</b><span>Die Übersicht zeigt nur tatsächlich erfasste Punkte; fehlende Spiele werden nicht nachträglich erfunden.</span></div>':''}<div class="v666-game-stats">${stat('Breaks',model.breaks,'v666-positive')}${stat('Breakverluste',model.losses,'v666-negative')}${stat('Zu-null-Spiele',model.love,'')}</div><p class="v666-note">Nur vollständig rekonstruierbare reguläre Spiele mit bekanntem Aufschläger (${model.eligible}); Zu-null-Spiele zählen eigene 4:0-Spielgewinne. Tiebreaks und Lücken werden nicht mitgezählt.</p></section>`;}
 let v666CurrentMatch=null,v666CurrentModel=null;
@@ -12701,6 +12729,69 @@ function v662TrainingPlan(m){const d=v67PointData(m),items=v662TrainingPlan670Ba
 function v67FocusLink(){if(!hasProductAccess('development'))return '';const f=currentDevelopmentFocus();if(!f)return '';return `<div class="v67-focus-link"><b>Dein aktives Entwicklungsziel: ${esc(f.title||DEV_FOCUS_DEFS[f.id]?.title||'Trainingsschwerpunkt')}</b><p>Die Vorschläge hier betreffen dieses einzelne Match. Ein neuer Hinweis ersetzt dein bisheriges Ziel nicht.</p><button class="v66-open" onclick="developmentFocusDetail()">Aktuelles Ziel ansehen ›</button></div>`;}
 function v67StorageBanner(){let el=document.getElementById('v67-storage-alert');if(!v67StorageIssue){el?.remove();return;}if(!el){el=document.createElement('aside');el.id='v67-storage-alert';el.setAttribute('role','alert');document.body.appendChild(el);}el.innerHTML=`<b>Datensicherung erforderlich</b><p>${esc(v67StorageIssue)}</p>${v67StorageBlocked?'<p>App nicht zurücksetzen. Bestehende Daten zuerst sichern. Der Originalstand kann auch Kontodaten enthalten; vertraulich behandeln.</p><button onclick="v67DownloadRecovery()">Lokalen Originalstand sichern</button>':'<button onclick="exportMatchDataJson()">Matchdaten sichern</button><button onclick="save()">Speichern erneut versuchen</button>'}`;}
 function v67DownloadRecovery(){if(v67RawRecovery===null){toast('Lokaler Originalstand nicht lesbar.');return;}const url=URL.createObjectURL(new Blob([v67RawRecovery],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='MatchDNA-Lokalsicherung-vertraulich.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+
+// V69 — Situationsklassifizierung und exakte frühe Rallyes.
+// Die Grobgruppe 2–3 bleibt unverändert gespeichert; Altwerte werden niemals aufgeteilt.
+const V69_SITUATIONS=Object.freeze({attack:'Angriff',neutral:'Neutral',defense:'Defensive'});
+function v69SituationKnown(p){return !!p&&Object.hasOwn(V69_SITUATIONS,p.unforcedSituation);}
+function v69SituationEligible(p){return !!p&&p.winner==='opponent'&&p.kind==='error'&&p.errorPressure==='unforced'&&['Vorhand','Rückhand','Volley'].includes(p.shot);}
+function v69SituationNeeded(m,p){return !!m?.mods?.errorPro&&v69SituationEligible(p);}
+function v69ExactRally(p,rally){return rally==='2–3'&&[2,3].includes(p?.rallyExact)?p.rallyExact:null;}
+function v69RallyChoice(m,p){const exact=v69ExactRally(p,m.rally);return exact?String(exact):m.rally;}
+function v69SituationStats(matches){
+  const valid=(matches||[]).flatMap(m=>(m?.points||[]).filter(v69SituationEligible));
+  const known=valid.filter(v69SituationKnown);
+  const rows=Object.entries(V69_SITUATIONS).map(([key,label])=>{
+    const a=known.filter(p=>p.unforcedSituation===key);
+    return {key,label,n:a.length,shots:['Vorhand','Rückhand','Volley'].map(shot=>a.filter(p=>p.shot===shot).length)};
+  });
+  return {rows,eligible:valid.length,known:known.length,missing:valid.length-known.length};
+}
+function v69SituationTable(s,report=false){
+  const cls=report?'report-table':'rally-matrix';
+  const num=report?' class="num"':'';
+  return `<table class="${cls}"><thead><tr><th>Situation</th><th${num}>VH</th><th${num}>RH</th><th${num}>Volley</th><th${num}>Gesamt</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td><b>${esc(r.label)}</b></td>${r.shots.map(n=>`<td${num}>${s.known?n:'–'}</td>`).join('')}<td${num}><b>${s.known?r.n:'–'}</b>${s.known?' · '+pct(r.n,s.known)+'%':''}</td></tr>`).join('')}</tbody></table>`;
+}
+function v69SituationCoverage(s){return `${s.known}/${s.eligible} bekannte eigene Unforced Errors im Ballwechsel mit dokumentierter Spielsituation${s.missing?' · '+s.missing+' ohne Situationsangabe':''}.`;}
+function v69SituationPanel(matches){
+  const s=v69SituationStats(matches);if(!s.eligible)return '';
+  return `<div class="section" style="margin-top:16px">Unforced · Spielsituation</div><p class="muted" style="margin:5px 0 7px">${esc(v69SituationCoverage(s))}</p>${s.known?'<div class="v69-table-wrap">'+v69SituationTable(s)+'</div>':'<p class="muted">Noch keine Spielsituationen erfasst. Verfügbar im Full-Modus.</p>'}${s.known?'<p class="muted" style="margin:7px 0 0">Anteile an Unforced Errors mit Situationsangabe, keine Fehlerquoten der Spielsituationen. Aufschlag und Return werden separat erfasst.</p>':''}`;
+}
+function v69SituationReportBody(s,c){
+  const section=(title,x)=>`<div class="report-section"><div class="report-section-head"><div class="report-section-title">${title}</div><div class="report-section-note">${x.known}/${x.eligible} erfasst</div></div><div class="report-note-small">${esc(v69SituationCoverage(x))}</div>${v69SituationTable(x,true)}</div>`;
+  return section('Dieses Match',s)+section('Kumuliert · ausgewählte Entwicklungsmatches',c)+'<div class="report-data-note">Anteile nur unter Unforced Errors mit dokumentierter Spielsituation. Keine Fehlerquote je Spielsituation, weil die Anzahl aller Chancen bzw. Situationen nicht erfasst wird. Aufschlag und Return sind ausgeschlossen. Historische und Quick-Daten ohne Angabe werden nicht geschätzt.</div>';
+}
+function v69RallyDetail(m){
+  const early=(m?.points||[]).map((p,i)=>({p,i})).filter(({p})=>p?.rally==='2–3'&&['player','opponent'].includes(p.winner));
+  const known=early.filter(({p})=>v69ExactRally(p,p.rally));
+  const model=known.length?v666GameModel(m):null;
+  const servers=new Map();
+  if(model&&!model.uncertain)for(const r of model.rows)for(const p of r.points||[])if(['player','opponent'].includes(p.server))servers.set(p.idx,p.server);
+  const total=a=>{const n=a.length,w=a.filter(({p})=>p.winner==='player').length;return {n,w,l:n-w};};
+  const rows=[2,3,null].map(exact=>{
+    const a=early.filter(({p})=>v69ExactRally(p,p.rally)===exact);
+    return {label:exact===null?'2–3 (nicht getrennt)':String(exact),exact,...total(a),own:total(a.filter(x=>servers.get(x.i)==='player')),ret:total(a.filter(x=>servers.get(x.i)==='opponent')),unknown:total(a.filter(x=>!servers.has(x.i)))};
+  });
+  return {rows,known:known.length,total:early.length,legacy:early.length-known.length};
+}
+function v69RallyDetailTable(d,report=false){
+  const cls=report?'report-table':'rally-matrix',num=report?' class="num"':'';
+  return `<table class="${cls}"><thead><tr><th>Eigene Schläge</th><th${num}>Punkte</th><th${num}>Gewonnen</th><th${num}>Verloren</th><th${num}>Gewinn</th></tr></thead><tbody>${d.rows.filter(r=>r.exact!==null||r.n).map(r=>`<tr><td><b>${esc(r.label)}</b></td><td${num}>${r.n}</td><td${num}>${r.w}</td><td${num}>${r.l}</td><td${num}>${r.n?pct(r.w,r.n)+'%':'–'}</td></tr>`).join('')}</tbody></table>`;
+}
+function v69RallyServerTable(d,report=false){
+  const rows=d.rows.filter(r=>r.exact!==null),cls=report?'report-table':'rally-matrix',num=report?' class="num"':'';
+  if(!rows.some(r=>r.own.n||r.ret.n))return '';
+  const val=x=>x.n?`${x.w}/${x.n} · ${pct(x.w,x.n)}%`:'–';
+  return `<table class="${cls}"><thead><tr><th>Schläge</th><th${num}>Eig. Aufschlag</th><th${num}>Returnspiel</th><th${num}>Nicht zugeordnet</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.label}</b></td><td${num}>${val(r.own)}</td><td${num}>${val(r.ret)}</td><td${num}>${r.unknown.n}</td></tr>`).join('')}</tbody></table>`;
+}
+function v69RallyCoverage(d){return `${d.known}/${d.total} Punkte der Gruppe 2–3 exakt unterschieden${d.legacy?' · '+d.legacy+' nicht getrennt erfasst':''}.`;}
+function v69RallyPanel(m){
+  const d=v69RallyDetail(m);if(!d.total)return '';
+  return `<div class="card serve-section-card"><div class="serve-section-head"><div class="serve-section-title">Frühe Punktenden · 2 oder 3 Schläge</div></div><div class="serve-side"><p class="stroke-note">${esc(v69RallyCoverage(d))}</p>${d.known?'<div class="v69-table-wrap">'+v69RallyDetailTable(d)+'</div>':'<p class="muted">Noch keine getrennten Werte für 2 und 3 eigene Schläge vorhanden.</p>'}<div class="v69-table-wrap">${v69RallyServerTable(d)}</div><p class="stroke-note">Punktgewinn bei genau 2 bzw. 3 eigenen Schlägen (Aufschlag oder Return zählt mit). Das beschreibt das Punktende, nicht die Qualität des +1-Schlags. Bisherige Auswertungen behalten die gemeinsame Gruppe 2–3 bei.</p></div></div>`;
+}
+function v69RallyReportBody(d){
+  return `<div class="report-section"><div class="report-section-head"><div class="report-section-title">Frühe Punktenden · 2 oder 3 Schläge</div></div><div class="report-note-small">${esc(v69RallyCoverage(d))}</div>${v69RallyDetailTable(d,true)}${v69RallyServerTable(d,true)}</div><div class="report-data-note">Punktgewinn bei exakt 2 bzw. 3 eigenen Schlägen (inkl. Aufschlag bzw. Return). Aufschlag und Returnspiel nur bei sicherem Spielstand zugeordnet. Keine Bewertung der Qualität des +1-Schlags. Alte Daten werden weder aufgeteilt noch geschätzt.</div>`;
+}
 
 (function boot(){installTechnicalErrorCapture();applyAppearance();if(v67StorageBlocked){app.innerHTML='<div class="app"><main class="content" style="padding-top:200px"><div class="card"><h2>Deine Daten konnten nicht geladen werden.</h2><p>Der vorhandene Datenstand wird geschützt. Sichere ihn, bevor du die App erneut öffnest.</p><button class="primary" onclick="v67DownloadRecovery()">LOKALEN ORIGINALSTAND SICHERN</button><button class="secondary" style="margin-top:10px" onclick="location.reload()">ERNEUT LADEN</button></div></main></div>';v67StorageBanner();return;}ensureOpponentDatabase();const m=match();if(m)point();else if(player())home();else settings();maybeShowAppSplash();v67StorageBanner()})();
 </script></body></html>
