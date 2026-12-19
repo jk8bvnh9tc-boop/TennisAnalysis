@@ -3212,6 +3212,16 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 .v65-tracking .v65-decision .v70-standard-choices button{min-height:54px;font-size:13px}
 .v65-tracking .v65-main .v70-option button{min-height:37px;font-size:11px;font-weight:650}
 .v70-matrix-block{margin-bottom:8px}
+/* V70.1: separate own error outcomes and direct serve path. */
+.v701-decision-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}
+.v701-decision-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.v701-decision-col h3{text-align:center;font-size:12px;line-height:1.2;font-weight:850;margin:3px 0 1px;overflow-wrap:anywhere}
+.v65-tracking .v65-main .v701-decision-col button{width:100%;min-height:48px;font-size:13px;font-weight:800}
+.v65-tracking .v65-footer .v65-mode{line-height:1.12;text-align:center;min-width:76px}
+.v65-mode small{display:block;font-size:9px;font-weight:600;opacity:.8;margin-top:3px}
+.v701-remaining{font-size:11px;line-height:1.25;margin:1px 0 8px;opacity:.88}
+.v70-direct-zone h3{border-left-color:#388a4c}
+.v65-tracking .v70-direct-zone button{font-weight:850}
 @media(max-width:360px){.v70-matrix{gap:3px;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr))}.v70-matrix-heading,.v70-matrix-row{font-size:10px}.v65-tracking .v65-main .v70-matrix-cell{font-size:10px}}
 
 </style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
@@ -3220,7 +3230,7 @@ body.dark .v66-question,body.dark .v665-question{background:var(--v66-soft,#222d
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V70.0';
+const APP_VERSION='Beta 1.0 · V70.1';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -5280,7 +5290,7 @@ function serveCapture(){
         ${[
           ['Ass','ace'],
           ['Erzwungener Returnfehler','forcedReturnError'],
-          ['Neutraler Returnfehler','neutralReturnError'],
+          ['Unforced Returnfehler','neutralReturnError'],
           ['Angriffsreturn verfehlt','attackReturnError']
         ].map(([label,val])=>`<button class="${selected===val?'selected':''}" onclick="trackingServeCaptureSet(this,'${d.stage}','${val}')">${label}</button>`).join('')}
       </div>
@@ -6939,7 +6949,7 @@ function reportServePage(m){
   <div class="report-section">
     <div class="report-section-head"><div class="report-section-title">Wirkung</div><div class="report-section-note">n=${successful.length}</div></div>
     ${reportCompactBars(effectCounts,successful.length)}
-    ${directTypes.total?`<div class="report-note-small"><b>Direkte Punkte:</b> Ass ${directTypes.ace} · erzwungener Returnfehler ${directTypes.forced} · neutraler Returnfehler ${directTypes.neutral} · Angriffsreturn verfehlt ${directTypes.attack}${directTypes.legacy?` · Altbestand ${directTypes.legacy}`:''}</div>`:''}
+    ${directTypes.total?`<div class="report-note-small"><b>Direkte Punkte:</b> Ass ${directTypes.ace} · erzwungener Returnfehler ${directTypes.forced} · Returnfehler ohne Aufschlagdruck ${directTypes.neutral} · Angriffsreturn verfehlt ${directTypes.attack}${directTypes.legacy?` · Altbestand ${directTypes.legacy}`:''}</div>`:''}
   </div>
 
   <div class="report-section">
@@ -6947,7 +6957,7 @@ function reportServePage(m){
     <table class="report-table"><thead><tr><th>Fehlertyp</th><th class="num">1. Aufschlag</th><th class="num">Anteil 1.</th><th class="num">2. Aufschlag</th><th class="num">Anteil 2.</th></tr></thead><tbody>${cats.map(c=>`<tr><td>${esc(serveErrorCategoryLabel(c))}</td><td class="num">${firstErr.filter(x=>x===c).length}</td><td class="num">${firstErr.length?pct(firstErr.filter(x=>x===c).length,firstErr.length)+'%':'—'}</td><td class="num">${secondErr.filter(x=>x===c).length}</td><td class="num">${secondErr.length?pct(secondErr.filter(x=>x===c).length,secondErr.length)+'%':'—'}</td></tr>`).join('')}</tbody></table>
   </div>
 
-  <div class="report-data-note">Serve-Vorteil = Ass, erzwungener Returnfehler oder schwacher Return. Ein neutraler Returnfehler zählt nicht als Aufschlagdruck; ein verfehlter Angriffsreturn zeigt einen angreifbaren Aufschlag. Historische direkte Punkte ohne Untertyp bleiben rückwärtskompatibel. „Seitlich innen“ = Richtung T/Mittellinie, „seitlich außen“ = Richtung Seitenlinie.</div>`;
+  <div class="report-data-note">Serve-Vorteil = Ass, erzwungener Returnfehler oder schwacher Return. Ein Returnfehler ohne erkennbaren Aufschlagdruck zählt nicht als Aufschlagdruck; ein verfehlter Angriffsreturn zeigt einen angreifbaren Aufschlag. Historische direkte Punkte ohne Untertyp bleiben rückwärtskompatibel. „Seitlich innen“ = Richtung T/Mittellinie, „seitlich außen“ = Richtung Seitenlinie.</div>`;
   return reportFrame(m,'Matchanalyse · Einzelanalyse','Aufschlag',body);
 }
 
@@ -8330,8 +8340,8 @@ function serveEffectBlock(rows){
         </div>`;
       }).join('')}
     </div>`:'<div class="serve-side"><div class="serve-empty">Noch keine Daten.</div></div>'}
-    ${directTypes.total?`<div class="serve-side"><div class="stroke-note"><b>Direkte Punkte:</b> Ass ${directTypes.ace} · erzwungener Returnfehler ${directTypes.forced} · neutraler Returnfehler ${directTypes.neutral} · Angriffsreturn verfehlt ${directTypes.attack}${directTypes.legacy?` · Altbestand ${directTypes.legacy}`:''}</div></div>`:''}
-    <div class="serve-side"><div class="stroke-note">Für den <b>Serve-Vorteil</b> zählen Ass, erzwungener Returnfehler und schwacher Return. Ein neutraler Returnfehler wird nicht dem Aufschlag zugerechnet; ein verfehlter Angriffsreturn zeigt, dass der Aufschlag angreifbar war. Historische direkte Punkte ohne Untertyp bleiben rückwärtskompatibel.</div></div>
+    ${directTypes.total?`<div class="serve-side"><div class="stroke-note"><b>Direkte Punkte:</b> Ass ${directTypes.ace} · erzwungener Returnfehler ${directTypes.forced} · Returnfehler ohne Aufschlagdruck ${directTypes.neutral} · Angriffsreturn verfehlt ${directTypes.attack}${directTypes.legacy?` · Altbestand ${directTypes.legacy}`:''}</div></div>`:''}
+    <div class="serve-side"><div class="stroke-note">Für den <b>Serve-Vorteil</b> zählen Ass, erzwungener Returnfehler und schwacher Return. Ein Returnfehler ohne erkennbaren Aufschlagdruck wird nicht dem Aufschlag zugerechnet; ein verfehlter Angriffsreturn zeigt, dass der Aufschlag angreifbar war. Historische direkte Punkte ohne Untertyp bleiben rückwärtskompatibel.</div></div>
   </div>`;
 }
 
@@ -11780,7 +11790,7 @@ function opponentOwnMatchStatsHtml(o){
   ]:[];
   const returnEvidence=[];
   if(d.ownServeDirect.forcedReturnError)returnEvidence.push({label:'erzw. Returnfehler',n:d.ownServeDirect.forcedReturnError});
-  if(d.ownServeDirect.neutralReturnError)returnEvidence.push({label:'neutraler Returnfehler',n:d.ownServeDirect.neutralReturnError});
+  if(d.ownServeDirect.neutralReturnError)returnEvidence.push({label:'Returnfehler ohne Aufschlagdruck',n:d.ownServeDirect.neutralReturnError});
   if(d.ownServeDirect.attackReturnError)returnEvidence.push({label:'Angriffsreturn verfehlt',n:d.ownServeDirect.attackReturnError});
   if(d.ownServeDirect.strongReturn)returnEvidence.push({label:'starker Return',n:d.ownServeDirect.strongReturn});
   return `<div class="card">
@@ -12258,7 +12268,7 @@ function v65Grid(title,html,cols=3,extra=''){return `<section class="v65-block $
 function v65Field(title,key,values,current,cols=3){return v65Grid(title,values.map(([value,label])=>v65Button(label,`v65Pick('${key}','${value}',this)`,current===value)).join(''),cols)}
 function v65Shell(m,body,back){
   const previous=document.querySelector('.v65-main'),previousContext=previous?.querySelector('.v65-context')?.textContent,scrollTop=previous?.scrollTop||0;
-  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln">${v65Mode(m)==='full'?'FULL':'QUICK'} ⇄</button>${trackingFooter(back)}</div>`,'matches');
+  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln" aria-label="Aktiv: ${v65Mode(m).toUpperCase()}. Zu ${v65Mode(m)==='full'?'QUICK':'FULL'} wechseln">${v65Mode(m).toUpperCase()} aktiv<small>⇄ ${v65Mode(m)==='full'?'QUICK':'FULL'}</small></button>${trackingFooter(back)}</div>`,'matches');
   document.querySelector('.app')?.classList.add('tracking-mode','v65-tracking');
   const current=document.querySelector('.v65-main');
   if(previousContext&&current?.querySelector('.v65-context')?.textContent===previousContext)current.scrollTop=scrollTop;
@@ -12274,21 +12284,28 @@ function v65Editing(m){return m.editingPointIndex!==null&&m.editingPointIndex!==
 function v65Fresh(w,k){return {winner:w,kind:k,shot:null,serve:null,errorType:null,returnSide:null,errorPressure:null,unforcedReason:null}}
 function v65Decision(){
   const m=match(),p=m.pending||{},server=serverForCurrentState(m),pn=m.player,op=m.opponent;
-  const choices=[['player','winner',pn+' · Winner','won'],['opponent','winner',op+' · Winner','lost'],['opponent','error',pn+' · Fehler','lost'],['player','error',op+' · Fehler','won']];
-  const buttons=choices.map(([w,k,l,c])=>v65Button(l,`v65DecisionPick('${w}','${k}',this)`,p.winner===w&&p.kind===k,`v65-${c}`)).join('');
-  const df=server==='opponent'||!m.mods.serve;
-  const direct=df?`<div class="v65-shortcut">${v65Button((server==='player'?pn:op)+' · Doppelfehler',`v65DoubleFault(this)`,false,server==='player'?'v65-lost':'v65-won')}</div>`:'';
-  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2>${v70PointShortcuts(m)}<div class="v65-side-labels"><span>${esc(pn)}</span><span>${esc(op)}</span></div><div class="v65-grid v70-standard-choices" style="--cols:2">${buttons}</div>${direct}${v70ErrorToggleHtml(m)}${v664UnknownButtons(m)}</div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
+  const selected=(w,k,pressure)=>p.winner===w&&p.kind===k&&(!pressure||p.errorPressure===pressure);
+  const own=[v65Button('Winner',"v65DecisionPick('player','winner',this)",selected('player','winner'),'v65-won')];
+  if(m.mods.errorPro){
+    own.push(v65Button('Forced Error',"v701OwnErrorPick('forced',this)",selected('opponent','error','forced'),'v65-lost'));
+    if(!v70CanShortcut(m))own.push(v65Button('Unforced Error',"v701OwnErrorPick('unforced',this)",selected('opponent','error','unforced'),'v65-lost'));
+  }else own.push(v65Button('Fehler',"v65DecisionPick('opponent','error',this)",selected('opponent','error'),'v65-lost'));
+  const opp=[v65Button('Winner',"v65DecisionPick('opponent','winner',this)",selected('opponent','winner'),'v65-lost'),v65Button('Fehler',"v65DecisionPick('player','error',this)",selected('player','error'),'v65-won')];
+  if(server==='opponent')opp.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-won'));
+  else if(!m.mods.serve)own.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-lost'));
+  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2>${v70PointShortcuts(m)}<div class="v701-decision-cols"><section class="v701-decision-col"><h3>${esc(pn)}</h3>${own.join('')}</section><section class="v701-decision-col"><h3>${esc(op)}</h3>${opp.join('')}</section></div>${v70ErrorToggleHtml(m)}${v664UnknownButtons(m)}</div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
 }
+function v701OwnErrorPick(pressure,el){v65Action(el,()=>{const m=match();if(!m.mods.errorPro||!['forced','unforced'].includes(pressure))return;m.pending={...v65Fresh('opponent','error'),errorPressure:pressure};m.court=null;m.rally=null;save();v65Details(false)})}
+function v701OwnClassified(m,p){return v65PressureNeeded(m,p)&&p.winner==='opponent'&&['forced','unforced'].includes(p.errorPressure)}
 function v65DecisionPick(w,k,el){v65Action(el,()=>{const m=match();m.pending=v65Fresh(w,k);m.court=null;m.rally=null;save();v65Details(false)})}
 function v65DoubleFault(el){v65Action(el,()=>{const m=match(),w=serverForCurrentState(m)==='player'?'opponent':'player';m.pending={...v65Fresh(w,'error'),shot:'Doppelfehler',serve:'second',errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();v65Details(true)})}
 function v65BackDecision(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;save();v65Decision()}
-function v65BackToServe(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;const d=m.serveDraft;if(d){d.complete=false;d.stage=d.second?.in===true?'secondEffect':'firstEffect'}save();v65Serve()}
+function v65BackToServe(){if(trackingTransitionLocked)return;const m=match();m.pending=null;m.court=null;m.rally=null;const d=m.serveDraft;if(d){d.complete=false;d.stage=d.second?.in===true?'secondOutcome':'firstOutcome'}save();v65Serve()}
 function v65ShotOptions(m,p){
   const server=serverForCurrentState(m),own=server==='player',cont=trackingServeContinuation(m),base=['Vorhand','Rückhand','Volley'];
   if(p.kind==='error'){
     // As in V64, for an opponent error the recorded shot is the preceding own shot.
-    return [...(p.winner==='player'?(own&&!cont?['Aufschlag']:!own?['Return']:[]):(!own?['Return']:[])),...base,...((p.winner==='player'&&!own)||(p.winner==='opponent'&&own&&!m.mods.serve)?['Doppelfehler']:[])];
+    return [...(p.winner==='player'?(own&&!cont?['Aufschlag']:!own?['Return']:[]):(!own?['Return']:[])),...base,...((p.winner==='player'&&!own)||(p.winner==='opponent'&&own&&!m.mods.serve&&!v701OwnClassified(m,p))?['Doppelfehler']:[])];
   }
   return [...(p.winner===server?((own&&cont)?[]:['Aufschlag']):['Return']),...base];
 }
@@ -12363,15 +12380,26 @@ function v65Details(auto=false){
   if(auto&&v65Ready(m,p)&&!v65Editing(m)){save();v65Commit(m);return}
   const actor=p.kind==='error'?(p.winner==='player'?m.opponent:m.player):(p.winner==='player'?m.player:m.opponent);
   const pressureLabels=[['forced','Forced'],['unforced','Unforced']];
-  let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?'Fehler':'Winner'}</div>`;
-  if(v65PressureNeeded(m,p)&&!p.shot)body+=v65ErrorShotMatrix(m,p);
+  const ownClassified=v701OwnClassified(m,p);
+  let body=`<div class="v65-context ${p.winner==='player'?'v65-won':'v65-lost'}">${esc(actor)} · ${p.kind==='error'?(ownClassified?(p.errorPressure==='forced'?'Forced Error':'Unforced Error'):'Fehler'):'Winner'}</div>`;
+  if(v65PressureNeeded(m,p)&&!p.shot&&!ownClassified)body+=v65ErrorShotMatrix(m,p);
   else {
     const shots=v65ShotOptions(m,p);
     const title=p.kind==='error'&&p.winner==='player'?'Eigener Schlag vor Gegnerfehler':'Schlagart';
-    const chosen=p.shot+(p.shot==='Return'&&p.returnSide?' · '+p.returnSide:'')+(v65PressureNeeded(m,p)&&p.errorPressure?' · '+(p.errorPressure==='forced'?'Forced':'Unforced'):'');
+    const chosen=p.shot+(p.shot==='Return'&&p.returnSide?' · '+p.returnSide:'')+(!ownClassified&&v65PressureNeeded(m,p)&&p.errorPressure?' · '+(p.errorPressure==='forced'?'Forced':'Unforced'):'');
     body+=p.shot?`<div class="v65-chosen"><span>${esc(title)}: <b>${esc(chosen)}</b></span>${v65Button('Ändern',"v65ChangeShot()")}</div>`:v70ShotField(m,p,title,shots);
   }
   if(p.shot){
+    if(v65Mode(m)==='full'){
+      const remaining=[];
+      if((isOwnReturnError(m,p)||isOwnReturnWinner(m,p))&&!p.returnSide)remaining.push('Returnseite');
+      if(v65ErrorReasonNeeded(m,p)&&!p.unforcedReason)remaining.push('Hauptgrund');
+      if(v69SituationNeeded(m,p)&&!v69SituationKnown(p)&&!v65Editing(m))remaining.push('Spielsituation');
+      if(p.kind==='error'&&!p.errorType)remaining.push('Fehlerart');
+      if(rallyOpts&&!rallyOpts.includes(v69RallyChoice(m,p)))remaining.push('Ballwechsel');
+      if(v65CourtNeeded(m,p)&&(m.court===null||m.court===undefined))remaining.push('Platzierung');
+      if(remaining.length)body+=`<div class="v701-remaining">Noch offen: ${esc(remaining.join(' · '))}</div>`;
+    }
     if((isOwnReturnError(m,p)||isOwnReturnWinner(m,p))&&!p.returnSide)body+=v65Field('Returnseite','returnSide',[['Vorhand','Vorhand'],['Rückhand','Rückhand']],p.returnSide,2);
     if(v69SituationNeeded(m,p)&&v65Mode(m)==='full'){
       if(v69SituationKnown(p)&&p.unforcedReason&&!p.v70SituationOpen)body+=`<div class="v65-chosen"><span>Situation + Hauptgrund: <b>${esc(V69_SITUATIONS[p.unforcedSituation])} · ${esc(ERROR_PRO_REASON_LABELS[p.unforcedReason]||'Nicht eindeutig')}</b></span>${v65Button('Ändern',"v70OpenSituation()")}</div>`;
@@ -12413,7 +12441,7 @@ function v65Pick(key,value,el){v65Action(el,()=>{
   }else if(key==='errorPressure'){if(!v65PressureNeeded(m,p)||!['forced','unforced'].includes(value))return;p.errorPressure=value;if(value!=='unforced'){p.unforcedReason=null;delete p.v65ReasonOpen;delete p.unforcedSituation}}
   else if(key==='oppFirst'||key==='oppSecond'){const d=opponentDoubleFaultDetail(m);d[key==='oppFirst'?'first':'second']={in:false,errorType:value}}
   else p[key]=value;
-  save();v65Details(true);
+  save();v65Details(!(key==='unforcedReason'&&v65Mode(m)==='quick'));
 })}
 // Own serve: choose valid placement OR fault type in one tap, then effect OR direct type.
 function v65Serve(){
@@ -12422,15 +12450,16 @@ function v65Serve(){
   const errors=['Netz','Lang','Seitlich innen','Seitlich außen'];
   const effectStage=stage.endsWith('Effect')||stage.endsWith('Direct');
   if(!effectStage){
-    body+=v70ServeMatrix(key,side);
-    body+=v65Grid('Direkter Punkt · Platzierung',serveZoneLabels(side).map(x=>v65Button(x,`v65ServePick('${key}','placement','${x}',this)`,s.in===true&&s.placement===x)).join(''),3,'v70-direct-zone');
+    body+=v65Grid('Direkter Punkt · Platzierung',serveZoneLabels(side).map(x=>v65Button(x,`v65ServePick('${key}','directPlacement','${x}',this)`,s.in===true&&s.placement===x&&(!s.effect||s.effect==='direct'),'v65-won')).join(''),3,'v70-direct-zone');
+    body+=v70ServeMatrix(key,side,s);
     body+=v65Grid('Aufschlagfehler · Ort',errors.map(x=>v65Button(x,`v65ServePick('${key}','fault','${x}',this)`,s.in===false&&s.errorType===x)).join(''),2,'v65-serve-fault');
     body+='<p class="muted">Seitlich innen = zur Mittellinie · außen = zur Seitenlinie.</p>';
   }else{
     body+=`<div class="v65-chosen"><span>Platzierung: <b>${esc(s.placement||'–')}</b></span>${v65Button('Ändern',"v65ServeBack()")}</div>`;
-    body+=v65Grid('Return kam zurück',[['weak','Schwacher Return'],['neutral','Normaler Ballwechsel'],['strong','Starker Return']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','effect','${x}',this)`,s.effect===x)).join(''),3);
-    body+=v65Grid('Direkter Punkt',[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Neutraler Returnfehler'],...(m.mods.errorPro?[['attackForced','Angriffsreturn · Forced'],['attackUnforced','Angriffsreturn · Unforced']]:[['attackReturnError','Angriffsreturn verfehlt']])].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x)).join(''),2);
+    body+=v65Grid('Direkter Punkt · '+m.player,[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Unforced Returnfehler'],...(m.mods.errorPro?[['attackForced','Angriffsreturn · Forced'],['attackUnforced','Angriffsreturn · Unforced']]:[['attackReturnError','Angriffsreturn verfehlt']])].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x,'v65-won')).join(''),2);
     body+=`<div class="v65-shortcut">${v65Button('Gegnerischer Return-Winner',`v70ServeReturnWinner('${key}',this)`,false,'v65-lost')}</div>`;
+    // A resumed legacy V70 Effect draft (or an old point being corrected) may still choose a returned ball.
+    if(!stage.endsWith('Direct'))body+=v65Grid('Return kam zurück',[['weak','Schwacher Return'],['neutral','Normaler Ballwechsel'],['strong','Starker Return']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','effect','${x}',this)`,s.effect===x)).join(''),3);
   }
   v65Shell(m,body+v664UnknownButtons(m),'v65ServeBack()');
 }
@@ -12441,9 +12470,14 @@ function v65ServeBack(){if(trackingTransitionLocked)return;const m=match(),d=ser
   save();v65Serve();
 }
 function v65ServePick(key,kind,value,el){v65Action(el,()=>{
-  const m=match(),d=serveDraft(m);d.complete=false;
-  if(kind==='placement'){
-    d[key]={in:true,placement:value,side:serveSide(m)};if(key==='first')d.second={};d.stage=key+'Effect';
+  const m=match(),d=serveDraft(m);
+  if(!['first','second'].includes(key)||!d.stage?.startsWith(key))return;
+  if(kind==='effect'&&d.stage!==key+'Effect')return;
+  if(kind==='direct'&&![key+'Effect',key+'Direct'].includes(d.stage))return;
+  d.complete=false;
+  if(kind==='placement'||kind==='directPlacement'){
+    if(d.stage!==key+'Outcome'||!serveZoneLabels(serveSide(m)).includes(value))return;
+    d[key]={in:true,placement:value,side:serveSide(m)};if(key==='first')d.second={};d.stage=key+(kind==='directPlacement'?'Direct':'Effect');
   }else if(kind==='fault'){
     d[key]={in:false,errorType:value};if(key==='first'){d.second={};d.stage='secondOutcome'}else{
       d.stage='secondError';d.complete=true;m.pending={...v65Fresh('opponent','error'),shot:'Doppelfehler',serve:'second',errorType:value,errorPressure:m.mods.errorPro?'unforced':null};m.court=null;m.rally=null;save();finishPoint();return;
@@ -12451,7 +12485,7 @@ function v65ServePick(key,kind,value,el){v65Action(el,()=>{
   }else if(kind==='effect'){
     d[key].effect=value;delete d[key].directType;d.stage=key+'Effect';d.complete=true;m.pending=null;m.court=null;m.rally=null;save();v65Decision();return;
   }else if(kind==='direct'){
-    if(m.mods.errorPro&&value==='attackReturnError')return;
+    if(!d[key]?.in||!d[key].placement||!['ace','forcedReturnError','neutralReturnError',...(m.mods.errorPro?['attackForced','attackUnforced']:['attackReturnError'])].includes(value))return;
     d[key].effect='direct';d[key].directType=['attackForced','attackUnforced'].includes(value)?'attackReturnError':value;d.stage=key+'Direct';d.complete=true;const ace=value==='ace';
     m.pending={...v65Fresh('player',ace?'winner':'error'),shot:ace?'Aufschlag':'Return',serve:key,errorPressure:ace||!m.mods.errorPro?null:['forcedReturnError','attackForced'].includes(value)?'forced':'unforced'};m.court=null;m.rally=m.mods.rally?'1':null;save();finishPoint();return;
   }
@@ -12469,7 +12503,7 @@ function trackingOpenEditedPoint(last){
   const {court,rally,serveDetail,...p}=last;m.pending=JSON.parse(JSON.stringify(p));m.court=court??null;m.rally=rally??null;m.serveDraft=serveDetail?JSON.parse(JSON.stringify(serveDetail)):null;
   const d=m.serveDraft,used=d&&serveUsed(d);
   if(d&&(last.shot==='Doppelfehler'||used?.data?.effect==='direct')){
-    m.pending=null;m.court=null;m.rally=null;d.complete=false;d.stage=last.shot==='Doppelfehler'?'secondOutcome':(used.no===2?'secondEffect':'firstEffect');save();v65Serve();return;
+    m.pending=null;m.court=null;m.rally=null;d.complete=false;d.stage=last.shot==='Doppelfehler'?'secondOutcome':(used.no===2?'secondDirect':'firstDirect');save();v65Serve();return;
   }
   save();v65Details(false);
 }
@@ -12859,7 +12893,7 @@ function v70ErrorToggleHtml(m){
 function v70ToggleErrorDetail(){if(trackingTransitionLocked)return;const m=match();if(!m||m.finished||m.paused||v65Mode(m)!=='quick')return;m.v70ErrorDetail=!m.v70ErrorDetail;save();if(m.pending?.kind)v65Details(false);else v65Decision();}
 function v70OwnReturn(m,p){return serverForCurrentState(m)==='opponent'&&((p.kind==='winner'&&p.winner==='player')||(p.kind==='error'&&p.winner==='opponent'));}
 function v70ShotField(m,p,title,shots){
-  return v65Grid(title,shots.flatMap(shot=>shot==='Return'&&v70OwnReturn(m,p)?['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','none',this)`)): [v65Button(shot,`v65Pick('shot','${shot}',this)`)]).join(''),3);
+  return v65Grid(title,shots.flatMap(shot=>shot==='Return'&&v70OwnReturn(m,p)?['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`)): [v65Button(shot,`v65Pick('shot','${shot}',this)`)]).join(''),3);
 }
 function v70ReturnPick(side,pressure,el){v65Action(el,()=>{
   const m=match(),p=m.pending;if(!p||!v70OwnReturn(m,p)||!v65ShotOptions(m,p).includes('Return')||!['Vorhand','Rückhand'].includes(side))return;
@@ -12891,9 +12925,9 @@ function v70SituationMatrix(p){
 }
 function v70SituationReason(s,r,el){v65Action(el,()=>{const m=match(),p=m.pending;if(!v69SituationNeeded(m,p)||!Object.hasOwn(V69_SITUATIONS,s)||!(Object.hasOwn(ERROR_PRO_REASON_LABELS,r)||r==='ns'))return;p.unforcedSituation=s;p.unforcedReason=r;delete p.v70SituationOpen;save();v65Details(true);});}
 function v70OpenSituation(){const m=match();if(trackingTransitionLocked||!v69SituationNeeded(m,m?.pending))return;m.pending.v70SituationOpen=true;save();v65Details(false);}
-function v70ServeMatrix(key,side){
+function v70ServeMatrix(key,side,s={}){
   const zones=serveZoneLabels(side),effects=[['weak','Schwacher Return'],['neutral','Neutral'],['strong','Starker Return']];
-  return `<section class="v65-block v65-serve-in v70-matrix-block"><h3>Aufschlag drin · Returnwirkung</h3><div class="v70-matrix"><div></div>${zones.map(z=>`<div class="v70-matrix-heading">${esc(z)}</div>`).join('')}${effects.map(([e,label])=>`<div class="v70-matrix-row">${esc(label)}</div>`+zones.map(z=>v70MatrixCell(z,`v70ServeCombo('${key}','${z}','${e}',this)`,z+' · '+label)).join('')).join('')}</div></section>`;
+  return `<section class="v65-block v65-serve-in v70-matrix-block"><h3>Aufschlag drin · Returnwirkung</h3><div class="v70-matrix"><div></div>${zones.map(z=>`<div class="v70-matrix-heading">${esc(z)}</div>`).join('')}${effects.map(([e,label])=>`<div class="v70-matrix-row">${esc(label)}</div>`+zones.map(z=>v70MatrixCell(z,`v70ServeCombo('${key}','${z}','${e}',this)`,z+' · '+label,s.in===true&&s.placement===z&&s.effect===e)).join('')).join('')}</div></section>`;
 }
 function v70ServeCombo(key,z,e,el){v65Action(el,()=>{
   const m=match();if(!m?.mods?.serve||serverForCurrentState(m)!=='player'||!['first','second'].includes(key)||!['weak','neutral','strong'].includes(e)||!serveZoneLabels(serveSide(m)).includes(z))return;
@@ -12903,7 +12937,7 @@ function v70ServeCombo(key,z,e,el){v65Action(el,()=>{
 });}
 function v70ServeReturnWinner(key,el){v65Action(el,()=>{
   const m=match();if(!m?.mods?.serve||serverForCurrentState(m)!=='player'||!['first','second'].includes(key))return;
-  const d=serveDraft(m),s=d[key];if(d.stage!==key+'Effect'||!s?.in||!s.placement)return;
+  const d=serveDraft(m),s=d[key];if(![key+'Effect',key+'Direct'].includes(d.stage)||!s?.in||!s.placement)return;
   // Same semantics as strong return -> opponent winner -> return, with no inferred court zone.
   s.effect='strong';delete s.directType;d.complete=true;d.stage=key+'Effect';
   m.pending={...v65Fresh('opponent','winner'),shot:'Return'};m.rally=null;m.court=null;save();v65Details(true);
