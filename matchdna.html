@@ -3427,13 +3427,35 @@ button.v74-area:last-child{border-bottom:0!important}
 @media(max-width:360px){.v71-rally-matrix{gap:3px;grid-template-columns:minmax(33px,1fr) repeat(var(--rally-cols),minmax(0,1fr))}.v71-rally-label,.v71-rally-head{font-size:10px}.v65-tracking .v65-main .v71-rally-matrix button{font-size:11px}}
 @media(max-width:360px){.v70-matrix{gap:3px;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr))}.v70-matrix-heading,.v70-matrix-row{font-size:10px}.v65-tracking .v65-main .v70-matrix-cell{font-size:10px}}
 
+/* V75: compact optional focus controls, theme-aware analysis, printable coach block. */
+.v75-setup,.v75-card,.v75-live{color:var(--v66-text,#183027);border:1px solid var(--v66-line,#cad9cf);border-radius:11px;background:var(--v66-bg,#fff)}
+.v75-setup{margin-top:14px}.v75-setup>summary{cursor:pointer;padding:12px;font-weight:800;min-height:44px}.v75-setup>summary small{font-weight:500;float:right;color:var(--v66-muted)}
+.v75-setup-body{padding:0 12px 12px;display:grid;gap:6px}.v75-setup-body label{font-size:13px;font-weight:750;margin:5px 0 0}.v75-setup-body .input{margin:0;width:100%;min-width:0}
+.v75-check{display:flex;align-items:flex-start;gap:9px;padding:8px 0}.v75-check input{width:20px;height:20px;flex:none;margin:0}.v75-check small{display:block;font-weight:400;color:var(--v66-muted);margin-top:3px}
+.v75-note{font-size:12px;line-height:1.35;color:var(--v66-muted,#51645a);margin:5px 0 0;overflow-wrap:anywhere}
+.v75-live{margin:2px 0 6px;padding:6px 8px;background:var(--v66-soft,#edf4ee);overflow-wrap:anywhere}
+.v75-live-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:800}.v75-live-head small{font-size:10px;color:var(--v66-muted);letter-spacing:.03em}
+.v75-live-title{font-size:13px;font-weight:750;line-height:1.2;margin:3px 0 5px}
+.v75-rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.v75-rate-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v75-live .v75-rate-btn,.v65-tracking .v65-main .v75-rate-btn{min-height:40px;padding:5px 3px;border-radius:7px;line-height:1.15;font-size:12px;font-weight:750;white-space:normal;text-transform:none;color:var(--v66-text);background:var(--v66-bg);border:1px solid var(--v66-line);box-shadow:none}
+.v75-live .v75-choice-yes.v75-chosen{background:#20784e!important;color:white!important;border-color:#20784e!important}.v75-live .v75-choice-no.v75-chosen{background:#aa4942!important;color:white!important;border-color:#aa4942!important}.v75-live .v75-choice-none.v75-chosen{background:#556775!important;color:white!important;border-color:#556775!important}
+.v75-interim{font-size:11px;line-height:1.3;margin-top:5px}.v75-interim b{display:block;margin-bottom:2px}.v75-bar{display:flex;height:8px;overflow:hidden;border-radius:5px;background:#d6dde0;margin:6px 0;min-height:6px;gap:1px}
+.v75-yes{background:#29955e}.v75-no{background:#d16b60}.v75-none{background:#66849b}.v75-open{background:#9da6ac}.v75-out{background:transparent!important;border:1px solid var(--v66-line,#cad9cf)}
+.v75-counts{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:11px;line-height:1.25;color:var(--v66-muted,#51645a)}.v75-counts span{display:inline-flex;align-items:center;gap:4px}.v75-counts i{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
+.v75-card{padding:13px;margin:10px 0;background:var(--v66-bg)!important;overflow-wrap:anywhere}.v75-card h3,.v75-card h2{color:var(--v66-text);margin:0 0 5px;font-weight:850}.v75-card h3{font-size:18px}.v75-card h2{font-size:21px}
+.v75-summary-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.v75-goal{font-size:14px;font-weight:750;line-height:1.25}.v75-score{flex:none;text-align:right}.v75-score strong{display:block;font-size:27px;font-weight:900;color:var(--v66-accent);line-height:1}.v75-score small{font-size:10px;color:var(--v66-muted)}
+.v75-timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:3px;margin:9px 0}.v75-dot{aspect-ratio:1;border-radius:2px}
+.v75-group-row,.v75-history-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:9px 0;border-top:1px solid var(--v66-line);align-items:center}.v75-group-row strong,.v75-history-match strong{font-size:20px;color:var(--v66-accent)}.v75-group-row small,.v75-history-match small,.v75-history summary small{display:block;color:var(--v66-muted);font-size:11px;line-height:1.35}.v75-group-row .v75-bar,.v75-history-match .v75-bar,.v75-history-match>small,.v75-history-match>button{grid-column:1/-1;margin:0}.v75-history{margin-top:9px;border:1px solid var(--v66-line);border-radius:8px;padding:9px}.v75-history summary{cursor:pointer}.v75-history summary small{margin-top:3px}.v75-history-match:first-child{margin-top:7px}
+.v75-report{border:1px solid #d5e2d9;border-left:4px solid #318656;background:#f7fbf8!important;border-radius:9px;padding:9px 11px;margin:5px 0 8px;break-inside:avoid;color:#19392a!important;--v66-muted:#526b5a}.v75-report h3{font-size:16px;line-height:1.15;color:#19392a!important;margin:2px 0 5px}.v75-report-goal{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;line-height:1.25}.v75-report-goal strong{font-size:24px;color:#216449;white-space:nowrap}.v75-report .v75-note{font-size:10px;color:#526b5a!important;margin:4px 0 0}.v75-report .v75-counts{font-size:10px;color:#526b5a!important}
+@media print{.v75-report{padding:7px 9px;margin:5px 0}.v75-report h3{font-size:15px}.v75-report .v75-bar{height:6px;margin:4px 0}.v75-report .v75-note{font-size:9px}.v75-report .v75-counts{font-size:9px}}
+
 </style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
 <style id="v665-css">
 .v665-card h2,.v665-card h3{margin:.5rem 0 .65rem;line-height:1.3}.v665-card p{line-height:1.5;margin:.5rem 0 .8rem}.v665-card .primary{width:100%;margin-top:.5rem}.v665-summary{border:1px solid var(--border,#85968a);border-radius:12px;padding:14px;margin-top:12px}.v665-question{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;text-align:left;width:100%;align-items:center;margin-top:8px;padding:12px;min-height:64px}.v665-question b,.v665-question small{display:block;white-space:normal;line-height:1.35}.v665-question small{font-weight:400;margin-top:5px;opacity:.82}.v665-no{font-size:13px;font-weight:800}.v665-question i{font-size:24px;font-style:normal}.v665-evidence{margin-top:12px;border-top:1px solid var(--border,#85968a);padding-top:10px;font-size:13px}.v665-evidence summary{cursor:pointer;font-weight:700;min-height:32px}.v665-switch{font-size:14px}.v665-court{margin:12px auto;text-align:center;max-width:290px}.v665-court svg{width:100%;height:auto;max-height:230px}.v665-court figcaption{font-size:12px;opacity:.85;line-height:1.4}.v665-feedback{display:grid;gap:6px;margin-top:8px}.v665-feedback button{min-height:44px;padding:8px;font-size:13px}.v665-review{border-top:1px solid var(--border,#85968a);padding-top:12px;margin-top:10px}.v665-card button{white-space:normal}.v665-quickplan{display:grid;gap:6px;margin:12px 0}.v665-quickplan button{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:44px;font-size:14px}.v665-quickplan b{font-size:17px}.v665-plan{scroll-margin-top:12px}.v665-summary .v66-note{margin:4px 0}.v665-card .v66-note{font-size:12px}.v665-card .scout-actions{display:grid;grid-template-columns:1fr 1fr}.v665-card .scout-actions button{margin:0;min-height:48px}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V74.2';
+const APP_VERSION='Beta 1.0 · V75.0';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -3947,6 +3969,7 @@ function trackingEditPreviousPoint(){
   m.editingPointIndex=removedIndex;
   m.editingAcrossCaptureGap=crossesCaptureGap;
   const last=m.points.pop();
+  if(v75Focus(m))m.v75EditContext=last.matchFocusPoint?{...last.matchFocusPoint}:null;
   rebuild(m,crossesCaptureGap);
   trackingOpenEditedPoint(last);
 }
@@ -5173,6 +5196,7 @@ function newMatch(){
     </div>
     <div class="section">Zusatzmodule · frei kombinierbar</div><div class="grid"><button id="mc" onclick="mod('court')">Court</button><button id="mr" onclick="mod('rally')">Ballwechsel</button><button id="ms" onclick="mod('serve')">Aufschlag</button><button id="me" onclick="mod('errorPro')">Fehler Pro</button></div>
     <div id="modhint" class="module-hint"><b>Quick Tracking:</b> Alle aktiven Module nutzen eine gemeinsame Erfassungsmaske.</div>
+    ${v75SetupHtml()}
     <button class="primary" style="margin-top:14px" onclick="start()">MATCH STARTEN</button>
   </div>`,'matches');
   document.getElementById('matchStartScore').value=r.startScore;
@@ -5241,6 +5265,7 @@ function start(){
   const opponentMatchHand=oppHand||oppProfile?.hand||null;
   const m={id:id(),playerId:p.id,player:p.name,playerLK,playerClass,playerBirthYear:p.birthYear||null,playerHand:p.hand,opponentId:oppProfile?.id||null,opponent:opponentName,opponentBirthYear,opponentLK:document.getElementById('olk').value.trim().replace(',','.'),opponentHand:opponentMatchHand,type:document.getElementById('type').value,createdAt:Date.now(),mods:{...mods},sets:[0,0],startGames:[...g],rules,games:[...g],gamePoints:[0,0],points:[],finished:false,status:'nicht beendet',paused:false,pending:null,court:null,rally:null,server:null,currentSet:1,setGames:[[...g],[0,0],[0,0]],completedSets:[],firstServer:null,setFirstServers:[],tiebreak:false,tiebreakPoints:[0,0],matchTiebreak:false,serveDraft:null};
   if(oppProfile){oppProfile.updatedAt=m.createdAt;v665Attach(m,oppProfile,p);}
+  const focus=v75ReadSetup();if(focus)m.matchFocus=focus;
   m.matchContext={pre:null,post:null,prePending:true};state.matches.push(m);state.currentMatchId=m.id;save();askFirstServer()
 }
 
@@ -5900,7 +5925,7 @@ function rally(){
 }
 
 function rallyPick(x){match().rally=x;save();rally()}function rallyNext(){if(!match().rally){toast('Bitte Ballwechseldauer wählen.');return}finishPoint()}
-function finishPoint(){const m=match(),p=m.pending;delete m.v70ErrorDetail;const serveDetail=m.serveDraft?.complete?JSON.parse(JSON.stringify(m.serveDraft)):null;const editedAcrossCaptureGap=!!m.editingAcrossCaptureGap;m.points.push({...p,court:m.court??null,rally:m.rally??null,serveDetail});if(editedAcrossCaptureGap){m.pending=null;m.court=null;m.rally=null;m.serveDraft=null;m.editingPointIndex=null;m.editingAcrossCaptureGap=false;rebuild(m);save();point();return}m.editingPointIndex=null;m.editingAcrossCaptureGap=false;if(m.tiebreak){const i=p.winner==='player'?0:1;m.tiebreakPoints[i]++;const total=m.tiebreakPoints[0]+m.tiebreakPoints[1];const wasMatchTiebreak=!!m.matchTiebreak;const target=wasMatchTiebreak?10:7;if((m.tiebreakPoints[i]>=target&&m.tiebreakPoints[i]-m.tiebreakPoints[1-i]>=2)){const tbFinal=[m.tiebreakPoints[0],m.tiebreakPoints[1]];const finishedSetIndex=Math.max(0,(m.currentSet||1)-1);if(wasMatchTiebreak){m.completedSets.push(tbFinal)}else{const setFinal=i===0?[7,6]:[6,7];m.completedSets.push(setFinal);m.completedSetTiebreaks=m.completedSetTiebreaks||[];m.completedSetTiebreaks[finishedSetIndex]=tbFinal;m.setGames=m.setGames||[[0,0],[0,0],[0,0]];m.setGames[finishedSetIndex]=setFinal}m.sets[i]++;m.currentSet++;
+function finishPoint(){const m=match(),p=m.pending;v75PreparePoint(m,p);delete m.v70ErrorDetail;const serveDetail=m.serveDraft?.complete?JSON.parse(JSON.stringify(m.serveDraft)):null;const editedAcrossCaptureGap=!!m.editingAcrossCaptureGap;m.points.push({...p,court:m.court??null,rally:m.rally??null,serveDetail});if(editedAcrossCaptureGap){m.pending=null;m.court=null;m.rally=null;m.serveDraft=null;m.editingPointIndex=null;m.editingAcrossCaptureGap=false;rebuild(m);save();point();return}m.editingPointIndex=null;m.editingAcrossCaptureGap=false;if(m.tiebreak){const i=p.winner==='player'?0:1;m.tiebreakPoints[i]++;const total=m.tiebreakPoints[0]+m.tiebreakPoints[1];const wasMatchTiebreak=!!m.matchTiebreak;const target=wasMatchTiebreak?10:7;if((m.tiebreakPoints[i]>=target&&m.tiebreakPoints[i]-m.tiebreakPoints[1-i]>=2)){const tbFinal=[m.tiebreakPoints[0],m.tiebreakPoints[1]];const finishedSetIndex=Math.max(0,(m.currentSet||1)-1);if(wasMatchTiebreak){m.completedSets.push(tbFinal)}else{const setFinal=i===0?[7,6]:[6,7];m.completedSets.push(setFinal);m.completedSetTiebreaks=m.completedSetTiebreaks||[];m.completedSetTiebreaks[finishedSetIndex]=tbFinal;m.setGames=m.setGames||[[0,0],[0,0],[0,0]];m.setGames[finishedSetIndex]=setFinal}m.sets[i]++;m.currentSet++;
 const nextStart=wasMatchTiebreak?[0,0]:normalSetStartGames(m);
 m.games=[...nextStart];
 m.gamePoints=[0,0];
@@ -5983,11 +6008,11 @@ function finishView(m){
   if(!v664Known(m.matchContext?.post))return v664Post(m,true);
   if(m.retirement){
     const by=m.retirement.by==='player'?m.player:m.opponent;
-    shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Gespielter Stand</div><div class="score-value" style="font-size:24px">${esc(retirementScoreText(m))}</div><div class="retirement-badge">Aufgabe · ${esc(by)}</div></div><button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v72ExposeLaunch(m,'finish')}${v665ReviewLink(m)}</div>`,'matches');return;
+    shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Gespielter Stand</div><div class="score-value" style="font-size:24px">${esc(retirementScoreText(m))}</div><div class="retirement-badge">Aufgabe · ${esc(by)}</div></div><button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v75RatingHtml(m,'finish')}${v75Summary(m,'finish')}${v72ExposeLaunch(m,'finish')}${v665ReviewLink(m)}</div>`,'matches');return;
   }
   const src=m.manualSets||m.completedSets||[];
   const rows=src.map((x,i)=>{if(!x)return'';const isMTB=(m.rules?.thirdSet||state.settings.thirdSet)==='match-tiebreak'&&i===2&&m.sets[0]+m.sets[1]===3;const v=m.manualSets?x:(isMTB?x:normalizedCompletedSet(m,i));return `<div class="row"><span>${isMTB?'Match-Tie-Break':'Satz '+(i+1)}</span><b>${v[0]} : ${v[1]}</b></div>`}).join('');
-  shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Sätze</div><div class="score-value point-value">${m.sets[0]} : ${m.sets[1]}</div></div>${rows||`<div class="row"><span>Spiele</span><b>${m.games[0]} : ${m.games[1]}</b></div>`}<button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v72ExposeLaunch(m,'finish')}${v665ReviewLink(m)}</div>`,'matches')
+  shell('Match beendet',`<div class="card"><h2>${esc(m.player)} – ${esc(m.opponent)}</h2><div class="score-block"><div class="score-label">Sätze</div><div class="score-value point-value">${m.sets[0]} : ${m.sets[1]}</div></div>${rows||`<div class="row"><span>Spiele</span><b>${m.games[0]} : ${m.games[1]}</b></div>`}<button class="primary" onclick="openAnalysisForMatch('${m.id}')">ANALYSE ÖFFNEN</button>${v75RatingHtml(m,'finish')}${v75Summary(m,'finish')}${v72ExposeLaunch(m,'finish')}${v665ReviewLink(m)}</div>`,'matches')
 }
 
 function scoreSnapshot(m){
@@ -6470,7 +6495,7 @@ function undo(){
   document.querySelector('.modal')?.remove();
   const m=match();if(!m||!m.points.length)return;
   const removedIndex=m.points.length-1;
-  m.points.pop();
+  m.points.pop();delete m.v75EditContext;
 
   // A permanent deletion before a capture gap moves the gap one tracked point
   // earlier. This keeps score corrections anchored to the same real match moment.
@@ -7759,8 +7784,8 @@ function trainerExposePage1(m,model=v73CoachModel(m)){
   return reportFrame(m,'Trainer-Exposé · Einzelmatch','Match auf einen Blick',body,'Seite 1/2').replace('class="report-page"','class="report-page report-expose-page v72-coach-page v73-coach-page"',1);
 }
 function trainerExposePage2(m,model=v73CoachModel(m)){
-  const {priorities}=model;
-  const body=`<h2 class="v73-page-heading">Konsequenzen für das Training</h2><div class="v73-priorities">${priorities.length?priorities.map(v73PriorityCard).join(''):'<p class="v73-empty">Noch kein ausreichend belegter Trainingsprüfpunkt. Weitere Matches oder gezielte Beobachtungen sind nötig, bevor ein Schwerpunkt abgeleitet wird.</p>'}</div>`+v73Trend(m,priorities[0])+`<div class="v73-limits"><b>Trainerentscheidung:</b> Beobachtungen und Prüfaufträge, keine technische oder mentale Diagnose. Trainingsziel-Transfer, taktische Entscheidungsqualität, Angriffsmöglichkeiten und vollständige Defensivqualität werden nicht erhoben.</div>`;
+  const focusReport=v75Report(m),priorities=focusReport?model.priorities.slice(0,1):model.priorities;
+  const body=focusReport+`<h2 class="v73-page-heading">Konsequenzen für das Training</h2><div class="v73-priorities">${priorities.length?priorities.map(v73PriorityCard).join(''):'<p class="v73-empty">Noch kein ausreichend belegter Trainingsprüfpunkt. Weitere Matches oder gezielte Beobachtungen sind nötig, bevor ein Schwerpunkt abgeleitet wird.</p>'}</div>`+(focusReport?'':v73Trend(m,priorities[0]))+`<div class="v73-limits"><b>Trainerentscheidung:</b> Beobachtungen und Prüfaufträge, keine technische oder mentale Diagnose. ${focusReport?'Matchfokus: beobachtete Umsetzung, kein Nachweis der Trainingsursache.':'Trainingsziel-Transfer wird ohne aktiven Matchfokus nicht erhoben.'} Taktische Entscheidungsqualität, Angriffsmöglichkeiten und vollständige Defensivqualität werden nicht umfassend erhoben.</div>`;
   return reportFrame(m,'Trainer-Exposé · Einzelmatch','Training & Entwicklung',body,'Seite 2/2').replace('class="report-page"','class="report-page report-expose-page v72-coach-page v73-coach-page"',1);
 }
 function trainerExposePages(m){const model=v73CoachModel(m);return trainerExposePage1(m,model)+trainerExposePage2(m,model);}
@@ -7796,6 +7821,7 @@ function matchOverview(matchId){
     ${analysisBackButton()}
     ${v66DetailContext(m)}
     ${v66DetailStart(m,'match')} 
+    ${v75Summary(m,'overview')}
     ${v51ModuleHero('overview')}
     <div class="card match-result">
       <div class="match-result-name">${esc(m.player)} – ${esc(m.opponent)}</div>
@@ -9562,7 +9588,7 @@ function v66OpenQuestion(id){const q=V66_QUESTIONS.find(x=>x.id===id),m=visibleP
  shell('Analyse',`<button class="analysis-back" onclick="analysis()">↩ ZUR MATCHANALYSE</button><div class="v66-question-head"><div class="v66-kicker">DEINE FRAGE</div><h2>${esc(v662QuestionTitle(m,q))}</h2><p>${esc(q.sub)}</p><div class="v66-note">${esc(m.player)} – ${esc(m.opponent)} · ${esc(analysisResultText(m))}</div></div>${v664QuestionContext(m,id)}${v664MissingHtml(m)}${id==='work'?v67FocusLink():''}${v662QuestionAnswer(m,id)}<details class="v66-details"><summary>Belege & vertiefende Analysen</summary><div class="v66-details-content">${keys.map(k=>v66FeatureCard(m,k)).join('')}</div></details>`,'analysis');window.scrollTo(0,0);
 }
 function analysis(){v66ActiveQuestion=null;window.scrollTo(0,0);const sorted=analysisSort(visiblePlayerMatches().filter(m=>(m.points||[]).length)),selected=sorted.find(m=>m.id===selectedAnalysisMatchId())||sorted[0];if(!selected){shell('Analyse','<div class="card"><h2>Noch keine Matchdaten</h2><p>Erfasse ein Match, um deine ersten Erkenntnisse zu erhalten.</p><button class="primary" onclick="home()">ZUM START</button></div>','analysis');return}if(state.analysisMatchId!==selected.id){state.analysisMatchId=selected.id;save()}
- shell('Analyse',`${v66MatchPicker(selected,sorted)}${v72ExposeLaunch(selected)}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V66_QUESTIONS.map((q,i)=>{const n=q.features.filter(k=>v66Available(selected,k)&&hasProductAccess(k)).length;return `<button class="v66-question" onclick="v66OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(v662QuestionTitle(selected,q))}</strong><span>${esc(q.sub)}</span>${q.id==='flow'?'':`<small>${n} ${n===1?'Auswertung':'Auswertungen'} verfügbar</small>`}</span><i aria-hidden="true">›</i></button>`}).join('')}</section>${v66Cockpit(selected)}<details class="v66-details"><summary>Alle Analysen direkt öffnen <span>Expertenansicht</span></summary><div class="v66-direct">${Object.keys(V66_FEATURES).map(k=>{const f=V66_FEATURES[k],available=v66Available(selected,k),access=hasProductAccess(k),id=esc(JSON.stringify(selected.id)),action=k==='match'?`matchOverview(${id})`:k==='flow'?`matchFlow(${id})`:`openProductFeature('${k}',${id})`;return `<button ${available?`onclick="${action}"`:'disabled'}><strong>${esc(f.title)}</strong><small>${!available?'Keine Daten':!access?esc(f.tier)+' · gesperrt':esc(f.tier)}</small></button>`}).join('')}</div></details>`,'analysis');
+ shell('Analyse',`${v66MatchPicker(selected,sorted)}${v75Summary(selected)}${v72ExposeLaunch(selected)}<section class="v66-navigation"><div class="v66-kicker">DEINE FRAGEN</div><h2>Was möchtest du wissen?</h2>${V66_QUESTIONS.map((q,i)=>{const n=q.features.filter(k=>v66Available(selected,k)&&hasProductAccess(k)).length;return `<button class="v66-question" onclick="v66OpenQuestion('${q.id}')"><span class="v66-number">0${i+1}</span><span class="v66-question-text"><strong>${esc(v662QuestionTitle(selected,q))}</strong><span>${esc(q.sub)}</span>${q.id==='flow'?'':`<small>${n} ${n===1?'Auswertung':'Auswertungen'} verfügbar</small>`}</span><i aria-hidden="true">›</i></button>`}).join('')}</section>${v66Cockpit(selected)}<details class="v66-details"><summary>Alle Analysen direkt öffnen <span>Expertenansicht</span></summary><div class="v66-direct">${Object.keys(V66_FEATURES).map(k=>{const f=V66_FEATURES[k],available=v66Available(selected,k),access=hasProductAccess(k),id=esc(JSON.stringify(selected.id)),action=k==='match'?`matchOverview(${id})`:k==='flow'?`matchFlow(${id})`:`openProductFeature('${k}',${id})`;return `<button ${available?`onclick="${action}"`:'disabled'}><strong>${esc(f.title)}</strong><small>${!available?'Keine Daten':!access?esc(f.tier)+' · gesperrt':esc(f.tier)}</small></button>`}).join('')}</div></details>`,'analysis');
 }
 
 function analysisPick(x){
@@ -11856,7 +11882,7 @@ function v74OpenArea(id){
 function development(){
  if(!hasProductAccess('development'))return openProductFeature('development');
  const ctx=v741Context(),model=v74BuildModel(ctx),f=currentDevelopmentFocus(),fs=v663FocusStatus(v663Context(devRecentMatches())),focus=f?`<section class="card v662-answer v74-panel v74-focus"><h2>Dein bisheriges Entwicklungsziel</h2><h3>${esc(fs.name||f.title||'Aktiver Schwerpunkt')}</h3><p class="v74-status-text v74-${fs.tone||'neutral'}">${esc(fs.title)}</p><button class="v66-open" onclick="v663OpenQuestion('training')">Ziel & Verlauf ansehen ›</button></section>`:ctx.latest?`<section class="card v662-answer v74-panel v74-focus"><h2>Entwicklungsziel</h2><p>Verfolge ein konkretes statistisches Trainingsziel.</p><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen ›</button></section>`:'';
- const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Die erfassten Rohwerte sind in den Spielbereichen sichtbar. Noch keine ausreichend eindeutige Entwicklungsaussage.</div>'}</section><section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
+ const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Die erfassten Rohwerte sind in den Spielbereichen sichtbar. Noch keine ausreichend eindeutige Entwicklungsaussage.</div>'}</section><section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${v75DevelopmentHtml()}${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
  shell('Entwicklung',body,'development');window.scrollTo(0,0);
 }
 
@@ -13045,7 +13071,7 @@ function v65Grid(title,html,cols=3,extra=''){return `<section class="v65-block $
 function v65Field(title,key,values,current,cols=3){return v65Grid(title,values.map(([value,label])=>v65Button(label,`v65Pick('${key}','${value}',this)`,current===value)).join(''),cols)}
 function v65Shell(m,body,back){
   const previous=document.querySelector('.v65-main'),previousContext=previous?.querySelector('.v65-context')?.textContent,scrollTop=previous?.scrollTop||0;
-  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln" aria-label="Aktiv: ${v65Mode(m).toUpperCase()}. Zu ${v65Mode(m)==='full'?'QUICK':'FULL'} wechseln">${v65Mode(m).toUpperCase()} aktiv<small>⇄ ${v65Mode(m)==='full'?'QUICK':'FULL'}</small></button>${trackingFooter(back)}</div>`,'matches');
+  shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${v75RootStage(m)?v75RatingHtml(m):''}${body}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln" aria-label="Aktiv: ${v65Mode(m).toUpperCase()}. Zu ${v65Mode(m)==='full'?'QUICK':'FULL'} wechseln">${v65Mode(m).toUpperCase()} aktiv<small>⇄ ${v65Mode(m)==='full'?'QUICK':'FULL'}</small></button>${trackingFooter(back)}</div>`,'matches');
   document.querySelector('.app')?.classList.add('tracking-mode','v65-tracking');
   const current=document.querySelector('.v65-main');
   if(previousContext&&current?.querySelector('.v65-context')?.textContent===previousContext)current.scrollTop=scrollTop;
@@ -13379,7 +13405,7 @@ function v664Label(v){return V664_LEVELS.find(x=>x[0]===v)?.[1]||'Nicht eingesch
 function v664Phase(m){return v664Known(m?.matchContext?.post)?'Nach dem Match':v664Known(m?.matchContext?.pre)?'Vor dem Match · vorläufig':'Keine Einschätzung';}
 function v664Choices(mid,phase,finish=false){const args=esc(JSON.stringify(mid));return `<div class="v664-choices">${V664_LEVELS.map(([v,l])=>`<button type="button" onclick="v664Set(${args},'${phase}',${v},${finish})">${esc(l)}</button>`).join('')}${phase==='pre'?`<button type="button" class="v664-muted" onclick="v664Set(${args},'pre',null,false)">Noch nicht einschätzbar</button>`:''}</div>`;}
 function v664Pre(m){trackingShell('Matchbeginn',`<div class="card v664-card"><div class="v66-kicker">VOR DEM MATCH</div><h2>Wie schätzt du das Spielniveau deines Gegners ein?</h2><p>${esc(m.opponent)} im Verhältnis zu ${esc(m.player)}. Nutze das Einspielen und deinen ersten Eindruck. Nicht den erwarteten Spielstand bewerten.</p>${v664Choices(m.id,'pre')}</div>`);}
-function v664Post(m,finish=false){shell(finish?'Match beendet':'Gegnerstärke ergänzen',`<div class="card v664-card"><div class="v66-kicker">NACH DEM MATCH</div><h2>Wie schätzt du das Spielniveau deines Gegners jetzt ein?</h2><p>${esc(m.opponent)} im Verhältnis zu ${esc(m.player)}. Beurteile das spielerische Niveau, nicht den Matchausgang.</p>${v664Choices(m.id,'post',finish)}${finish?'':`<button class="v66-open" onclick="analysis()">Zurück ohne Änderung</button>`}</div>`,'matches');window.scrollTo(0,0);}
+function v664Post(m,finish=false){shell(finish?'Match beendet':'Gegnerstärke ergänzen',`<div class="card v664-card"><div class="v66-kicker">NACH DEM MATCH</div><h2>Wie schätzt du das Spielniveau deines Gegners jetzt ein?</h2><p>${esc(m.opponent)} im Verhältnis zu ${esc(m.player)}. Beurteile das spielerische Niveau, nicht den Matchausgang.</p>${finish?v75RatingHtml(m,'post'):''}${v664Choices(m.id,'post',finish)}${finish?'':`<button class="v66-open" onclick="analysis()">Zurück ohne Änderung</button>`}</div>`,'matches');window.scrollTo(0,0);}
 function v664Set(mid,phase,value,finish=false){const m=state.matches.find(x=>x.id===mid);if(!m||isScoutMatch(m)||!['pre','post'].includes(phase)||!(v664Known(value)||phase==='pre'&&value===null))return;if(phase==='pre'&&(m.finished||match()!==m||!m.matchContext?.prePending))return;if(phase==='post'&&!m.finished&&m.status!=='beendet'&&m.status!=='Aufgabe')return;const c=m.matchContext||(m.matchContext={pre:null,post:null});c[phase]=value;c[phase+'At']=Date.now();if(phase==='pre')c.prePending=false;save();if(phase==='pre')point();else if(finish)finishView(m);else openAnalysisForMatch(mid);}
 function v664Edit(mid){const m=visiblePlayerMatches().find(x=>x.id===mid);if(m&&(m.finished||m.status==='beendet'||m.status==='Aufgabe'))v664Post(m,false);}
 function v664MatchContextHtml(m){const c=m.matchContext||{},finished=m.finished||m.status==='beendet'||m.status==='Aufgabe';return `<div class="v664-meta"><b>Gegnerstärke: ${esc(v664Label(v664Level(m)))}</b><small>${esc(v664Phase(m))}${v664Known(c.post)&&v664Known(c.pre)?' · Vor dem Match: '+esc(v664Label(c.pre)):''}</small>${finished?`<button class="v66-open" onclick="v664Edit(${esc(JSON.stringify(m.id))})">${v664Known(c.post)?'Einschätzung ändern':'Gegnerstärke nachtragen'}</button>`:''}</div>`;}
@@ -13773,6 +13799,218 @@ function v70ServeReturnWinner(key,el){v65Action(el,()=>{
   s.effect='strong';delete s.directType;d.complete=true;d.stage=key+'Effect';
   m.pending={...v65Fresh('opponent','winner'),shot:'Return'};m.rally=null;m.court=null;save();v65Details(true);
 });}
+
+// V75 — voluntary match-focus observations, independent of the statistical development goals.
+const V75_SCOPES={all:'Alle Punkte',serve:'Eigener Aufschlag',return:'Returnspiel',second:'Eigener 2. Aufschlag'};
+function v75Focus(m){
+  const f=m?.matchFocus;
+  return !isScoutMatch(m)&&f&&typeof f.id==='string'&&typeof f.title==='string'&&f.title.trim()&&Object.hasOwn(V75_SCOPES,f.scope)?f:null;
+}
+function v75Signature(f){return JSON.stringify([f.title.trim(),f.scope,!!f.situational]);}
+function v75Key(f){return JSON.stringify([f.id,v75Signature(f)]);}
+function v75Goals(){
+ const seen=new Set(),out=[];
+ for(const m of analysisSort(visiblePlayerMatches()).filter(m=>!m.hiddenFromUser)){
+   const f=v75Focus(m);if(!f||seen.has(v75Key(f)))continue;
+   seen.add(v75Key(f));out.push(f);
+ }
+ return out;
+}
+function v75SetupHtml(){
+ const goals=v75Goals();
+ return `<details class="v75-setup"><summary>Matchfokus <small>freiwillig</small></summary><div class="v75-setup-body">
+ ${goals.length?`<label for="v75-reuse">Bisheriges Ziel übernehmen</label><select class="input" id="v75-reuse" onchange="v75Reuse(this.value)"><option value="">Neues Ziel</option>${goals.map((f,i)=>`<option value="${i}">${esc(f.title)} · ${esc(V75_SCOPES[f.scope])}${f.situational?' · situativ':''}</option>`).join('')}</select>`:''}
+ <label for="v75-title">Welches Verhalten soll im Match gezeigt werden?</label><input class="input" id="v75-title" maxlength="140" placeholder="z. B. Zweiten Aufschlag mit Spin spielen">
+ <label for="v75-scope">Wann soll ich bewerten?</label><select class="input" id="v75-scope">${Object.entries(V75_SCOPES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select>
+ <label class="v75-check"><input type="checkbox" id="v75-situational"><span>Nur bei konkreter Gelegenheit <small>z. B. kurzer Ball, Serve+1, freie Vorhand</small></span></label>
+ <p class="v75-note">Ein klares, beobachtbares Verhalten wählen. Leer lassen, um wie bisher zu erfassen. Der zweite Aufschlag wird bei vorhandenen Aufschlagdaten erkannt; sonst entscheidest du, ob eine Gelegenheit bestand.</p></div></details>`;
+}
+function v75Reuse(value){
+ const f=value===''?null:v75Goals()[Number(value)];
+ const title=document.getElementById('v75-title'),scope=document.getElementById('v75-scope'),situ=document.getElementById('v75-situational');
+ if(!title||!scope||!situ)return;
+ title.value=f?.title||'';scope.value=f?.scope||'all';situ.checked=!!f?.situational;
+}
+function v75ReadSetup(){
+ const title=(document.getElementById('v75-title')?.value||'').trim().slice(0,140);
+ if(!title)return null;
+ const s=document.getElementById('v75-scope')?.value;
+ const f={title,scope:Object.hasOwn(V75_SCOPES,s)?s:'all',situational:!!document.getElementById('v75-situational')?.checked};
+ const reuse=v75Goals().find(x=>v75Signature(x)===v75Signature(f));
+ return {...f,id:reuse?.id||'focus_'+id()};
+}
+// Store the server and score context BEFORE the point is awarded; no inference from the next server.
+function v75PreparePoint(m,p){
+ if(!v75Focus(m))return;
+ delete p.matchFocusPoint;
+ const edit=m.v75EditContext;delete m.v75EditContext;
+ if(m.editingAcrossCaptureGap){
+   // During a correction across a score gap, the current score is AFTER that gap.
+   // Preserve only the original context; never reuse an old rating for a changed point.
+   if(edit)p.matchFocusPoint={...edit,id:id(),rating:null,pause:''};
+   return;
+ }
+ const r=pressureRules(m),s=pressureInitialState(m);
+ pressureApplySnapshot(s,scoreSnapshot(m));
+ const a=pressureApplyWinner(pressureCloneState(s),'player',r),b=pressureApplyWinner(pressureCloneState(s),'opponent',r);
+ const won=p.winner==='player'?a:b;
+ const points=s.tiebreak?s.tb:s.gamePoints;
+ let pause='';
+ if(!won.matchWon){
+   if(won.setWon)pause='Satzpause';
+   else if(s.tiebreak){if((points[0]+points[1]+1)%6===0)pause='Seitenwechsel';}
+   else if(won.gameWon&&(s.games[0]+s.games[1]+1)%2===1)pause='Seitenwechsel';
+ }
+ p.matchFocusPoint={id:id(),server:s.server,set:s.currentSet,game:s.games.join(':'),tb:!!s.tiebreak,
+   important:!!(a.gameWon||b.gameWon||a.setWon||b.setWon||a.matchWon||b.matchWon),
+   behind:points[0]<points[1],pause,rating:null};
+}
+function v75Eligibility(f,p){
+ const c=p?.matchFocusPoint;
+ if(!c||!['player','opponent'].includes(c.server)||!['player','opponent'].includes(p.winner))return 'unknown-context';
+ if(f.scope==='serve'||f.scope==='second'){if(c.server!=='player')return 'out';}
+ if(f.scope==='return'&&c.server!=='opponent')return 'out';
+ if(f.scope==='second'){
+   if(p.shot==='Doppelfehler'&&p.winner==='opponent')return 'in';
+   if(v67ValidServePoint(p))return p.serveDetail.first.in?'out':'in';
+   if(p.serve==='second')return 'in';
+   if(p.serve==='first')return 'out';
+   return 'possible';
+ }
+ return 'in';
+}
+function v75Rows(m){
+ const f=v75Focus(m);if(!f)return [];
+ return (m.points||[]).flatMap((p,index)=>{
+   const eligibility=v75Eligibility(f,p);
+   if(eligibility==='out')return [];
+   const canRate=eligibility==='in'||eligibility==='possible';
+   const canSkip=f.situational||eligibility==='possible';
+   const raw=p?.matchFocusPoint?.rating;
+   const rating=canRate&&(['yes','no'].includes(raw)||raw==='none'&&canSkip)?raw:null;
+   return [{p,index,eligibility,rating,c:p?.matchFocusPoint}];
+ });
+}
+function v75Stats(m,rows=v75Rows(m)){
+ const f=v75Focus(m),yes=rows.filter(x=>x.rating==='yes').length,no=rows.filter(x=>x.rating==='no').length,none=rows.filter(x=>x.rating==='none').length;
+ const rated=yes+no,unknown=rows.filter(x=>x.eligibility==='unknown-context'||x.eligibility==='possible'&&!x.rating).length;
+ const skipped=rows.length-rated-none;
+ return {yes,no,none,rated,skipped,unknown,total:rows.length,rate:rated?pct(yes,rated):null,coverage:rows.length?pct(rated+none,rows.length):null,conditional:!!f?.situational||rows.some(x=>x.eligibility==='possible'||x.eligibility==='unknown-context')};
+}
+function v75Rate(s){return s.rate===null?'–':s.rate+' %';}
+function v75Coverage(s){
+ if(!s.total)return 'Keine passenden erfassten Punkte.';
+ return s.conditional?`${s.rated+s.none}/${s.total} mögliche Punkte geklärt · ${s.skipped} offen`:`${s.rated+s.none}/${s.total} passende Punkte beurteilt${s.none?' / ausgeschlossen':''} · ${s.skipped} offen`;
+}
+function v75Bar(s){
+ const parts=[[s.yes,'yes'],[s.no,'no'],[s.none,'none'],[s.skipped,'open']];
+ return `<div class="v75-bar" role="img" aria-label="${s.yes} umgesetzt, ${s.no} nicht umgesetzt, ${s.none} keine Gelegenheit, ${s.skipped} offen">${parts.filter(x=>x[0]).map(([n,k])=>`<span class="v75-${k}" style="flex:${n}"></span>`).join('')}</div>`;
+}
+function v75Counts(s){
+ return `<div class="v75-counts"><span><i class="v75-yes"></i>${s.yes} umgesetzt</span><span><i class="v75-no"></i>${s.no} nicht umgesetzt</span>${s.none?`<span><i class="v75-none"></i>${s.none} keine Gelegenheit</span>`:''}<span><i class="v75-open"></i>${s.skipped} offen</span></div>`;
+}
+function v75Last(m){
+ const f=v75Focus(m),i=(m.points||[]).length-1,p=m.points?.[i];
+ if(!f||!p?.matchFocusPoint||m.editingPointIndex!=null||m.captureGaps?.some(g=>Number(g.pointIndex)>i))return null;
+ const eligibility=v75Eligibility(f,p);
+ return {f,i,p,eligibility,c:p.matchFocusPoint};
+}
+function v75RatingBody(m,origin='live'){
+ const last=v75Last(m);if(!last)return '';
+ const {f,i,p,c,eligibility}=last,canRate=['in','possible'].includes(eligibility),pause=origin==='live'&&c.pause;
+ if(!canRate&&!pause)return '';
+ const arg=esc(JSON.stringify(m.id)),token=esc(JSON.stringify(c.id)),src=esc(JSON.stringify(origin));
+ const btn=(k,l)=>`<button type="button" class="v75-rate-btn ${p.matchFocusPoint.rating===k?'v75-chosen':''} v75-choice-${k}" aria-pressed="${p.matchFocusPoint.rating===k}" onclick="v75RatePoint(${arg},${token},'${k}',${src})">${l}</button>`;
+ const s=pause?v75Stats(m):null;
+ const block=pause?v75Stats(m,v75Rows(m).filter(x=>x.c?.set===c.set&&x.c?.game===c.game&&x.c?.tb===c.tb)):null;
+ // On a side change display the cumulative result even if the last point was out of scope.
+ return `<div class="v75-live-head"><small>${canRate?'MATCHFOKUS · LETZTER PUNKT':esc(pause.toUpperCase())}${canRate?' · '+(i+1):''}</small>${s?`<strong>${v75Rate(s)} · ${s.yes}/${s.rated}</strong>`:''}</div>
+ <div class="v75-live-title">${esc(f.title)}</div>
+ ${canRate?`<div class="v75-rate-grid ${f.situational||eligibility==='possible'?'three':''}">${btn('yes','Umgesetzt')}${btn('no','Nicht umgesetzt')}${f.situational||eligibility==='possible'?btn('none','Keine Gelegenheit'):''}</div>`:''}
+ ${pause?`<div class="v75-interim"><b>${esc(pause)} · Zwischenbilanz</b> ${s.yes} von ${s.rated} Bewertungen umgesetzt · ${s.skipped} offen${s.none?' · '+s.none+' ohne Gelegenheit':''}${v75Bar(s)}${block?.rated&&!c.tb?`<span>Letztes Spiel: ${block.yes}/${block.rated} umgesetzt${block.skipped?' · '+block.skipped+' offen':''}</span>`:''}</div>`:''}`;
+}
+function v75RatingHtml(m,origin='live'){
+ const content=v75RatingBody(m,origin);
+ return content?`<section class="v75-live" data-v75-rate-host="${esc(origin)}">${content}</section>`:'';
+}
+function v75RatePoint(mid,token,rating,origin){
+ if(trackingTransitionLocked||!['yes','no','none'].includes(rating)||!['live','post','finish'].includes(origin))return;
+ const m=state.matches.find(x=>x.id===mid),last=m&&v75Last(m);
+ if(!last||last.c.id!==token||!['in','possible'].includes(last.eligibility))return;
+ if(origin==='live'&&(match()!==m||m.finished||m.paused||!v75RootStage(m)))return;
+ if(origin!=='live'&&!m.finished)return;
+ if(rating==='none'&&!last.f.situational&&last.eligibility!=='possible')return;
+ last.c.rating=last.c.rating===rating?null:rating;
+ save();
+ // Only replace the optional rating area; do not rebuild or move the tracking controls.
+ const host=document.querySelector('[data-v75-rate-host="'+origin+'"]');
+ if(host)host.innerHTML=v75RatingBody(m,origin);
+ const summary=document.querySelector('[data-v75-finish-summary]');
+ if(origin==='finish'&&summary)summary.innerHTML=v75SummaryContent(m);
+}
+function v75RootStage(m){
+ const d=m.serveDraft;
+ return !m.pending&&!v65Editing(m)&&(!d||d.stage==='firstOutcome'&&!d.complete&&d.first?.in==null);
+}
+function v75SummaryContent(m){
+ const f=v75Focus(m);if(!f)return '';
+ const s=v75Stats(m);
+ return `<div class="v75-summary-head"><div><h3>Matchfokus</h3><div class="v75-goal">${esc(f.title)}</div></div><div class="v75-score"><strong>${v75Rate(s)}</strong><small>Umsetzung</small></div></div>${v75Bar(s)}${v75Counts(s)}<p class="v75-note">${esc(v75Coverage(s))}${s.rated>0?' · '+s.yes+' von '+s.rated+' bewertet umgesetzt.':''}</p>`;
+}
+function v75Summary(m,origin='analysis'){
+ const f=v75Focus(m);if(!f)return '';
+ const arg=esc(JSON.stringify(m.id)),src=esc(JSON.stringify(origin));
+ return `<section class="card v75-card"><div ${origin==='finish'?'data-v75-finish-summary':''}>${v75SummaryContent(m)}</div><button class="v66-open" onclick="v75OpenDetail(${arg},${src})">Umsetzung & Verlauf ansehen ›</button></section>`;
+}
+function v75GroupRow(label,s){
+ return `<div class="v75-group-row"><div><b>${esc(label)}</b><small>${s.yes}/${s.rated} umgesetzt · ${s.skipped} offen${s.none?' · '+s.none+' ohne Gelegenheit':''}</small></div><strong>${v75Rate(s)}</strong>${v75Bar(s)}</div>`;
+}
+function v75Breakdown(m){
+ const rows=v75Rows(m),sets=[...new Set(rows.map(x=>x.c?.set).filter(Number.isInteger))].sort((a,b)=>a-b);
+ const groups=sets.map(k=>[k+'. Satz',rows.filter(x=>x.c?.set===k)]);
+ const known=rows.filter(x=>typeof x.c?.important==='boolean');
+ if(known.some(x=>x.c.important))groups.push(['Spiel-, Break-, Satz- & Matchbälle',known.filter(x=>x.c.important)],['Übrige Punkte',known.filter(x=>!x.c.important)]);
+ if(rows.some(x=>x.c?.behind))groups.push(['Bei Punktrückstand im Spiel / Tie-Break',rows.filter(x=>x.c?.behind===true)],['Ohne Punktrückstand',rows.filter(x=>x.c?.behind===false)]);
+ return groups.map(([l,r])=>v75GroupRow(l,v75Stats(m,r))).join('');
+}
+function v75Timeline(m){
+ const r=v75Rows(m),byIndex=new Map(r.map(x=>[x.index,x]));
+ return `<div class="v75-timeline" role="img" aria-label="Chronologische Fokusbewertungen, grau: offen, heller Punkt: außerhalb des Fokus">${(m.points||[]).map((p,i)=>{
+ const x=byIndex.get(i),k=x?(x.rating||'open'):'out',label=({yes:'umgesetzt',no:'nicht umgesetzt',none:'keine Gelegenheit',open:'offen',out:'nicht relevant'})[k];
+ return `<span class="v75-dot v75-${k}" title="Punkt ${i+1}: ${label}"></span>`;
+ }).join('')}</div>`;
+}
+function v75OpenDetail(mid,origin='analysis'){
+ const m=visiblePlayerMatches().find(x=>x.id===mid);if(!v75Focus(m))return analysis();
+ const f=v75Focus(m),s=v75Stats(m),back=origin==='finish'?`v72BackToFinish(${esc(JSON.stringify(mid))})`:origin==='overview'?`matchOverview(${esc(JSON.stringify(mid))})`:'analysis()';
+ shell('Matchfokus',`<button class="analysis-back" onclick="${back}">↩ ZURÜCK</button><section class="card v75-card">${v75SummaryContent(m)}<p class="v75-note">${esc(V75_SCOPES[f.scope])}${f.situational?' · konkrete Gelegenheit':''} · ${esc(v664Label(v664Level(m)))}${s.rated<10?' · kleine Stichprobe':''}</p></section>
+ <section class="card v75-card"><h3>Konstanz im Matchverlauf</h3>${v75Timeline(m)}${v75Counts(s)}<p class="v75-note">Von links nach rechts · je Kästchen ein erfasster Punkt. Blass = außerhalb des Fokus.</p>${v75Breakdown(m)||'<p class="v75-note">Noch keine geeigneten Punkte für eine Aufteilung.</p>'}</section>
+ <section class="card v75-card"><h3>Was lässt sich daraus ableiten?</h3><p>${s.rated?`Die beobachtete Umsetzung beträgt ${v75Rate(s)}. ${s.skipped?'Offene Punkte bleiben unbewertet. ':''}`:'Noch keine Umsetzung bewertet. '}${f.situational||s.unknown?'Nicht bei jedem offenen Punkt ist bekannt, ob eine Gelegenheit bestand. ':''}Die Quote misst beobachtetes Verhalten, nicht Erinnerung, Qualität des Schlags oder die Ursache eines Punktgewinns.</p>${m.captureGaps?.length?'<p class="v75-note">Erfassungslücken: Es werden ausschließlich die erfassten Punkte berücksichtigt.</p>':''}</section>`,'analysis');window.scrollTo(0,0);
+}
+function v75History(){
+ const groups=new Map();
+ for(const m of visiblePlayerMatches().filter(m=>!m.hiddenFromUser&&(m.finished||m.status==='beendet'||m.status==='Aufgabe')).sort((a,b)=>focusMatchTime(b)-focusMatchTime(a))){
+   const f=v75Focus(m);if(!f)continue;
+   const key=v75Key(f);if(!groups.has(key))groups.set(key,{f,matches:[]});
+   groups.get(key).matches.push(m);
+ }
+ return [...groups.values()];
+}
+function v75DevelopmentHtml(){
+ const groups=v75History();if(!groups.length)return '';
+ return `<section class="card v75-card"><h2>Matchfokus · Trainingstransfer</h2><p class="v75-note">Dasselbe Ziel im Zeitverlauf. Gegnerstärke und Datengrundlage bleiben sichtbar; kein automatischer Leistungs- oder Wirkungsnachweis.</p>${groups.map(({f,matches},i)=>`<details class="v75-history" ${i===0?'open':''}><summary><b>${esc(f.title)}</b><small>${matches.length} Matches · ${esc(V75_SCOPES[f.scope])}${f.situational?' · situativ':''}</small></summary><div>${matches.map(m=>{
+ const s=v75Stats(m),arg=esc(JSON.stringify(m.id));
+ return `<div class="v75-history-match"><div><b>${esc(formatMatchDate(m))} · ${esc(m.opponent)}</b><small>${esc(v664Label(v664Level(m)))} · ${esc(analysisResultText(m))}${m.captureGaps?.length?' · Erfassungslücke':''}</small></div><strong>${v75Rate(s)}</strong>${v75Bar(s)}<small>${s.yes}/${s.rated} umgesetzt · ${esc(v75Coverage(s))}${s.rated<10?' · kleine Stichprobe':''}</small><button class="v66-open" onclick="openAnalysisForMatch(${arg})">Zum Match ›</button></div>`;
+ }).join('')}</div></details>`).join('')}</section>`;
+}
+function v75Report(m){
+ const f=v75Focus(m);if(!f)return '';
+ const s=v75Stats(m),rows=v75Rows(m),important=v75Stats(m,rows.filter(x=>x.c?.important===true)),ordinary=v75Stats(m,rows.filter(x=>x.c?.important===false));
+ const pressure=important.rated&&ordinary.rated?`Wichtige Punkte: ${important.yes}/${important.rated}; übrige: ${ordinary.yes}/${ordinary.rated} umgesetzt.`:'';
+ const history=v75History().find(g=>v75Key(g.f)===v75Key(f))?.matches.filter(x=>x.id!==m.id&&focusMatchTime(x)<focusMatchTime(m)).slice(0,3).reverse()||[];
+ const prior=history.length?`<p class="v75-note">Frühere Matches: ${history.map(x=>{const t=v75Stats(x);return esc(formatMatchDate(x))+' '+v75Rate(t)+' ('+t.yes+'/'+t.rated+'; '+esc(v664Label(v664Level(x)))+')';}).join(' · ')}</p>`:'';
+ return `<section class="v75-report"><div class="v73-card-tag">Matchfokus · Trainingstransfer</div><h3>${s.rated?`${s.yes} von ${s.rated} beobachteten Gelegenheiten umgesetzt`:'Noch keine bewertete Gelegenheit'}</h3><div class="v75-report-goal"><b>${esc(f.title)}</b><strong>${v75Rate(s)}</strong></div>${v75Bar(s)}${v75Counts(s)}<p class="v75-note">${esc(v75Coverage(s))}${s.rated<10?' · kleine Stichprobe':''}${m.captureGaps?.length?' · Erfassungslücken':''}. ${esc(V75_SCOPES[f.scope])}${f.situational?' · situativ':''}.</p>${pressure?`<p class="v75-note">${esc(pressure)}</p>`:''}${prior}</section>`;
+}
 
 (function boot(){installTechnicalErrorCapture();applyAppearance();if(v67StorageBlocked){app.innerHTML='<div class="app"><main class="content" style="padding-top:200px"><div class="card"><h2>Deine Daten konnten nicht geladen werden.</h2><p>Der vorhandene Datenstand wird geschützt. Sichere ihn, bevor du die App erneut öffnest.</p><button class="primary" onclick="v67DownloadRecovery()">LOKALEN ORIGINALSTAND SICHERN</button><button class="secondary" style="margin-top:10px" onclick="location.reload()">ERNEUT LADEN</button></div></main></div>';v67StorageBanner();return;}ensureOpponentDatabase();const m=match();if(m)point();else if(player())home();else settings();maybeShowAppSplash();v67StorageBanner()})();
 </script></body></html>
