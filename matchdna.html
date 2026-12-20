@@ -3392,7 +3392,7 @@ button.v74-area:last-child{border-bottom:0!important}
 .v74-measurements>div strong{font-size:15px;color:var(--v74-text);font-variant-numeric:tabular-nums}
 @media(max-width:370px){.v74-panel{padding:11px}.v74-area-mark{flex-basis:27px;height:29px;font-size:18px}.v74-area-main strong{font-size:14px}.v74-area-right{gap:4px}.v74-area-right b{font-size:12px}.v74-h-value{font-size:25px}.v741-context-head h2{font-size:22px}}
 
-/* V74.1 — transparent match populations, raw values and opponent context */
+/* V74.2 — transparent match populations, raw values and opponent context */
 .v74-context{--v74-tone:var(--v74-neutral)}
 .v741-level-summary{flex-basis:100%;font-size:11.5px!important;line-height:1.35;color:var(--v74-muted)!important;margin:0!important}
 .v741-match-list{display:flex;flex-direction:column;margin-top:3px}
@@ -3433,7 +3433,7 @@ button.v74-area:last-child{border-bottom:0!important}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V74.1';
+const APP_VERSION='Beta 1.0 · V74.2';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -11624,7 +11624,7 @@ function v74MetricValue(m,key){
  }
  return v663Metric(key,m);
 }
-// V74.1 — all selected matches remain visible; context qualifies the interpretation, not the sample.
+// V74.2 — all selected matches remain visible; context qualifies the interpretation, not the sample.
 function v741Context(matches=devRecentMatches()){
  const selected=v664Sort(matches||[]),valid=selected.filter(v663ValidMatch);
  return {selected,valid,latest:valid.at(-1),manual:!!developmentSelectionConfig()?.manual,
