@@ -3471,10 +3471,67 @@ button.v74-area:last-child{border-bottom:0!important}
 </style><link rel="stylesheet" href="lab-theme.css"><script src="lab-theme.js"></script><script src="lab.js" defer></script>
 <style id="v665-css">
 .v665-card h2,.v665-card h3{margin:.5rem 0 .65rem;line-height:1.3}.v665-card p{line-height:1.5;margin:.5rem 0 .8rem}.v665-card .primary{width:100%;margin-top:.5rem}.v665-summary{border:1px solid var(--border,#85968a);border-radius:12px;padding:14px;margin-top:12px}.v665-question{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;text-align:left;width:100%;align-items:center;margin-top:8px;padding:12px;min-height:64px}.v665-question b,.v665-question small{display:block;white-space:normal;line-height:1.35}.v665-question small{font-weight:400;margin-top:5px;opacity:.82}.v665-no{font-size:13px;font-weight:800}.v665-question i{font-size:24px;font-style:normal}.v665-evidence{margin-top:12px;border-top:1px solid var(--border,#85968a);padding-top:10px;font-size:13px}.v665-evidence summary{cursor:pointer;font-weight:700;min-height:32px}.v665-switch{font-size:14px}.v665-court{margin:12px auto;text-align:center;max-width:290px}.v665-court svg{width:100%;height:auto;max-height:230px}.v665-court figcaption{font-size:12px;opacity:.85;line-height:1.4}.v665-feedback{display:grid;gap:6px;margin-top:8px}.v665-feedback button{min-height:44px;padding:8px;font-size:13px}.v665-review{border-top:1px solid var(--border,#85968a);padding-top:12px;margin-top:10px}.v665-card button{white-space:normal}.v665-quickplan{display:grid;gap:6px;margin:12px 0}.v665-quickplan button{display:flex;align-items:center;text-align:left;gap:10px;padding:10px;min-height:44px;font-size:14px}.v665-quickplan b{font-size:17px}.v665-plan{scroll-margin-top:12px}.v665-summary .v66-note{margin:4px 0}.v665-card .v66-note{font-size:12px}.v665-card .scout-actions{display:grid;grid-template-columns:1fr 1fr}.v665-card .scout-actions button{margin:0;min-height:48px}
+/* V77 – longitudinal report: readable on iPhone, fixed colors for coach export. */
+.v77-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--v74-line)!important}
+.v77-launch h2{margin:0 0 4px;font-size:19px}.v77-launch p{margin:0 0 4px;font-size:12px;line-height:1.35}.v77-launch small{color:var(--v74-muted);font-size:11px}.v77-launch button{flex:none!important;margin:0!important;white-space:nowrap;min-height:44px}
+.v77-page{background:#fff!important;color:#16382a!important;--v77-muted:#526b60;--v77-border:#d8e6dd;--v77-soft:#f4f8f5}
+.v77-page *{box-sizing:border-box;overflow-wrap:anywhere}
+.v77-page h2,.v77-page h3,.v77-page b,.v77-page strong{color:#193c2c!important}
+.v77-page p,.v77-page small{color:#456051!important}
+.v77-page .report-header{padding-bottom:8px;flex-shrink:0}
+.v77-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--v77-border);padding:11px 0 9px;margin-bottom:8px}
+.v77-intro h2{font-size:27px;font-weight:900;margin:0;line-height:1.08;letter-spacing:-.03em}.v77-intro p{font-size:11px;margin:4px 0 0;line-height:1.2}
+.v77-basis{flex:none;text-align:right}.v77-basis strong{font-size:26px;line-height:1.05;font-weight:900;display:block;font-variant-numeric:tabular-nums}.v77-basis small{font-size:10px;font-weight:700}
+.v77-headline{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:8px 0 5px;line-height:1.16}
+.v77-contextline{font-size:10.5px;line-height:1.25;margin:3px 0 8px}
+.v77-matchgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.v77-match{border:1px solid var(--v77-border);border-radius:7px;padding:6px 7px;background:var(--v77-soft)!important;min-width:0;line-height:1.18}
+.v77-match b{display:block;font-size:10.5px;overflow-wrap:anywhere}.v77-match small{display:block;font-size:9px;line-height:1.21;margin:2px 0 0}.v77-match.excluded{background:#f9f2ee!important;border-color:#e4cec3}
+.v77-section-heading{font-size:15px;margin:9px 0 5px;font-weight:900;letter-spacing:0}
+.v77-find,.v77-priority,.v77-focus-card,.v77-goal{border:1px solid var(--v77-border);border-radius:9px;background:#fff!important;padding:8px 10px;margin:0 0 6px;break-inside:avoid;flex-shrink:0;min-width:0}
+.v77-find{border-left:4px solid #718a7a}.v77-find.v77-good{border-left-color:#3a915b;background:#f7fcf8!important}.v77-find.v77-watch,.v77-priority{border-left:4px solid #ad6d43;background:#fffaf6!important}
+.v77-tag{font-size:9px;line-height:1.15;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:#5c796a!important;margin:0 0 3px}
+.v77-good .v77-tag{color:#277b48!important}.v77-watch .v77-tag,.v77-priority .v77-tag{color:#9e5e37!important}
+.v77-page article h3,.v77-goal h3{margin:0 0 4px;font-size:15px;line-height:1.16;font-weight:850;letter-spacing:-.016em;text-transform:none}
+.v77-page article p,.v77-goal p{font-size:10.5px;line-height:1.27;margin:3px 0 0;overflow-wrap:anywhere}
+.v77-finding-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.v77-proof,.v77-unit{display:block;font-size:9px!important;line-height:1.22;margin-top:3px;color:var(--v77-muted)!important}
+.v77-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:center;text-align:center;margin:3px 0 0}
+.v77-pair>div{background:#f4f8f5!important;border:1px solid #dfe9e1;padding:5px 3px;border-radius:6px}
+.v77-pair small{display:block;font-size:9px;line-height:1.16}.v77-pair strong{display:block;font-size:22px;font-weight:900;line-height:1.1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:2px 0}.v77-pair i{color:#718a7a;font-style:normal;font-weight:800}
+.v77-metric-single{padding:7px;border-radius:6px;background:var(--v77-soft)!important;text-align:center}.v77-metric-single b{display:block;font-size:23px}.v77-metric-single span{font-size:9px;color:var(--v77-muted)}
+.v77-trade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.v77-subgroup{font-weight:700;font-size:9.5px!important}.v77-next{border-top:1px solid #e5e5dc;padding-top:4px;margin-top:5px!important}
+.v77-priority{padding:7px 9px}.v77-priority h3{font-size:14px!important}
+.v77-focus-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.v77-focus-head h3{font-size:14px!important;margin-bottom:2px!important}.v77-focus-head small{font-size:9px;display:block}.v77-focus-head>strong{font-size:24px;line-height:1;font-weight:900;white-space:nowrap}
+.v77-focusbar{display:flex;gap:2px;height:7px;margin:6px 0 4px;border-radius:4px;overflow:hidden;background:#e6ebe7!important}.v77-focusbar i.yes{background:#3a915b!important}.v77-focusbar i.no{background:#b16b43!important}.v77-focusbar i.none{background:#bdc8c0!important}
+.v77-focus-counts,.v77-focus-matches{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:9px;line-height:1.25;color:var(--v77-muted);margin:3px 0}
+.v77-focus-matches span{padding:2px 4px;background:var(--v77-soft)!important;border-radius:4px;white-space:nowrap}
+.v77-goal{background:var(--v77-soft)!important;padding:7px 9px}.v77-goal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.v77-goal-kpis small,.v77-goal-kpis b{display:block}.v77-goal-kpis small{font-size:9px}.v77-goal-kpis b{font-size:16px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v77-method{font-size:9px!important;line-height:1.3;margin:6px 0 0;flex-shrink:0}.v77-empty{font-size:11px!important;line-height:1.35;padding:9px;background:var(--v77-soft)!important;border-radius:7px;margin:5px 0 8px}
+.v77-page .report-footer{font-size:7.5px!important}
+@media screen and (max-width:600px){
+ .v77-launch{flex-direction:column;align-items:stretch}.v77-launch button{width:100%}
+ .v77-matchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.v77-finding-main{grid-template-columns:1fr}.v77-trade{grid-template-columns:1fr}
+ .v77-page .v77-headline{font-size:21px}.v77-intro h2{font-size:24px}.v77-page article p,.v77-goal p{font-size:12px}.v77-proof,.v77-unit{font-size:10.5px!important}
+ .v77-match b{font-size:11.5px}.v77-match small{font-size:10px}.v77-pair small{font-size:10px}.v77-method{font-size:10.5px!important}
+ .v77-focus-counts,.v77-focus-matches{font-size:10px}.v77-focus-head small{font-size:10px}
+ .v77-goal-kpis b{white-space:normal}.v77-basis{max-width:100px}
+}
+@media print{
+ .report-page.v77-page{width:210mm!important;height:265mm!important;min-height:265mm!important;padding:7mm 10mm 6mm!important}
+ .v77-page .v77-intro{padding:6px 0;margin-bottom:4px}.v77-page .v77-headline{font-size:20px;margin:5px 0 4px}
+ .v77-page .v77-matchgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .v77-page .v77-finding-main,.v77-page .v77-trade{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .v77-find,.v77-priority,.v77-focus-card,.v77-goal{padding:6px 8px;margin-bottom:5px}
+ .v77-page .v77-section-heading{margin:6px 0 4px}.v77-page .v77-pair strong{font-size:21px}.v77-page .report-header{flex-shrink:0}
+ .v77-page .v77-method{margin-top:4px}.v77-page .report-footer{margin-top:auto!important}
+}
+
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V76.3';
+const APP_VERSION='Beta 1.0 · V77.0';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -11902,7 +11959,7 @@ function v74OpenArea(id){
 function development(){
  if(!hasProductAccess('development'))return openProductFeature('development');
  const ctx=v741Context(),model=v74BuildModel(ctx),f=currentDevelopmentFocus(),fs=v663FocusStatus(v663Context(devRecentMatches())),focus=f?`<section class="card v662-answer v74-panel v74-focus"><h2>Dein bisheriges Entwicklungsziel</h2><h3>${esc(fs.name||f.title||'Aktiver Schwerpunkt')}</h3><p class="v74-status-text v74-${fs.tone||'neutral'}">${esc(fs.title)}</p><button class="v66-open" onclick="v663OpenQuestion('training')">Ziel & Verlauf ansehen ›</button></section>`:ctx.latest?`<section class="card v662-answer v74-panel v74-focus"><h2>Entwicklungsziel</h2><p>Verfolge ein konkretes statistisches Trainingsziel.</p><button class="v66-open" onclick="v6632ChooseGoal()">Trainingsziel wählen ›</button></section>`:'';
- const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Die erfassten Rohwerte sind in den Spielbereichen sichtbar. Noch keine ausreichend eindeutige Entwicklungsaussage.</div>'}</section><section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${v75DevelopmentHtml()}${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Entwicklungsbericht / PDF ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
+ const body=`<section class="card v662-answer v74-panel v74-hero">${v74ContextMini(ctx)}<h2 class="v74-headline">${esc(model.headline)}</h2>${model.highlights.length?`<div class="v74-highlights">${model.highlights.map(v74Highlight).join('')}</div>`:'<div class="v74-empty">Die erfassten Rohwerte sind in den Spielbereichen sichtbar. Noch keine ausreichend eindeutige Entwicklungsaussage.</div>'}</section>${v77ExposeLaunch(ctx)}<section class="card v662-answer v74-panel"><h2>Deine Trainingsprioritäten</h2>${model.priorities.length?model.priorities.map(v74PriorityHtml).join(''):'<p class="v74-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Weitere Matches erfassen und bisheriges Training beobachten.</p>'}${f?'<p class="v74-note">Das bisherige Entwicklungsziel wird nicht automatisch geändert.</p>':''}</section><section class="card v662-answer v74-panel"><h2>Entwicklungsprofil</h2><div class="v74-areas">${model.areas.map(v74AreaCard).join('')}</div></section>${v75DevelopmentHtml()}${focus}${v6632MilestonesHtml()}<details class="v66-details"><summary>Weitere Analysen & Bericht</summary><div class="v66-details-content"><button class="v66-open" onclick="developmentExpert()">Alle Entwicklungsstatistiken ›</button><button class="v66-open" onclick="openDevelopmentReport()">Ausführlicher Statistikbericht (4 Seiten) ›</button><button class="v66-open" onclick="v663OpenQuestion('next')">Bisherige Trainingsziel-Auswahl ›</button></div></details><p class="v74-note">Beobachtete Entwicklung, kein Nachweis der Trainingsursache. Gegnerstärke, Risiko und die subjektive Klassifizierung können Werte beeinflussen.</p>`;
  shell('Entwicklung',body,'development');window.scrollTo(0,0);
 }
 
@@ -14031,6 +14088,111 @@ function v75Report(m){
  const history=v75History().find(g=>v75Key(g.f)===v75Key(f))?.matches.filter(x=>x.id!==m.id&&focusMatchTime(x)<focusMatchTime(m)).slice(0,3).reverse()||[];
  const prior=history.length?`<p class="v75-note">Frühere Matches: ${history.map(x=>{const t=v75Stats(x);return esc(formatMatchDate(x))+' '+v75Rate(t)+' ('+t.yes+'/'+t.rated+'; '+esc(v664Label(v664Level(x)))+')';}).join(' · ')}</p>`:'';
  return `<section class="v75-report"><div class="v73-card-tag">Matchfokus · Trainingstransfer</div><h3>${s.rated?`${s.yes} von ${s.rated} beobachteten Gelegenheiten umgesetzt`:'Noch keine bewertete Gelegenheit'}</h3><div class="v75-report-goal"><b>${esc(f.title)}</b><strong>${v75Rate(s)}</strong></div>${v75Bar(s)}${v75Counts(s)}<p class="v75-note">${esc(v75Coverage(s))}${s.rated<10?' · kleine Stichprobe':''}${m.captureGaps?.length?' · Erfassungslücken':''}. ${esc(V75_SCOPES[f.scope])}${f.situational?' · situativ':''}.</p>${pressure?`<p class="v75-note">${esc(pressure)}</p>`:''}${prior}</section>`;
+}
+
+// V77 – Coach-oriented, longitudinal exposé. Same selection and evidence model as V74.
+// Report generation is read-only; focus outcomes never substitute for point or stroke outcomes.
+function v77Clip(value,n=65){const s=String(value??'').trim();return s.length>n?s.slice(0,n-1)+'…':s;}
+function v77MetricLabel(d){return d.unit;}
+function v77MetricPair(d,early=d.t?.early,late=d.t?.late){
+ if(!early||!late){const e=d.entries.at(-1);return e?`<div class="v77-metric-single"><b>${esc(v74Value(d,e.v.value))}</b><span>Letztes geeignetes Match · ${e.v.pos}/${e.v.n}</span></div>`:'';}
+ return `<div class="v77-pair"><div><small>Früher · ${early.matches} M.</small><strong>${esc(v74Value(d,early.value))}</strong><small>${early.pos}/${early.n}</small></div><i aria-hidden="true">→</i><div><small>Neuer · ${late.matches} M.</small><strong>${esc(v74Value(d,late.value))}</strong><small>${late.pos}/${late.n}</small></div></div>`;
+}
+function v77EvidenceIds(d,ctx){return d.entries.map(x=>'M'+(ctx.selected.findIndex(m=>m.id===x.m.id)+1)).join(' · ');}
+function v77FindingModel(base){
+ const hs=base.highlights.slice();
+ const keys=['uf100','secondFaults','firstIn','returnWin','offensive100','ownErrors','pressureWin','fhImpact','rhImpact'];
+ for(const key of keys){
+   if(hs.length>=3)break;
+   const d=base.metrics.find(x=>x.key===key&&x.entries.length);
+   if(!d||hs.some(h=>v74SameIssue(h.d,d)||h.other&&v74SameIssue(h.other,d)))continue;
+   hs.push({d,kind:'observation'});
+ }
+ return hs.slice(0,3);
+}
+function v77Finding(h,ctx){
+ const d=h.d,kind=h.kind,trend=kind==='progress'||kind==='work',strength=kind==='strength',context=kind==='context';
+ if(kind==='trade')return `<article class="v77-find v77-neutral"><div class="v77-tag">Wechselwirkung</div><h3>Weniger Fehler, aber auch weniger offensive Punktwirkung.</h3><div class="v77-trade">${[d,h.other].map(x=>`<div><b class="v77-unit">${esc(v77MetricLabel(x))}</b>${v77MetricPair(x)}</div>`).join('')}</div><p>Gleiche Vergleichsmatches. Stabilität und aktiven Punktaufbau gemeinsam überprüfen.</p><small class="v77-proof">${esc(v77EvidenceIds(d,ctx))}</small></article>`;
+ const title=trend?d[kind==='progress'?'up':'down']:strength?(d.key==='deep'?'Tiefe Platzierung ist ein wiederkehrendes Muster.':d.label+': wiederkehrendes positives Muster.'):context?d.label+' – Kontext beachten.':d.label+' – bisheriger Verlauf.';
+ const tag=kind==='progress'?'Günstiger Trend':kind==='work'?'Handlungsbedarf prüfen':context?(d.interpretation.signal==='favorable'?'Günstiges Signal · Kontext':d.interpretation.signal==='watch'?'Prüfhinweis · Kontext':'Rohvergleich · Kontext'):strength?'Wiederkehrende Beobachtung':'Beobachtung · noch kein klarer Trend';
+ const sub=trend?d.interpretation.text:strength?`${d.positive.count} von ${d.positive.total} jüngeren geeigneten Matches mit ${d.key==='deep'?'mind. 65 % tief platzierten punktbringenden Bällen':'mind. 60 % und 5 positiven Punktenden/Punktgewinnen'}. Kein Entwicklungsnachweis.`:d.interpretation.text;
+ // A same-level/format subgroup is evidence distinct from the contextual raw pooled comparison.
+ const subgroup=context?d.interpretation.groups.find(g=>['up','down'].includes(g.t.trend)):null;
+ return `<article class="v77-find v77-${kind==='progress'?'good':kind==='work'?'watch':'neutral'}"><div class="v77-tag">${esc(tag)}</div><h3>${esc(title)}</h3><div class="v77-finding-main"><div><p>${esc(sub)}</p><small class="v77-proof">${esc(v77MetricLabel(d))} · ${d.entries.length}/${ctx.valid.length} geeignete Matches · ${esc(v77EvidenceIds(d,ctx))}</small></div>${v77MetricPair(d)}</div>${subgroup?`<p class="v77-subgroup">Teilvergleich ${esc(subgroup.label)} · gleiches Spielformat: ${esc(v74Brief({...d,t:subgroup.t}))} (${subgroup.a.length}/${subgroup.b.length} M.).</p>`:''}</article>`;
+}
+function v77FocusGroups(ctx){
+ const map=new Map();
+ for(const m of ctx.valid){
+   const f=v75Focus(m);if(!f)continue;
+   const key=v75Key(f);if(!map.has(key))map.set(key,{f,rows:[]});
+   map.get(key).rows.push({m,s:v75Stats(m)});
+ }
+ return [...map.values()].map(g=>{
+   const sum=k=>g.rows.reduce((a,r)=>a+r.s[k],0),yes=sum('yes'),no=sum('no'),none=sum('none'),rated=yes+no,total=sum('total'),observed=g.rows.filter(r=>r.s.rated>0).length;
+   const entries=g.rows.filter(r=>r.s.rated>=10),a=entries.slice(0,Math.floor(entries.length/2)),b=entries.slice(Math.floor(entries.length/2));
+   const phase=rs=>{const y=rs.reduce((s,x)=>s+x.s.yes,0),n=rs.reduce((s,x)=>s+x.s.rated,0);return {yes:y,rated:n,rate:n?100*y/n:null,matches:rs.length}};
+   const comparable=entries.length>=4&&new Set(entries.map(x=>v663Format(x.m))).size===1&&entries.every(x=>v664Level(x.m)!==null)&&new Set(entries.map(x=>v664Level(x.m))).size===1;
+   return {...g,yes,no,none,rated,total,observed,rate:rated?100*yes/rated:null,conditional:g.rows.some(r=>r.s.conditional),a:phase(a),b:phase(b),comparable,shift:v741Shift(a,b)};
+ }).sort((a,b)=>focusMatchTime(b.rows.at(-1).m)-focusMatchTime(a.rows.at(-1).m)||b.rated-a.rated);
+}
+function v77FocusCard(g,ctx){
+ const s=g,rate=s.rate===null?'–':v663Num(s.rate)+' %',part=(n,c)=>n?`<i class="${c}" style="flex:${n}"></i>`:'';
+ let note=s.rated===0?'Noch keine bewertete Gelegenheit.':s.observed===1?'Ein Match mit Bewertung; noch kein Verlauf.':s.comparable?`Umsetzung in mindestens vier geeigneten Matches gleicher Gegnerstufe und Spielformat: ${v663Num(s.a.rate)} % → ${v663Num(s.b.rate)} % (je Match ≥10 Bewertungen). Beobachteter Transfer, kein Wirkungsnachweis.`:s.observed<4?'Weniger als vier Matches mit Bewertungen; noch kein belastbarer Verlauf.':'Kleine Stichproben oder unterschiedlicher/unbekannter Gegnerkontext bzw. Spielformat; kein bestätigter Transfertrend.';
+ return `<article class="v77-focus-card"><div class="v77-focus-head"><div><h3>${esc(g.f.title)}</h3><small>${esc(V75_SCOPES[g.f.scope])}${g.f.situational?' · situativ':''} · ${g.observed}/${g.rows.length} Matches bewertet</small></div><strong>${esc(rate)}</strong></div><div class="v77-focusbar" role="img" aria-label="${s.yes} umgesetzt, ${s.no} nicht umgesetzt, ${s.none} ohne Bewertung">${part(s.yes,'yes')}${part(s.no,'no')}${part(s.none,'none')}</div><div class="v77-focus-counts"><b>${s.yes} umgesetzt</b><span>${s.no} nicht umgesetzt</span><span>${s.none} ohne Bewertung</span></div><div class="v77-focus-matches">${g.rows.map(({m,s})=>`<span><b>M${ctx.selected.findIndex(x=>x.id===m.id)+1}</b> ${s.rate===null?'– (0 bewertet)':s.rate+' % ('+s.yes+'/'+s.rated+')'}</span>`).join('')}</div><p>${esc(note)}</p></article>`;
+}
+function v77GoalSnapshot(ctx,f=currentDevelopmentFocus()){
+ if(!f)return null;if(!v6632IsGoal(f))return {title:f.title||'Entwicklungsziel',legacy:true};
+ const g=f.goal,access=g.modules?.every(hasProductAccess),source=developmentSourceMatches(),ids=g.contextBaselineIds||[g.matchId],bases=source.filter(m=>ids.includes(m.id)),level=v664GoalLevel(g,source),low=v664LowGoal(g.key),baselineOK=low||level!==null&&bases.length===ids.length&&bases.every(m=>v664Level(m)===level);
+ if(!access)return {title:f.title,locked:true};
+ const after=ctx.valid.filter(m=>matchTimestamp(m)>Number(f.createdAt)&&focusMatchTime(m)>Number(f.createdAt)&&m.id!==g.matchId);
+ const matching=after.filter(m=>v663Format(m)===g.format).flatMap(m=>{const v=v6632GoalMetric(m,g.key);return v&&v.n>=5?[{m,v,comparable:baselineOK&&(low||v664Level(m)===level)}]:[]});
+ const comparable=matching.filter(x=>x.comparable),hit=x=>(x.v.value-g.target)*g.dir>=-1e-8;
+ return {title:f.title,g,level,baselineOK,matching,comparable,hits:comparable.filter(hit).length,after:after.length,last:comparable.at(-1),low};
+}
+function v77GoalHtml(goal){
+ if(!goal)return '';
+ if(goal.legacy||goal.locked)return `<section class="v77-goal"><h3>${esc(goal.title)}</h3><p>${goal.locked?'Für dieses Ziel fehlen freigeschaltete Daten.':'Bisheriger Entwicklungsfokus ohne messbaren Zielwert.'}</p></section>`;
+ const {g,last,comparable,hits,after,baselineOK}=goal,unit=g.unit||'%',fm=v=>v663Num(v)+(unit.startsWith('%')?' %':'');
+ return `<section class="v77-goal"><div class="v77-tag">Statistisches Entwicklungsziel</div><h3>${esc(goal.title)}</h3><small class="v77-proof">${esc(g.label||'Kennzahl')} · ${esc(unit)}</small><div class="v77-goal-kpis"><div><small>Gespeicherter Startwert</small><b>${esc(fm(g.baseline.value))}</b></div><div><small>Letzter vergleichbarer Wert</small><b>${last?esc(fm(last.v.value)):'–'}</b></div><div><small>Zielwert</small><b>${g.dir===1?'≥':'≤'} ${esc(fm(g.target))}</b></div></div><p>${baselineOK?(comparable.length?`${hits}/${comparable.length} vergleichbare ausgewählte Matches nach Zielwahl erreichen den Zielwert (${after} ausgewählte danach).`:'Noch kein vergleichbares neues Match in der Auswahl.'):'Gegnerkontext der Ausgangsbasis fehlt oder wurde geändert; keine Zielbestätigung.'} ${goal.low?'Aufschlagquote, nicht Punktwirkung. ':''}Kein automatischer Zielabschluss; Startwert kann vor Berichtszeitraum liegen.</p></section>`;
+}
+function v77PriorityHtml(p,i,ctx){
+ const d=p.d,a=v74AreaFor(d.key),repeat=p.type==='repeat',trade=p.type==='trade';
+ const title=trade?'Offensive Wirkung bei besserer Stabilität erhalten':repeat?p.plan.title:a.name+' gezielt überprüfen';
+ const evidence=repeat?`In ${p.hits.length}/${p.total} geeigneten Matches wiederholt dokumentiert.`:trade?'Fehlerquote und offensive Punktwirkung sinken in denselben Matches.':d.down;
+ const specific={secondFaults:'Zweite Aufschläge variabel platzieren und unter Punktdruck ausspielen; Doppelfehler und Punktgewinn nach gültigem 2. Aufschlag getrennt erfassen.',firstIn:'Erste Aufschläge mit variablen großen Zielen unter Punktdruck testen; Trefferquote und anschließende Punktwirkung getrennt beobachten.',ufFH:'Vorhand aus neutralen und offensiven Zuspielen in freie Punkte übertragen. Vermeidbare Fehler und offensive Punktwirkung gemeinsam beobachten.',ufRH:'Rückhand unter variabler Tiefe und Tempo in freie Punkte übertragen; vermeidbare Schlussfehler und aktive Punktgestaltung gemeinsam prüfen.',ufReturn:'Ersten und zweiten Return in variablen Aufschlagsituationen ausspielen; Fehler und ersten Folgeschlag getrennt beobachten.',uf100:'Freie Punkte nach variablen Zuspielen: neutral mit Sicherheitsmarge aufbauen, kurze Bälle gezielt nutzen; vermeidbare Fehler und offensive Wirkung getrennt zählen.'};
+ const drill=trade?'Offensivaufbau im Training prüfen; Fehlerquote und offensive Wirkung parallel messen.':repeat?(p.plan.drill||a.check):(specific[d.key]||a.check);
+ return `<article class="v77-priority"><div class="v77-tag">Priorität ${i+1} · ${repeat?'Wiederkehrender Prüfauftrag':trade?'Wechselwirkung':'Trend im Vergleich'}</div><h3>${esc(title)}</h3><p>${esc(evidence)} <b>Training:</b> ${esc(drill)}</p><p class="v77-next"><b>Kontrolle:</b> ${esc(v77MetricLabel(d))} ${esc(repeat?v74Value(d,d.entries.at(-1).v.value):v74Brief(d))}; soll ${d.dir===1?'steigen':'sinken'}. ${trade?'Fehlerquote parallel beobachten.':'In den nächsten drei vergleichbaren Matches erneut erfassen.'}</p></article>`;
+}
+function v77Model(matches=devRecentMatches()){
+ // Enforce player/selection scope at the entry point, including archived matches intentionally selected.
+ const allowed=new Set(developmentSourceMatches().map(m=>m.id)),seen=new Set();
+ const safe=(matches||[]).filter(m=>m&&allowed.has(m.id)&&!seen.has(m.id)&&(seen.add(m.id),true));
+ const ctx=v741Context(safe),base=v74BuildModel(ctx);
+ return {ctx,base,findings:v77FindingModel(base),focus:v77FocusGroups(ctx),goal:v77GoalSnapshot(ctx)};
+}
+function v77MatchList(ctx){
+ return `<div class="v77-matchgrid">${ctx.selected.map((m,i)=>{
+ const reason=v741Exclusion(m);
+ return `<div class="v77-match ${reason?'excluded':''}"><div><b>M${i+1} · ${esc(v77Clip(m.opponent||'Gegner/in',30))}</b><small>${esc(formatMatchDate(m))} · ${esc(v77Clip(analysisResultText(m),30))}</small></div><small>${esc(v664Label(v664Level(m)))}${v664Known(m?.matchContext?.pre)&&!v664Known(m?.matchContext?.post)?' (vorläufig)':''}${reason?' · '+esc(reason):''}</small></div>`;
+ }).join('')}</div>`;
+}
+function v77ReportFrame(title,subtitle,body,no){
+ return developmentReportFrame(title,subtitle,body,no,2).replace('class="report-page report-dev-page"','class="report-page report-dev-page v77-page"').replace('<div class="report-doc-kicker">Entwicklungsbericht</div>','<div class="report-doc-kicker">Entwicklungs-Exposé</div>');
+}
+function v77ReportPages(matches=devRecentMatches()){
+ const m=v77Model(matches),c=m.ctx,period=developmentReportPeriod(c.selected),name=v77Clip(developmentReportPlayer(c.selected),65),valid=c.valid.length;
+ const first=`<div class="v77-intro"><div><h2>${esc(name)}</h2><p>${esc(period)}</p></div><div class="v77-basis"><strong>${valid}/${c.selected.length}</strong><small>Matches geeignet</small></div></div><h2 class="v77-headline">${esc(m.base.headline)}</h2><p class="v77-contextline">${valid?esc(v741LevelSummary(c.valid)):'Keine geeigneten Daten'}${c.excluded?' · '+c.excluded+' nicht auswertbar':''}${c.formats>1?' · unterschiedliche Spielformate':''}</p>${v77MatchList(c)}<h2 class="v77-section-heading">Was hat sich verändert?</h2>${m.findings.length?m.findings.map(h=>v77Finding(h,c)).join(''):'<p class="v77-empty">Noch keine ausreichend erfassten Kennzahlen für einen Entwicklungsvergleich. Weitere regulär beendete Matches erforderlich.</p>'}<p class="v77-method">Die Vergleichsfenster werden je Kennzahl chronologisch aus allen geeigneten ausgewählten Matches gebildet. Mindestens 4 Matches für einen Trend (mind. 2 je Fenster); Kontext und Spielformat begrenzen die Aussage. Rohwerte werden nicht rechnerisch an die Gegnerstärke angepasst.</p>`;
+ const second=`<div class="v77-intro"><div><h2>${esc(name)}</h2><p>${esc(period)}</p></div><div class="v77-basis"><strong>${valid}</strong><small>geeignete Matches</small></div></div><h2 class="v77-headline">Was soll ins Training einfließen?</h2>${m.base.priorities.length?m.base.priorities.map((p,i)=>v77PriorityHtml(p,i,c)).join(''):'<p class="v77-empty">Noch kein ausreichend bestätigter oder wiederholt dokumentierter Prüfauftrag. Bestehende Trainingsziele weiter beobachten.</p>'}<h2 class="v77-section-heading">Trainingstransfer · Matchfokus</h2>${m.focus.length?m.focus.slice(0,2).map(g=>v77FocusCard(g,c)).join(''):'<p class="v77-empty">Kein Matchfokus in den geeigneten ausgewählten Matches hinterlegt. Bei neuen Matches ein konkretes beobachtbares Verhalten festlegen.</p>'}${m.focus.length>2?`<p class="v77-method">Die zwei jüngsten unterschiedlichen Ziele sind hier abgebildet; ${m.focus.length-2} weitere in der Entwicklungsanalyse.</p>`:''}${v77GoalHtml(m.goal)}<p class="v77-method">Fokusquote = umgesetzt / bewertet; keine Gelegenheit und nicht beobachtet bleiben ohne Bewertung. Erfasstes Verhalten ist nicht gleich Schlagqualität oder Erinnerung. Matchdaten können Trainingsentscheidungen stützen, aber keine Ursache oder Trainingswirkung beweisen.</p>`;
+ return v77ReportFrame('Entwicklung auf einen Blick','Erkenntnisse & Vergleichsgrundlage',first,1)+v77ReportFrame('Training & Umsetzung','Prüfaufträge & beobachteter Transfer',second,2);
+}
+function openDevelopmentExpose(){
+ if(!requirePdfAccess('development'))return;
+ const matches=devRecentMatches();if(!matches.length){toast('Keine Matches für die Entwicklungsanalyse ausgewählt.');return;}
+ shell('Entwicklungs-Exposé',`<div class="report-toolbar"><button onclick="development()">↩ ZUR ENTWICKLUNG</button><button class="report-export-btn" onclick="printCurrentReport()">PDF EXPORTIEREN</button></div><div class="report-preview-wrap">${v77ReportPages(matches)}</div>`,'development');window.scrollTo(0,0);
+}
+function v77ExposeLaunch(ctx){
+ if(!ctx.selected.length)return '';
+ return `<section class="card v74-panel v77-launch"><div><h2>Entwicklungs-Exposé</h2><p>Zwei Seiten für den Trainer: Entwicklung, Trainingsprioritäten und Matchfokus.</p><small>${ctx.valid.length}/${ctx.selected.length} geeignete Matches · aktuelle Auswahl</small></div><button class="v66-open" onclick="openDevelopmentExpose()">Exposé öffnen ›</button></section>`;
 }
 
 (function boot(){installTechnicalErrorCapture();applyAppearance();if(v67StorageBlocked){app.innerHTML='<div class="app"><main class="content" style="padding-top:200px"><div class="card"><h2>Deine Daten konnten nicht geladen werden.</h2><p>Der vorhandene Datenstand wird geschützt. Sichere ihn, bevor du die App erneut öffnest.</p><button class="primary" onclick="v67DownloadRecovery()">LOKALEN ORIGINALSTAND SICHERN</button><button class="secondary" style="margin-top:10px" onclick="location.reload()">ERNEUT LADEN</button></div></main></div>';v67StorageBanner();return;}ensureOpponentDatabase();const m=match();if(m)point();else if(player())home();else settings();maybeShowAppSplash();v67StorageBanner()})();
