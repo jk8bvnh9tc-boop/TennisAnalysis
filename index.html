@@ -36,35 +36,60 @@
     html[data-lab-module=home] .lab-legal details[open] > summary::after{content:'⌃'}
     html[data-lab-module=home] .lab-dialog-version{margin:14px 0 0;color:var(--lab-muted);font-size:11px;text-align:center}
     html[data-lab-module=home] body:has(#appearance-settings[open]){overflow:hidden}
+
+    /* V81 — home-only professional product navigation; all colors follow global theme. */
+    html[data-lab-module=home] .lab{width:min(100%,560px);max-width:560px;min-height:100vh;min-height:100dvh;padding: max(25px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-start}
+    html[data-lab-module=home] .intro.lab81-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 28px;margin:0;text-align:left;background:transparent}
+    html[data-lab-module=home] .lab81-brand{min-width:0;flex:1}
+    html[data-lab-module=home] .lab81-brand h1{font-size:clamp(25px,7vw,34px);line-height:1.13;font-weight:840;letter-spacing:-.055em;white-space:nowrap;margin:0 0 5px}
+    html[data-lab-module=home] .lab81-brand h1 span{color:var(--lab-accent)}
+    html[data-lab-module=home][data-lab-theme=light] .lab81-brand h1 span{color:var(--lab-accenttext)}
+    html[data-lab-module=home] .lab81-brand p{color:var(--lab-outermuted);font-size:13px;letter-spacing:.015em;font-weight:530;line-height:1.2;margin:0}
+    html[data-lab-module=home] .lab81-intro .lab-gear{width:44px;height:44px;border-radius:12px;background:var(--lab-card);border:1px solid var(--lab-line);color:var(--lab-accenttext);flex:0 0 44px}
+    html[data-lab-module=home] .lab81-intro .lab-gear svg{width:22px;height:22px}
+    html[data-lab-module=home] .lab81-modules{display:grid;grid-template-columns:1fr;gap:13px;margin:0}
+    html[data-lab-module=home] .lab81-modules .module{display:grid;grid-template-columns:56px minmax(0,1fr) 17px;gap:14px;align-items:center;min-height:106px;padding:18px 14px;border:1px solid var(--lab-line);border-radius:19px;background:var(--lab-card);color:var(--lab-ink);box-shadow:0 5px 16px #0000000c;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;touch-action:manipulation;overflow:hidden;text-decoration:none}
+    html[data-lab-module=home] .lab81-modules .mark{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:14px;background:var(--lab-soft);color:var(--lab-accenttext);font-size:inherit;font-weight:400;border:0;box-shadow:none}
+    html[data-lab-module=home] .lab81-modules .mark svg{display:block;width:31px;height:31px;overflow:visible}
+    html[data-lab-module=home] .lab81-modules .lab81-copy{min-width:0}
+    html[data-lab-module=home] .lab81-modules .module h2{color:var(--lab-ink);font-size:21px;font-weight:780;line-height:1.18;letter-spacing:-.04em;margin:0 0 5px;overflow-wrap:normal}
+    html[data-lab-module=home] .lab81-modules .module p{color:var(--lab-muted);font-size:12px;font-weight:450;line-height:1.4;margin:0;overflow-wrap:normal}
+    html[data-lab-module=home] .lab81-modules .arrow{display:flex;align-items:center;justify-content:center;color:var(--lab-muted);width:17px;height:24px}
+    html[data-lab-module=home] .lab81-modules .arrow svg{width:20px;height:20px;flex-shrink:0}
+    html[data-lab-module=home] .lab81-modules .module:active{transform:scale(.987);box-shadow:none}
+    html[data-lab-module=home] .lab81-modules .module:focus-visible,html[data-lab-module=home] .lab81-intro .lab-gear:focus-visible{outline:2px solid var(--lab-accent);outline-offset:3px}
+    html[data-lab-module=home] .lab-footer{font-size:11px;font-weight:500;letter-spacing:.035em;text-align:center;color:var(--lab-outermuted);margin:25px 0 0}
+    @media (hover:hover) and (pointer:fine){html[data-lab-module=home] .lab81-modules .module:hover{transform:translateY(-2px);border-color:var(--lab-accenttext);box-shadow:0 8px 20px #0002}}
+    @media(max-width:350px){html[data-lab-module=home] .lab{padding-left:12px;padding-right:12px}html[data-lab-module=home] .lab81-modules .module{grid-template-columns:48px minmax(0,1fr) 14px;padding:15px 11px;gap:10px;min-height:94px}html[data-lab-module=home] .lab81-modules .mark{width:48px;height:48px;border-radius:12px}html[data-lab-module=home] .lab81-modules .mark svg{width:27px;height:27px}html[data-lab-module=home] .lab81-modules .module h2{font-size:19px}html[data-lab-module=home] .lab81-modules .module p{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html[data-lab-module=home] .lab81-modules .module{transition:none;transform:none}}
   </style>
 </head>
 <body>
   <main class="lab">
-    <header class="intro">
-      <div class="lab-intro-top"><p class="sport">Tennis</p><button class="lab-gear" id="lab-open-settings" type="button" aria-label="Einstellungen" title="Einstellungen" aria-haspopup="dialog" aria-controls="appearance-settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-      <h1>MBS Sports Lab</h1>
-      <p>Matches auswerten, Reaktion trainieren und Fortschritte in der Athletik messen.</p>
+    <header class="intro lab81-intro">
+      <div class="lab81-brand"><h1><span>MBS</span> Sports Lab</h1><p>Tennis Performance</p></div>
+      <button class="lab-gear" id="lab-open-settings" type="button" aria-label="Einstellungen" title="Einstellungen" aria-haspopup="dialog" aria-controls="appearance-settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </header>
-    <nav class="modules" aria-label="Trainingsmodule">
+    <nav class="modules lab81-modules" aria-label="Trainingsmodule">
       <a class="module match" href="matchdna.html">
-        <span class="mark" aria-hidden="true">▥</span>
-        <div><h2>MatchDNA Tennis</h2><p>Matches erfassen, Erkenntnisse gewinnen und Wettkämpfe vorbereiten.</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18v3M8 14v7M12 16v5M16 14v7M20 10v11"/><path d="m2 15 7-7 4 4 9-9"/></svg></span>
+        <div class="lab81-copy"><h2>MatchDNA</h2><p>Matcherfassung · Analyse · Spielentwicklung</p></div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
       <a class="module reaction" href="reactiondna.html">
-        <span class="mark" aria-hidden="true">↔</span>
-        <div><h2>ReactionDNA</h2><p>Return, Beinarbeit und Schlagentscheidungen mit visuellen Reizen trainieren.</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 2-10 12h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <div class="lab81-copy"><h2>ReactionDNA</h2><p>Reaktion · Entscheidung · Kognition</p></div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
       <a class="module athletic" href="athletik/">
-        <span class="mark" aria-hidden="true">↗</span>
-        <div><h2>AthletikDNA</h2><p>Trainieren, Bestleistungen messen und Fortschritte entdecken.</p></div>
-        <span class="arrow" aria-hidden="true">→</span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11M3 3l1 1m16 16 1 1M2 6l4-4M3 10l7-7M14 21l7-7M18 22l4-4"/></svg></span>
+        <div class="lab81-copy"><h2>AthletikDNA</h2><p>Training · Leistungstests · Entwicklung</p></div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
     </nav>
     <dialog class="lab-settings" id="appearance-settings" aria-labelledby="lab-settings-title"><div class="lab-dialog-header"><h2 id="lab-settings-title">Einstellungen</h2><button class="lab-dialog-close" id="lab-close-settings" type="button" aria-label="Einstellungen schließen" title="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="lab-dialog-content"><div class="lab-appearance-heading"><h3>Erscheinungsbild</h3><span id="lab-theme-current">System</span></div><p class="lab-setting-copy">Eine Auswahl für MBS Sports Lab, MatchDNA, ReactionDNA und AthletikDNA.</p><div class="lab-theme-grid" role="group" aria-label="Design auswählen"><button type="button" class="lab-theme-choice" data-lab-choice="system" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#eef5f0"></i><i style="background:#315b43"></i><i style="background:#141d19"></i></span><span class="lab-choice-label">System</span><span class="lab-choice-note">Geräteeinstellung</span></button><button type="button" class="lab-theme-choice" data-lab-choice="dark" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#111613"></i><i style="background:#26382d"></i><i style="background:#cff477"></i></span><span class="lab-choice-label">Dark Mode</span><span class="lab-choice-note">Dunkel & kontrastreich</span></button><button type="button" class="lab-theme-choice" data-lab-choice="australianopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#00365c"></i><i style="background:#0091d2"></i><i style="background:#55d6f5"></i></span><span class="lab-choice-label">Australian Open</span><span class="lab-choice-note">Ozeanblau & Cyan</span></button><button type="button" class="lab-theme-choice" data-lab-choice="rolandgarros" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#733a23"></i><i style="background:#bc6039"></i><i style="background:#f3bf8f"></i></span><span class="lab-choice-label">Roland Garros</span><span class="lab-choice-note">Sandplatz & Terrakotta</span></button><button type="button" class="lab-theme-choice" data-lab-choice="wimbledon" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#174f38"></i><i style="background:#593a78"></i><i style="background:#e3d6f3"></i></span><span class="lab-choice-label">Wimbledon</span><span class="lab-choice-note">Rasengrün & Violett</span></button><button type="button" class="lab-theme-choice" data-lab-choice="usopen" aria-pressed="false"><span class="lab-swatch" aria-hidden="true"><i style="background:#063866"></i><i style="background:#1676b9"></i><i style="background:#ffd400"></i></span><span class="lab-choice-label">US Open</span><span class="lab-choice-note">Blau & Gelb</span></button></div><p id="lab-theme-notice" role="status" aria-live="polite"></p>
-    <section class="lab-legal" aria-labelledby="lab-legal-title"><h3 id="lab-legal-title">App &amp; Rechtliches</h3><details><summary>Datenschutz</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Impressum</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Support &amp; Kontakt</summary><p>Die Support- und Kontaktdaten werden vor der externen Veröffentlichung ergänzt.</p></details></section><p class="lab-dialog-version">MBS Sports Lab · V80.2 · Grand Slam Edition</p></div></dialog>
-    <p class="lab-footer">MBS Sports Lab · V80.2 · Grand Slam Edition</p>
+    <section class="lab-legal" aria-labelledby="lab-legal-title"><h3 id="lab-legal-title">App &amp; Rechtliches</h3><details><summary>Datenschutz</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Impressum</summary><p>Die rechtlichen Angaben werden vor der externen Veröffentlichung ergänzt.</p></details><details><summary>Support &amp; Kontakt</summary><p>Die Support- und Kontaktdaten werden vor der externen Veröffentlichung ergänzt.</p></details></section><p class="lab-dialog-version">MBS Sports Lab · V81.0 · Grand Slam Edition</p></div></dialog>
+    <p class="lab-footer">V81.0</p>
   </main>
   <script>
     (() => {
