@@ -3649,10 +3649,82 @@ html[data-lab-module=match] .v751-focus-screen button.v751-choice-none{
   html[data-lab-module=match] .v82-capture .v65-main .v71-rally-matrix button{font-size:14px}
   .v82-capture .v65-main .v71-rally-head,.v82-capture .v65-main .v71-rally-label{font-size:10px}
 }
+
+/* V82.1 TEST — dedicated tactical option, balanced decision tiles and theme refinements. */
+html[data-lab-module=match] .v82-capture{
+  --v821-tactical:#36556d;--v821-tactical-ink:#fff;
+  --v821-forced-won:var(--v82-positive);--v821-forced-lost:var(--v82-negative);
+  --v821-lost-edge:var(--lab-secondary,#315b43);
+}
+html[data-lab-module=match][data-lab-theme=dark] .v82-capture{
+  --v82-positive:#345440;--v82-positive-ink:#e7f2e9;
+  --v82-negative:#48404a;--v82-negative-ink:#f4eaf3;
+  --v82-border:#56665b;--v821-lost-edge:#756480;
+  --v821-tactical:#405666;--v821-tactical-ink:#eef5f8;
+  --v821-forced-won:#314b39;--v821-forced-lost:#423b45;
+}
+html[data-lab-module=match][data-lab-theme=wimbledon] .v82-capture{
+  --v82-positive:#245640;--v82-positive-ink:#fff;
+  --v82-negative:#59436f;--v82-negative-ink:#fff;
+  --v82-border:#c7bad6;--v821-lost-edge:#8974a0;
+  --v821-tactical:#59436f;--v821-tactical-ink:#fff;
+  --v821-forced-won:#42775c;--v821-forced-lost:#766787;
+}
+html[data-lab-module=match][data-lab-theme=australianopen] .v82-capture{--v821-tactical:#145b88}
+html[data-lab-module=match][data-lab-theme=rolandgarros] .v82-capture{--v821-tactical:#803c23}
+html[data-lab-module=match][data-lab-theme=usopen] .v82-capture{--v821-tactical:#174b88}
+html[data-lab-module=match][data-lab-theme=light] .v82-capture{--v821-tactical:#466476}
+html[data-lab-module=match] .v82-capture .v65-main button.v65-lost:not(.v8-cell),
+html[data-lab-module=match] .v82-capture .v65-main .v65-serve-fault button{border-left-color:var(--v821-lost-edge)}
+html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=forced].v65-won{background:var(--v821-forced-won);border-color:var(--v821-forced-won)}
+html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=forced].v65-lost{background:var(--v821-forced-lost)}
+html[data-lab-module=match] .v82-capture .v701-decision-cols{
+  --v821-winner-row:minmax(88px,1.35fr);
+  --v821-unforced-row:minmax(88px,1.25fr);
+  --v821-forced-row:minmax(66px,.85fr);
+  --v821-double-row:minmax(57px,.65fr);
+}
+html[data-lab-module=match] .v82-capture .v701-decision-col{
+  display:grid;grid-template-rows:auto var(--v821-winner-row) var(--v821-unforced-row) var(--v821-forced-row);
+}
+html[data-lab-module=match] .v82-capture .v821-has-double.v821-error-pro .v701-decision-col{
+  grid-template-rows:auto var(--v821-winner-row) var(--v821-unforced-row) var(--v821-forced-row) var(--v821-double-row);
+}
+html[data-lab-module=match] .v82-capture .v821-basic .v701-decision-col{
+  grid-template-rows:auto var(--v821-winner-row) var(--v821-unforced-row);
+}
+html[data-lab-module=match] .v82-capture .v821-has-double.v821-basic .v701-decision-col{
+  grid-template-rows:auto var(--v821-winner-row) var(--v821-unforced-row) var(--v821-double-row);
+}
+html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=unforced]{min-height:88px;font-size:clamp(17px,4.7vw,23px)}
+html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=forced]{min-height:66px;font-size:clamp(15px,4vw,19px)}
+html[data-lab-module=match] .v82-capture .v65-main .v65-grid button.v821-direct-serve{
+  grid-column:1/-1;min-height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+  font-size:clamp(20px,5vw,25px);
+}
+.v821-direct-serve small{font-size:12px;font-weight:650;opacity:.92}
+html[data-lab-module=match] .v82-capture .v65-main button.v821-tactical:not(.v8-cell){
+  background:var(--v821-tactical);color:var(--v821-tactical-ink);border-color:var(--v821-tactical);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+  box-shadow:inset 0 0 0 1px #ffffff38;
+}
+.v821-tactical-label{font-size:clamp(9px,2.7vw,12px);font-weight:750;line-height:1.04;white-space:nowrap}
+.v821-tactical-plus{font-size:clamp(17px,4.7vw,22px);font-weight:900;line-height:1.06}
+html[data-lab-module=match][data-lab-theme=dark] .v82-capture .v65-main button.selected:not(.v8-cell),
+html[data-lab-module=match][data-lab-theme=dark] .v82-capture .v65-main button:focus-visible{outline-color:#a2b9a7}
+html[data-lab-module=match][data-lab-theme=dark] .v751-focus-screen button.v751-choice-yes{background:#345440!important;color:#e7f2e9!important;border-color:#58765f!important}
+html[data-lab-module=match][data-lab-theme=dark] .v751-focus-screen button.v751-choice-no{background:#48404a!important;color:#f4eaf3!important;border-color:#756480!important}
+html[data-lab-module=match][data-lab-theme=wimbledon] .v751-focus-screen button.v751-choice-yes{background:#245640!important;color:#fff!important;border-color:#245640!important}
+html[data-lab-module=match][data-lab-theme=wimbledon] .v751-focus-screen button.v751-choice-no{background:#59436f!important;color:#fff!important;border-color:#59436f!important}
+@media(max-height:740px){
+ html[data-lab-module=match] .v82-capture .v701-decision-cols{--v821-winner-row:minmax(74px,1.35fr);--v821-unforced-row:minmax(74px,1.25fr);--v821-forced-row:minmax(60px,.85fr)}
+ html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=unforced]{min-height:74px}
+ html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=forced]{min-height:60px}
+}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V82 TEST';
+const APP_VERSION='Beta 1.0 · V82.1 TEST';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -13199,7 +13271,20 @@ function v65Mode(m){return m.captureMode==='full'?'full':'quick'}
 function v65ToggleMode(){const m=match();if(!m||trackingTransitionLocked)return;m.captureMode=v65Mode(m)==='full'?'quick':'full';save();point()}
 function v65Button(label,action,selected=false,extra=''){return `<button type="button" class="${selected?'selected ':''}${extra}" ${selected?'aria-pressed="true"':''} onclick="${action}">${esc(label)}</button>`}
 function v65Grid(title,html,cols=3,extra=''){return `<section class="v65-block ${extra}"><h3>${esc(title)}</h3><div class="v65-grid" style="--cols:${cols}">${html}</div></section>`}
-function v65Field(title,key,values,current,cols=3){return v65Grid(title,values.map(([value,label])=>v65Button(label,`v65Pick('${key}','${value}',this)`,current===value)).join(''),cols)}
+function v821TacticalLabel(m,p,shot,count){
+  if(count!=='2'||!m||!p||!['Vorhand','Rückhand','Volley'].includes(shot)||(p.kind==='winner'&&p.winner==='opponent'))return null;
+  return serverForCurrentState(m)==='player'?'Serve':'Return';
+}
+function v821TacticalButton(tactical,action,aria,selected=false,extra=''){
+  return `<button type="button" class="v821-tactical ${extra}${selected?' selected':''}" aria-label="${esc(aria+' · '+tactical+'+1')}" aria-pressed="${selected?'true':'false'}" onclick="${action}"><small class="v821-tactical-label">${tactical}</small><span class="v821-tactical-plus">+1</span></button>`;
+}
+function v65Field(title,key,values,current,cols=3){
+  const m=key==='rally'?match():null,p=m?.pending;
+  return v65Grid(title,values.map(([value,label])=>{
+    const action=`v65Pick('${key}','${value}',this)`,tactical=v821TacticalLabel(m,p,p?.shot,value);
+    return tactical?v821TacticalButton(tactical,action,'2 eigene Schläge',current===value):v65Button(label,action,current===value);
+  }).join(''),cols)
+}
 function v65Shell(m,body,back){
   const previous=document.querySelector('.v65-main'),previousContext=previous?.querySelector('.v65-context')?.textContent,scrollTop=previous?.scrollTop||0;
   shell(trackingMatchTitle(m),trackingScore(m)+`<div class="v65-main">${body}${v751InterimHtml(m)}</div><div class="v65-footer"><button class="v65-mode" onclick="v65ToggleMode()" title="Erfassungstiefe wechseln" aria-label="Aktiv: ${v65Mode(m).toUpperCase()}. Zu ${v65Mode(m)==='full'?'QUICK':'FULL'} wechseln">${v65Mode(m).toUpperCase()} aktiv<small>⇄ ${v65Mode(m)==='full'?'QUICK':'FULL'}</small></button>${trackingFooter(back)}</div>`,'matches');
@@ -13215,7 +13300,7 @@ function v82PresentCapture(main){
   if(!root)return;
   root.classList.add('v82-capture');
   const flag=document.createElement('span');
-  flag.className='v82-test-flag';flag.textContent='V82 TEST';
+  flag.className='v82-test-flag';flag.textContent='V82.1 TEST';
   root.querySelector('.top h1')?.after(flag);
   const decision=main.querySelector('.v65-decision');
   const serve=main.querySelector('.v65-serve-context');
@@ -13230,9 +13315,6 @@ function v82PresentCapture(main){
   if(decision){
     const cols=decision.querySelector('.v701-decision-cols');
     if(cols){
-      // Decisions are the starting point; quick shortcuts remain immediately below, with the very same handlers.
-      const firstShortcut=decision.querySelector('.v70-shortcuts');
-      if(firstShortcut)decision.insertBefore(cols,firstShortcut);
       for(const col of cols.querySelectorAll('.v701-decision-col')){
         const name=col.querySelector('h3')?.textContent.trim()||'';
         for(const btn of col.querySelectorAll('button')){
@@ -13243,14 +13325,9 @@ function v82PresentCapture(main){
         }
       }
     }
-    for(const group of decision.querySelectorAll('.v70-shortcuts')){
-      const title=group.querySelector('h3')?.textContent||'';
-      const desc=title.includes('Serve +1')?'Serve +1 Winner':'Unforced Error';
-      for(const btn of group.querySelectorAll('button'))addContext(btn,desc);
-    }
   }
   // The repeated values in the compact one-tap matrices retain their row context.
-  for(const btn of main.querySelectorAll('.v71-rally-matrix button[aria-label]')){
+  for(const btn of main.querySelectorAll('.v71-rally-matrix button[aria-label]:not(.v821-tactical)')){
     const name=btn.getAttribute('aria-label').split(' · ')[0];
     addContext(btn,({Vorhand:'VH',Rückhand:'RH',Volley:'Volley'})[name]||name);
   }
@@ -13288,17 +13365,17 @@ function v65Decision(){
   const selected=(w,k,pressure)=>p.winner===w&&p.kind===k&&(!pressure||p.errorPressure===pressure);
   const own=[v65Button('Winner',"v65DecisionPick('player','winner',this)",selected('player','winner'),'v65-won')];
   if(m.mods.errorPro){
+    own.push(v65Button('Unforced Error',"v701OwnErrorPick('unforced',this)",selected('opponent','error','unforced'),'v65-lost'));
     own.push(v65Button('Forced Error',"v701OwnErrorPick('forced',this)",selected('opponent','error','forced'),'v65-lost'));
-    if(!v70CanShortcut(m))own.push(v65Button('Unforced Error',"v701OwnErrorPick('unforced',this)",selected('opponent','error','unforced'),'v65-lost'));
   }else own.push(v65Button('Fehler',"v65DecisionPick('opponent','error',this)",selected('opponent','error'),'v65-lost'));
   const opp=[v65Button('Winner',"v65DecisionPick('opponent','winner',this)",selected('opponent','winner'),'v65-lost')];
   if(m.mods.errorPro){
-    opp.push(v65Button('Forced Error',"v71OpponentErrorPick('forced',this)",selected('player','error','forced'),'v65-won'));
     opp.push(v65Button('Unforced Error',"v71OpponentErrorPick('unforced',this)",selected('player','error','unforced'),'v65-won'));
+    opp.push(v65Button('Forced Error',"v71OpponentErrorPick('forced',this)",selected('player','error','forced'),'v65-won'));
   }else opp.push(v65Button('Fehler',"v65DecisionPick('player','error',this)",selected('player','error'),'v65-won'));
   if(server==='opponent')opp.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-won'));
   else if(!m.mods.serve)own.push(v65Button('Doppelfehler',"v65DoubleFault(this)",false,'v65-lost'));
-  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2>${v70PointShortcuts(m)}<div class="v701-decision-cols"><section class="v701-decision-col"><h3>${esc(pn)}</h3>${own.join('')}</section><section class="v701-decision-col"><h3>${esc(op)}</h3>${opp.join('')}</section></div>${v70ErrorToggleHtml(m)}${v664UnknownButtons(m)}</div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
+  v65Shell(m,`<div class="v65-decision"><h2>Punktentscheidung</h2><div class="v701-decision-cols ${m.mods.errorPro?'v821-error-pro':'v821-basic'} ${server==='opponent'||!m.mods.serve?'v821-has-double':''}"><section class="v701-decision-col"><h3>${esc(pn)}</h3>${own.join('')}</section><section class="v701-decision-col"><h3>${esc(op)}</h3>${opp.join('')}</section></div>${v70ErrorToggleHtml(m)}${v664UnknownButtons(m)}</div>`,m.mods.serve&&server==='player'&&m.serveDraft?.complete?'v65BackToServe()':'trackingEditPreviousPoint()');
 }
 function v701OwnErrorPick(pressure,el){v65Action(el,()=>{const m=match();if(!m.mods.errorPro||!['forced','unforced'].includes(pressure))return;m.pending={...v65Fresh('opponent','error'),errorPressure:pressure};m.court=null;m.rally=null;save();v65Details(false)})}
 function v71OpponentErrorPick(pressure,el){v65Action(el,()=>{const m=match();if(!m.mods.errorPro||!['forced','unforced'].includes(pressure))return;m.pending={...v65Fresh('player','error'),errorPressure:pressure};m.court=null;m.rally=null;save();v65Details(false)})}
@@ -13335,9 +13412,10 @@ function v65ErrorShot(pressure,shot,el){v65Action(el,()=>{
 function v65RallyOptions(m,p){
   if(!m.mods.rally||p.shot==='Doppelfehler')return null;
   if(p.shot==='Return'||(p.kind==='winner'&&p.shot==='Aufschlag'&&!trackingNeutralServeRally(m))||(p.winner==='player'&&p.kind==='error'&&p.shot==='Aufschlag'&&serverForCurrentState(m)==='player'))return ['1'];
-  // V69.1: A non-serve winner in an own service point cannot end after only one own shot.
+  // V82.1: After our serve, a non-serve rally shot requires at least two own strokes.
+  // Serve winners, direct return errors and double faults retain their dedicated branches above.
   const server=serverForCurrentState(m),rallyShot=['Vorhand','Rückhand','Volley'].includes(p.shot);
-  const minTwo=trackingNeutralServeRally(m)||(rallyShot&&((server==='opponent'&&(p.kind==='error'||p.winner==='player'))||(server==='player'&&p.kind==='winner')));
+  const minTwo=trackingNeutralServeRally(m)||(rallyShot&&(server==='player'||(server==='opponent'&&(p.kind==='error'||p.winner==='player'))));
   // Only an already stored coarse value may remain coarse, e.g. when editing a V68 point.
   const early=['2','3',...(m.rally==='2–3'&&!v69ExactRally(p,m.rally)?['2–3']:[])];
   return minTwo?[...early,'4–6','7+','ns']:['1',...early,'4–6','7+','ns'];
@@ -13913,7 +13991,11 @@ function v70ErrorToggleHtml(m){
 function v70ToggleErrorDetail(){if(trackingTransitionLocked)return;const m=match();if(!m||m.finished||m.paused||v65Mode(m)!=='quick')return;m.v70ErrorDetail=!m.v70ErrorDetail;save();if(m.pending?.kind)v65Details(false);else v65Decision();}
 function v70OwnReturn(m,p){return serverForCurrentState(m)==='opponent'&&((p.kind==='winner'&&p.winner==='player')||(p.kind==='error'&&p.winner==='opponent'));}
 function v70ShotField(m,p,title,shots){
-  return v65Grid(title,shots.flatMap(shot=>shot==='Return'&&v70OwnReturn(m,p)?['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`)): [v65Button(shot,`v65Pick('shot','${shot}',this)`)]).join(''),3);
+  return v65Grid(title,shots.flatMap(shot=>{
+    if(shot==='Return'&&v70OwnReturn(m,p))return ['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`));
+    if(shot==='Aufschlag')return [`<button type="button" class="v821-direct-serve ${p.winner==='player'?'v65-won':'v65-lost'}" aria-label="Aufschlag · direkter Punkt" onclick="v65Pick('shot','Aufschlag',this)"><span>Aufschlag</span><small>Direkter Punkt${m.mods.rally?' · 1 Schlag':''}</small></button>`];
+    return [v65Button(shot,`v65Pick('shot','${shot}',this)`)];
+  }).join(''),3);
 }
 // V71: only admissible shot/rally combinations are displayed; 2/3 are stored in the unchanged legacy bucket plus exact detail.
 function v71RallyCandidate(m,p,shot){
@@ -13928,9 +14010,13 @@ function v71ShotField(m,p,title,shots){
   const cols=['1','2','3','4–6','7+','ns'].filter(n=>multi.some(x=>x.opts.includes(n)));
   const label={Vorhand:'VH',Rückhand:'RH',Volley:'Volley',Aufschlag:'Serve',Return:'Return'};
   const display=n=>n==='ns'?'?':n;
+  const cell=(shot,n)=>{
+    const action=`v71ShotRallyPick('${shot}','${n}',this)`,aria=shot+' · '+(n==='ns'?'Schlagzahl nicht gesehen':n+' eigene Schläge'),tactical=v821TacticalLabel(m,p,shot,n);
+    return tactical?v821TacticalButton(tactical,action,aria,false,'v70-matrix-cell'):v70MatrixCell(display(n),action,aria);
+  };
   const titleDetail=p.kind==='error'&&p.winner==='player'?'Eigener Schlag davor + eigene Schlagzahl':'Schlagart + eigene Schlagzahl';
   return (direct.length?v70ShotField(m,p,'Direktes Punktende',direct):'')+
-    `<section class="v65-block v71-rally-block"><h3>${esc(titleDetail)}</h3><div class="v71-rally-matrix" style="--rally-cols:${cols.length}"><div></div>${cols.map(n=>`<div class="v71-rally-head">${esc(display(n))}</div>`).join('')}${multi.map(({shot,opts})=>`<div class="v71-rally-label">${esc(label[shot]||shot)}</div>`+cols.map(n=>opts.includes(n)?v70MatrixCell(display(n),`v71ShotRallyPick('${shot}','${n}',this)`,shot+' · '+(n==='ns'?'Schlagzahl nicht gesehen':n+' eigene Schläge')):'<span class="v71-rally-impossible" aria-hidden="true">–</span>').join('')).join('')}</div><p class="v71-rally-note">? = Schlagzahl nicht gesehen · Aufschlag / Return zählt mit.</p></section>`;
+    `<section class="v65-block v71-rally-block"><h3>${esc(titleDetail)}</h3><div class="v71-rally-matrix" style="--rally-cols:${cols.length}"><div></div>${cols.map(n=>`<div class="v71-rally-head">${esc(display(n))}</div>`).join('')}${multi.map(({shot,opts})=>`<div class="v71-rally-label">${esc(label[shot]||shot)}</div>`+cols.map(n=>opts.includes(n)?cell(shot,n):'<span class="v71-rally-impossible" aria-hidden="true">–</span>').join('')).join('')}</div><p class="v71-rally-note">? = Schlagzahl nicht gesehen · Aufschlag / Return zählt mit.</p></section>`;
 }
 function v71ShotRallyPick(shot,count,el){v65Action(el,()=>{
   const m=match(),p=m.pending;
