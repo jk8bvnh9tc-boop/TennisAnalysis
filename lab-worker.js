@@ -1,12 +1,12 @@
 const base = new URL(self.registration.scope);
 const cachePrefix = `mbs-sports-lab:${base.pathname}:`;
-const cacheName = `${cachePrefix}82.3-test`;
+const cacheName = `${cachePrefix}82.5-test`;
 const paths = [
   './', 'index.html', 'lab.css', 'lab.js', 'lab-theme.css', 'lab-theme.js', 'matchdna.html', 'reactiondna.html',
   'athletik/', 'athletik/index.html',
-  'manifest.webmanifest?v=64', 'apple-touch-icon.png?v=631',
-  'favicon-32x32.png?v=631', 'favicon.svg?v=631', 'icon-192.png?v=631',
-  'icon-512.png?v=631', 'icon-512-maskable.png?v=631'
+  'manifest.webmanifest?v=825', 'apple-touch-icon.png?v=825',
+  'favicon-32x32.png?v=825', 'favicon.svg?v=825', 'icon-192.png?v=825',
+  'icon-512.png?v=825', 'icon-512-maskable.png?v=825', 'match-hero.webp?v=825'
 ];
 const freshPages = new Set(['./', 'index.html', 'matchdna.html', 'reactiondna.html', 'athletik/', 'athletik/index.html'].map(path => new URL(path, base).href));
 const urls = new Set(paths.map(path => new URL(path, base).href));
