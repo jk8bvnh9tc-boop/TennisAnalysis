@@ -3658,10 +3658,10 @@ html[data-lab-module=match] .v82-capture{
 }
 html[data-lab-module=match][data-lab-theme=dark] .v82-capture{
   --v82-positive:#345440;--v82-positive-ink:#e7f2e9;
-  --v82-negative:#48404a;--v82-negative-ink:#f4eaf3;
-  --v82-border:#56665b;--v821-lost-edge:#756480;
+  --v82-negative:#693c3b;--v82-negative-ink:#f8e9e7;
+  --v82-border:#56665b;--v821-lost-edge:#b77c75;
   --v821-tactical:#405666;--v821-tactical-ink:#eef5f8;
-  --v821-forced-won:#314b39;--v821-forced-lost:#423b45;
+  --v821-forced-won:#314b39;--v821-forced-lost:#563735;
 }
 html[data-lab-module=match][data-lab-theme=wimbledon] .v82-capture{
   --v82-positive:#245640;--v82-positive-ink:#fff;
@@ -3713,7 +3713,7 @@ html[data-lab-module=match] .v82-capture .v65-main button.v821-tactical:not(.v8-
 html[data-lab-module=match][data-lab-theme=dark] .v82-capture .v65-main button.selected:not(.v8-cell),
 html[data-lab-module=match][data-lab-theme=dark] .v82-capture .v65-main button:focus-visible{outline-color:#a2b9a7}
 html[data-lab-module=match][data-lab-theme=dark] .v751-focus-screen button.v751-choice-yes{background:#345440!important;color:#e7f2e9!important;border-color:#58765f!important}
-html[data-lab-module=match][data-lab-theme=dark] .v751-focus-screen button.v751-choice-no{background:#48404a!important;color:#f4eaf3!important;border-color:#756480!important}
+html[data-lab-module=match][data-lab-theme=dark] .v751-focus-screen button.v751-choice-no{background:#693c3b!important;color:#f8e9e7!important;border-color:#b77c75!important}
 html[data-lab-module=match][data-lab-theme=wimbledon] .v751-focus-screen button.v751-choice-yes{background:#245640!important;color:#fff!important;border-color:#245640!important}
 html[data-lab-module=match][data-lab-theme=wimbledon] .v751-focus-screen button.v751-choice-no{background:#59436f!important;color:#fff!important;border-color:#59436f!important}
 @media(max-height:740px){
@@ -3721,10 +3721,32 @@ html[data-lab-module=match][data-lab-theme=wimbledon] .v751-focus-screen button.
  html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=unforced]{min-height:74px}
  html[data-lab-module=match] .v82-capture .v65-main .v701-decision-col button[data-v82-type=forced]{min-height:60px}
 }
+
+/* V82.2 TEST — direct winner family shares the same theme-specific tactical color. */
+html[data-lab-module=match] .v82-capture .v65-main button.v822-direct-tactical:not(.v8-cell){
+  background:var(--v821-tactical);color:var(--v821-tactical-ink);border-color:var(--v821-tactical);
+}
+.v82-capture .v822-return-pair{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;
+}
+html[data-lab-module=match] .v82-capture .v65-main .v65-grid .v822-return-pair button.v822-direct-return{
+  min-height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+  min-width:0;font-size:clamp(17px,4.7vw,22px);
+}
+.v822-direct-return small{font-size:12px;font-weight:650;opacity:.92}
+/* A visible white contour separates every capture action from the Wimbledon background.
+   Preserve the court geometry and the existing per-cell markings. */
+html[data-lab-module=match][data-lab-theme=wimbledon] .app.tracking-mode button:not(.v8-cell):not(.gear){
+  border:2px solid #fff!important;
+}
+html[data-lab-module=match][data-lab-theme=wimbledon] .app.tracking-mode button.selected:not(.v8-cell){
+  outline-offset:-5px;
+}
 </style>
 </head><body><div id="app"></div><script>
 // V63.0.1 – Tracking stability hotfix
-const APP_VERSION='Beta 1.0 · V82.1 TEST';
+const APP_VERSION='Beta 1.0 · V82.2 TEST';
 const APP_BUILD_TYPE='Interner Test';
 const INTERNAL_BETA_ACCESS=true;
 const APP_TIME_ZONE='Europe/Berlin';
@@ -13300,7 +13322,7 @@ function v82PresentCapture(main){
   if(!root)return;
   root.classList.add('v82-capture');
   const flag=document.createElement('span');
-  flag.className='v82-test-flag';flag.textContent='V82.1 TEST';
+  flag.className='v82-test-flag';flag.textContent='V82.2 TEST';
   root.querySelector('.top h1')?.after(flag);
   const decision=main.querySelector('.v65-decision');
   const serve=main.querySelector('.v65-serve-context');
@@ -13340,7 +13362,7 @@ function v82PresentCapture(main){
     if(title.startsWith('Direkter Punkt · ')&&!title.includes('Platzierung')){
       block.classList.add('v82-direct-result');
       for(const btn of block.querySelectorAll('button')){
-        if(btn.textContent==='Ass'){btn.textContent='Ass / Ace';btn.dataset.v82Type='ace';}
+        if(btn.textContent==='Ass'){btn.dataset.v82Type='ace';btn.classList.add('v822-direct-tactical');}
       }
     }
     if(title.includes('Platzierung')&&block.classList.contains('v70-direct-zone')){
@@ -13550,7 +13572,7 @@ function v65Serve(){
     body+='<p class="muted">Seitlich innen = zur Mittellinie · außen = zur Seitenlinie.</p>';
   }else{
     body+=`<div class="v65-chosen"><span>Platzierung: <b>${esc(s.placement||'–')}</b></span>${v65Button('Ändern',"v65ServeBack()")}</div>`;
-    body+=v65Grid('Direkter Punkt · '+m.player,[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Unforced Returnfehler'],...(m.mods.errorPro?[['attackForced','Angriffsreturn · Forced'],['attackUnforced','Angriffsreturn · Unforced']]:[['attackReturnError','Angriffsreturn verfehlt']])].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x,'v65-won')).join(''),2);
+    body+=v65Grid('Direkter Punkt · '+m.player,[['ace','Ass'],['forcedReturnError','Forced Returnfehler'],['neutralReturnError','Unforced Returnfehler'],...(m.mods.errorPro?[['attackForced','Angriffsreturn · Forced'],['attackUnforced','Angriffsreturn · Unforced']]:[['attackReturnError','Angriffsreturn verfehlt']])].map(([x,l])=>v65Button(l,`v65ServePick('${key}','direct','${x}',this)`,s.directType===x,x==='ace'?'v65-won v822-direct-tactical':'v65-won')).join(''),2);
     body+=`<div class="v65-shortcut">${v65Button('Gegnerischer Return-Winner',`v70ServeReturnWinner('${key}',this)`,false,'v65-lost')}</div>`;
     // A resumed legacy V70 Effect draft (or an old point being corrected) may still choose a returned ball.
     if(!stage.endsWith('Direct'))body+=v65Grid('Return kam zurück',[['weak','Schwacher Return'],['neutral','Normaler Ballwechsel'],['strong','Starker Return']].map(([x,l])=>v65Button(l,`v65ServePick('${key}','effect','${x}',this)`,s.effect===x)).join(''),3);
@@ -13992,8 +14014,18 @@ function v70ToggleErrorDetail(){if(trackingTransitionLocked)return;const m=match
 function v70OwnReturn(m,p){return serverForCurrentState(m)==='opponent'&&((p.kind==='winner'&&p.winner==='player')||(p.kind==='error'&&p.winner==='opponent'));}
 function v70ShotField(m,p,title,shots){
   return v65Grid(title,shots.flatMap(shot=>{
-    if(shot==='Return'&&v70OwnReturn(m,p))return ['Vorhand','Rückhand'].map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`));
-    if(shot==='Aufschlag')return [`<button type="button" class="v821-direct-serve ${p.winner==='player'?'v65-won':'v65-lost'}" aria-label="Aufschlag · direkter Punkt" onclick="v65Pick('shot','Aufschlag',this)"><span>Aufschlag</span><small>Direkter Punkt${m.mods.rally?' · 1 Schlag':''}</small></button>`];
+    if(shot==='Return'&&v70OwnReturn(m,p)){
+      const sides=['Vorhand','Rückhand'];
+      if(p.kind==='winner'&&p.winner==='player'){
+        return [`<div class="v822-return-pair">${sides.map(side=>`<button type="button" class="v822-direct-tactical v822-direct-return" aria-label="Return ${side} · direkter Winner" onclick="v70ReturnPick('${side}','none',this)"><span>Return ${side==='Vorhand'?'VH':'RH'}</span>${m.mods.rally?'<small>1 Schlag</small>':''}</button>`).join('')}</div>`];
+      }
+      return sides.map(side=>v65Button(side==='Vorhand'?'VH-Return':'RH-Return',`v70ReturnPick('${side}','${v701OwnClassified(m,p)?p.errorPressure:'none'}',this)`));
+    }
+    if(shot==='Aufschlag'){
+      const label=p.kind==='winner'?'Ass':'Aufschlag';
+      const tactical=p.kind==='winner'&&p.winner==='player'?' v822-direct-tactical':'';
+      return [`<button type="button" class="v821-direct-serve ${p.winner==='player'?'v65-won':'v65-lost'}${tactical}" aria-label="${label} · direkter Punkt" onclick="v65Pick('shot','Aufschlag',this)"><span>${label}</span><small>Direkter Punkt${m.mods.rally?' · 1 Schlag':''}</small></button>`];
+    }
     return [v65Button(shot,`v65Pick('shot','${shot}',this)`)];
   }).join(''),3);
 }
